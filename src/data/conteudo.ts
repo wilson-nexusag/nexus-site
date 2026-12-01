@@ -52,21 +52,22 @@ export const numeros = [
 
 // Modelos de site por segmento (página Serviços, roda "Criação e desenvolvimento").
 // Cada card leva à página do segmento no portfólio de modelos. As capas ficam em public/modelos/<segmento>.webp,
-// tiradas do próprio portfólio (1000 px de largura, WebP).
+// tiradas do próprio portfólio (1000 px de largura, WebP). modelo: o nome do site de demonstração; nicho: o nome
+// completo do segmento no portfólio. A roda (Serviços) usa titulo/descricao; a vitrine (Início) usa modelo/nicho.
 export const portfolioModelos = 'https://portfolio-modelos.web.app';
 
 export const modelosSite = [
-  { segmento: 'restaurantes', titulo: 'Restaurantes', descricao: 'Cardápio, porções e reservas' },
-  { segmento: 'lanches', titulo: 'Lanches', descricao: 'Hamburguerias e pizzarias com pedido' },
-  { segmento: 'bebidas', titulo: 'Bebidas', descricao: 'Distribuidoras com carrinho no WhatsApp' },
-  { segmento: 'saloes', titulo: 'Salões', descricao: 'Agenda por profissional e área do cliente' },
-  { segmento: 'barbearias', titulo: 'Barbearias', descricao: 'Serviços, equipe e agendamento' },
-  { segmento: 'estetica', titulo: 'Estética', descricao: 'Procedimentos faciais e corporais' },
-  { segmento: 'clinicas', titulo: 'Clínicas', descricao: 'Odontologia e nutrição' },
-  { segmento: 'academias', titulo: 'Academias', descricao: 'Planos, modalidades e portal do aluno' },
-  { segmento: 'escritorios', titulo: 'Escritórios', descricao: 'Advocacia, contabilidade e consultoria' },
-  { segmento: 'automotivo', titulo: 'Automotivo', descricao: 'Oficinas, auto centers e lava car' },
-  { segmento: 'provedores', titulo: 'Provedores', descricao: 'Planos de fibra e assinatura online' },
-  { segmento: 'marca-propria', titulo: 'Marca própria', descricao: 'Loja de produto com clube de assinatura' },
-  { segmento: 'turismo', titulo: 'Turismo', descricao: 'Agência de viagens e vistos' },
+  { segmento: 'restaurantes', modelo: 'Siri na Lata', nicho: 'Restaurantes e bares', titulo: 'Restaurantes', descricao: 'Cardápio, porções e reservas' },
+  { segmento: 'lanches', modelo: 'Fornalha', nicho: 'Lanches e fast food', titulo: 'Lanches', descricao: 'Hamburguerias e pizzarias com pedido' },
+  { segmento: 'bebidas', modelo: 'N3 Drinks', nicho: 'Bebidas e conveniência', titulo: 'Bebidas', descricao: 'Distribuidoras com carrinho no WhatsApp' },
+  { segmento: 'saloes', modelo: 'Mecha', nicho: 'Salões de beleza', titulo: 'Salões', descricao: 'Agenda por profissional e área do cliente' },
+  { segmento: 'barbearias', modelo: 'Cobre', nicho: 'Barbearias', titulo: 'Barbearias', descricao: 'Serviços, equipe e agendamento' },
+  { segmento: 'estetica', modelo: 'Camélia', nicho: 'Estética', titulo: 'Estética', descricao: 'Procedimentos faciais e corporais' },
+  { segmento: 'clinicas', modelo: 'Salvi', nicho: 'Clínicas', titulo: 'Clínicas', descricao: 'Odontologia e nutrição' },
+  { segmento: 'academias', modelo: 'Cerne', nicho: 'Academias', titulo: 'Academias', descricao: 'Planos, modalidades e portal do aluno' },
+  { segmento: 'escritorios', modelo: 'Cotavia', nicho: 'Escritórios', titulo: 'Escritórios', descricao: 'Advocacia, contabilidade e consultoria' },
+  { segmento: 'automotivo', modelo: 'Pistão', nicho: 'Automotivo', titulo: 'Automotivo', descricao: 'Oficinas, auto centers e lava car' },
+  { segmento: 'provedores', modelo: 'Vyra', nicho: 'Provedores de internet', titulo: 'Provedores', descricao: 'Planos de fibra e assinatura online' },
+  { segmento: 'marca-propria', modelo: 'Aura', nicho: 'Marca própria', titulo: 'Marca própria', descricao: 'Loja de produto com clube de assinatura' },
+  { segmento: 'turismo', modelo: 'Peakalika', nicho: 'Turismo', titulo: 'Turismo', descricao: 'Agência de viagens e vistos' },
 ].map((m) => ({ ...m, link: `${portfolioModelos}/${m.segmento}/`, imagem: `/modelos/${m.segmento}.webp` }));

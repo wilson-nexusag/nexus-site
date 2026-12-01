@@ -1,0 +1,111 @@
+---
+// Vitrine de modelos da Início: duas faixas de capas que passam devagar, a de cima para a esquerda e a de baixo para
+// a direita. Cada capa abre o segmento no portfólio de modelos, com o nome do modelo e o nicho embaixo.
+// Só CSS: cada faixa repete a lista duas vezes e anda metade da própria largura, então o laço não tem emenda.
+// Com o mouse em cima, a faixa para. Com "reduzir movimento", as faixas ficam paradas e rolam para o lado.
+import TituloAnimado from './TituloAnimado.astro';
+import { modelosSite } from '../data/conteudo';
+
+const meio = Math.ceil(modelosSite.length / 2);
+const faixas = [
+  { itens: modelosSite.slice(0, meio), sentido: 'esquerda' },
+  { itens: modelosSite.slice(meio), sentido: 'direita' },
+];
+---
+<section class="secao vitrine" id="modelos">
+  <div class="container cabeca">
+    <div>
+      <p class="apoio" data-revelar>Criação e desenvolvimento</p>
+      <TituloAnimado class="titulo-lg" texto="Um modelo pronto para cada *segmento.*" />
+    </div>
+    <p class="suave" data-revelar>
+      Clique em um modelo para abrir o site e navegar nele. A partir dele, adaptamos cores, textos, fotos e seções à sua marca.
+    </p>
+  </div>
+
+  <div class="faixas" data-revelar>
+    {faixas.map((f) => (
+      <div class:list={['faixa', f.sentido]}>
+        <ul class="trilho">
+          {[0, 1].map((copia) =>
+            f.itens.map((m) => (
+              <li aria-hidden={copia === 1 ? 'true' : undefined}>
+                <a href={m.link} target="_blank" rel="noopener" tabindex={copia === 1 ? -1 : undefined} class="cartao">
+                  <span class="capa">
+                    <img src={m.imagem} alt={copia === 1 ? '' : `Site ${m.modelo}, modelo para ${m.nicho.toLowerCase()}`} width="1000" height="625" loading="lazy" decoding="async" draggable="false" />
+                  </span>
+                  <span class="legenda">
+                    <strong>{m.modelo}</strong>
+                    <span>{m.nicho}</span>
+                  </span>
+                </a>
+              </li>
+            )),
+          )}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .vitrine { overflow: hidden; }
+  .cabeca { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .cabeca :global(h2) { margin-top: 1rem; max-width: 14ch; }
+  .cabeca > p { max-width: 42ch; }
+
+  .faixas { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .faixa {
+    --largura: clamp(240px, 26vw, 470px);
+    --vao: clamp(1rem, 2.2vw, 2.5rem);
+    overflow: hidden;
+    /* as pontas somem no fundo, em vez de cortar a capa seco */
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .trilho {
+    display: flex;
+    gap: var(--vao);
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: andar 70s linear infinite;
+  }
+  /* a lista se repete duas vezes; com um vão também depois da última capa, metade da faixa é exatamente uma cópia */
+  .trilho > li:last-child { margin-right: var(--vao); }
+  .direita .trilho { animation-direction: reverse; }
+  .faixa:hover .trilho { animation-play-state: paused; }
+  @keyframes andar { to { transform: translateX(-50%); } }
+
+  .cartao { display: grid; gap: 0.9rem; width: var(--largura); color: inherit; text-decoration: none; }
+  .capa {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--superficie-2);
+    box-shadow: 0 30px 60px -34px rgb(109 61 242 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .capa img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.9s var(--ease); }
+  .cartao:hover .capa img { transform: scale(1.04); }
+  .cartao:focus-visible { outline: 2px solid var(--lilas); outline-offset: 6px; border-radius: 12px; }
+
+  .legenda { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .legenda strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.1; }
+  .legenda span { color: var(--texto-suave); font-size: 0.9rem; text-align: right; transition: color 0.3s var(--ease); }
+  .cartao:hover .legenda span { color: var(--lilas); }
+
+  @media (max-width: 900px) { .cabeca { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .legenda { flex-direction: column; gap: 0.2rem; }
+    .legenda span { text-align: left; }
+  }
+
+  /* sem animação: as faixas ficam paradas e rolam para o lado com o dedo ou o trackpad */
+  @media (prefers-reduced-motion: reduce) {
+    .trilho { animation: none; }
+    .trilho > li[aria-hidden] { display: none; }
+    .faixa { overflow-x: auto; mask-image: none; -webkit-mask-image: none; padding-inline: var(--gutter); }
+  }
+</style>

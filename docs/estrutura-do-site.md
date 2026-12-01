@@ -15,7 +15,7 @@ Uma prévia de todas as páginas, mais objetiva:
 - **Hero** com a proposta da agência e o CTA.
 - **Sobre nós (resumo):** texto curto e imagem, com link para `/sobre`.
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
-- **Criação e desenvolvimento:** a mesma roda de modelos de Serviços (`SecaoModelos.astro`).
+- **Criação e desenvolvimento:** vitrine de modelos em duas faixas que passam devagar, a de cima para a esquerda e a de baixo para a direita, com o nome do modelo e o nicho (`VitrineModelos.astro`).
 - **Projetos (resumo):** vitrine criativa dos sites criados, com link para `/projetos`.
 - **Contato:** o formulário.
 
