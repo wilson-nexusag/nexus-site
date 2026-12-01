@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import './luz';
 import { iniciarRodas } from './roda';
 import { iniciarNumeros } from './numeros';
+import { iniciarCarrosselCriativos } from './carrossel';
 
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const podeHover = window.matchMedia('(hover: hover) and (min-width: 901px)').matches;
@@ -17,6 +18,9 @@ if (!reduzido) {
 
 /* Roda de modelos: presa na tela, girada pela rolagem */
 iniciarRodas(lenis);
+
+/* Carrossel de criativos da Início */
+iniciarCarrosselCriativos(lenis, reduzido, podeHover);
 
 /* Seção Impacto: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);

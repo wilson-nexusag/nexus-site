@@ -6,7 +6,7 @@ import Simbolo from '../components/Simbolo.astro';
 import Seta from '../components/Seta.astro';
 import Letreiro from '../components/Letreiro.astro';
 import ListaServicos from '../components/ListaServicos.astro';
-import FaixaProjetos from '../components/FaixaProjetos.astro';
+import CarrosselCriativos from '../components/CarrosselCriativos.astro';
 import Processo from '../components/Processo.astro';
 import VitrineModelos from '../components/VitrineModelos.astro';
 import Formulario from '../components/Formulario.astro';
@@ -76,16 +76,19 @@ import { servicos } from '../data/servicos';
   <!-- Criação e desenvolvimento: vitrine de modelos em duas faixas -->
   <VitrineModelos />
 
-  <!-- Projetos (resumo) -->
-  <section class="secao projetos">
+  <!-- Projetos: carrossel de criativos sempre em movimento -->
+  <section class="secao projetos" id="projetos">
     <div class="container cabeca">
       <div>
         <p class="apoio" data-revelar>Projetos</p>
-        <TituloAnimado class="titulo-lg" texto="Projetos que *saíram do papel.*" />
+        <TituloAnimado class="titulo-lg" texto="Criativos que *param a rolagem.*" />
       </div>
-      <a href="/projetos" class="botao botao-contorno" data-revelar data-magnetico>Ver todos <Seta /></a>
+      <div class="projetos-lado" data-revelar>
+        <p class="suave">Cards, carrosséis e motions feitos para cada nicho. Arraste, deslize ou clique em um criativo para ampliar.</p>
+        <a href="/projetos" class="botao botao-contorno" data-magnetico>Ver todos <Seta /></a>
+      </div>
     </div>
-    <div data-revelar><FaixaProjetos /></div>
+    <div data-revelar><CarrosselCriativos /></div>
   </section>
 
   <!-- Processo -->
@@ -145,6 +148,8 @@ import { servicos } from '../data/servicos';
   .cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .cabeca :global(h2) { max-width: 15ch; margin-top: 1rem; }
   .cabeca-texto { max-width: 38ch; }
+  .projetos-lado { display: grid; justify-items: start; gap: 1.25rem; max-width: 36ch; }
+  .projetos { overflow: hidden; }
 
   .processo { background: linear-gradient(180deg, transparent, rgb(109 61 242 / 0.06) 50%, transparent); }
 
