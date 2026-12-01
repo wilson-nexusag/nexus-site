@@ -15,6 +15,7 @@ Uma prévia de todas as páginas, mais objetiva:
 - **Hero** com a proposta da agência e o CTA.
 - **Sobre nós (resumo):** texto curto e imagem, com link para `/sobre`.
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
+- **Criação e desenvolvimento:** a mesma roda de modelos de Serviços (`SecaoModelos.astro`).
 - **Projetos (resumo):** vitrine criativa dos sites criados, com link para `/projetos`.
 - **Contato:** o formulário.
 
@@ -24,7 +25,7 @@ Referência: Crevix `/about`. Textos e imagens: história, números reais, miss�
 ## Serviços
 Referência: Crevix `/service`.
 - Os 6 serviços com título e subtítulo.
-- **Templates de sites:** vitrine dos modelos de site que a agência oferece.
+- **Criação e desenvolvimento:** roda com os 13 segmentos do portfólio de modelos (portfolio-modelos.web.app), cada capa abre o segmento. A roda fica presa no centro da tela e a rolagem da página gira os modelos; depois do último, a página segue.
 - FAQ (acordeão).
 - Formulário.
 
@@ -63,7 +64,7 @@ O destino fica vazio por enquanto: o backend será configurado depois (ver [depl
 | Destaques grandes empilhados ao rolar | Crevix `/project` | `projetos.astro` |
 | Mosaico com filtro por categoria | Crevix `/project` | `GaleriaProjetos.astro` (filtro em abas sublinhadas, sem cápsula) |
 | FAQ em acordeão | Crevix e Kontra | `Faq.astro` (sem numeração) |
-| Templates com página rolando no hover | Novo | `Templates.astro` |
+| Roda de modelos (anel que vira tambor ao rolar) | Works Wheel (ProfitizeBuild), portado de React | `RodaModelos.astro`, `src/scripts/roda.ts` |
 | Símbolo que desenha as conexões ao aparecer | Novo, a partir do logo | `Simbolo.astro` |
 
 Todas as animações respeitam `prefers-reduced-motion`.

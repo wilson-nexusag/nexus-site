@@ -50,10 +50,23 @@ export const numeros = [
   { valor: '[00]', rotulo: 'anos de experiência' },
 ];
 
-// Templates de site oferecidos na página Serviços (espaços reservados)
-export const templatesSite = [
-  { nome: 'Institucional', descricao: 'Para apresentar a empresa, serviços e equipe.', cor: 'var(--roxo-medio)' },
-  { nome: 'Landing page', descricao: 'Uma página com um objetivo: gerar contatos.', cor: 'var(--laranja)' },
-  { nome: 'Portfólio', descricao: 'Para mostrar trabalhos com destaque visual.', cor: 'var(--lilas)' },
-  { nome: 'Catálogo', descricao: 'Produtos organizados com botão direto para o WhatsApp.', cor: 'var(--verde)' },
-];
+// Modelos de site por segmento (página Serviços, roda "Criação e desenvolvimento").
+// Cada card leva à página do segmento no portfólio de modelos. As capas ficam em public/modelos/<segmento>.webp,
+// tiradas do próprio portfólio (1000 px de largura, WebP).
+export const portfolioModelos = 'https://portfolio-modelos.web.app';
+
+export const modelosSite = [
+  { segmento: 'restaurantes', titulo: 'Restaurantes', descricao: 'Cardápio, porções e reservas' },
+  { segmento: 'lanches', titulo: 'Lanches', descricao: 'Hamburguerias e pizzarias com pedido' },
+  { segmento: 'bebidas', titulo: 'Bebidas', descricao: 'Distribuidoras com carrinho no WhatsApp' },
+  { segmento: 'saloes', titulo: 'Salões', descricao: 'Agenda por profissional e área do cliente' },
+  { segmento: 'barbearias', titulo: 'Barbearias', descricao: 'Serviços, equipe e agendamento' },
+  { segmento: 'estetica', titulo: 'Estética', descricao: 'Procedimentos faciais e corporais' },
+  { segmento: 'clinicas', titulo: 'Clínicas', descricao: 'Odontologia e nutrição' },
+  { segmento: 'academias', titulo: 'Academias', descricao: 'Planos, modalidades e portal do aluno' },
+  { segmento: 'escritorios', titulo: 'Escritórios', descricao: 'Advocacia, contabilidade e consultoria' },
+  { segmento: 'automotivo', titulo: 'Automotivo', descricao: 'Oficinas, auto centers e lava car' },
+  { segmento: 'provedores', titulo: 'Provedores', descricao: 'Planos de fibra e assinatura online' },
+  { segmento: 'marca-propria', titulo: 'Marca própria', descricao: 'Loja de produto com clube de assinatura' },
+  { segmento: 'turismo', titulo: 'Turismo', descricao: 'Agência de viagens e vistos' },
+].map((m) => ({ ...m, link: `${portfolioModelos}/${m.segmento}/`, imagem: `/modelos/${m.segmento}.webp` }));

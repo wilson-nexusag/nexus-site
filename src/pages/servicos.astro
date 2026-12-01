@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import TopoPagina from '../components/TopoPagina.astro';
 import TituloAnimado from '../components/TituloAnimado.astro';
 import ListaServicos from '../components/ListaServicos.astro';
-import Templates from '../components/Templates.astro';
+import SecaoModelos from '../components/SecaoModelos.astro';
 import Processo from '../components/Processo.astro';
 import Faq from '../components/Faq.astro';
 import Formulario from '../components/Formulario.astro';
@@ -24,21 +24,8 @@ import Letreiro from '../components/Letreiro.astro';
 
   <Letreiro itens={['Institucional', 'Landing page', 'Portfólio', 'Catálogo']} reverso />
 
-  <!-- Templates de site -->
-  <section class="secao">
-    <div class="container">
-      <div class="cabeca">
-        <div>
-          <p class="apoio" data-revelar>Criação de sites</p>
-          <TituloAnimado class="titulo-lg" texto="Modelos prontos para *personalizar.*" />
-        </div>
-        <p class="suave" data-revelar>
-          Comece a partir de um dos nossos modelos e adapte tudo à sua marca: cores, textos, fotos e seções. Passe o mouse para ver a página rolar.
-        </p>
-      </div>
-      <Templates />
-    </div>
-  </section>
+  <!-- Criação e desenvolvimento: roda de modelos por segmento -->
+  <SecaoModelos />
 
   <!-- Processo -->
   <section class="secao secao-processo">

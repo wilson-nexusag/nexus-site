@@ -1,0 +1,26 @@
+---
+// Seção "Criação e desenvolvimento": título + roda de modelos presa na tela. Usada na Início e em Serviços.
+import TituloAnimado from './TituloAnimado.astro';
+import RodaModelos from './RodaModelos.astro';
+---
+<section class="secao modelos" id="modelos">
+  <div class="container cabeca">
+    <div>
+      <p class="apoio" data-revelar>Criação e desenvolvimento</p>
+      <TituloAnimado class="titulo-lg" texto="Um modelo pronto para cada *segmento.*" />
+    </div>
+    <p class="suave" data-revelar>
+      Role para girar a roda e ver os modelos de cada área. Clique na capa da frente para abrir o site e navegar nele. A partir dele, adaptamos cores, textos, fotos e seções à sua marca.
+    </p>
+  </div>
+  <RodaModelos />
+</section>
+
+<style>
+  /* a roda já respira dentro do próprio trilho: sem o espaço de baixo da seção */
+  .modelos { padding-bottom: 0; }
+  .cabeca { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; }
+  .cabeca :global(h2) { margin-top: 1rem; max-width: 14ch; }
+  .cabeca > p { max-width: 42ch; }
+  @media (max-width: 900px) { .cabeca { grid-template-columns: 1fr; } }
+</style>

@@ -1,6 +1,7 @@
 // Interações e animações do site. Tudo progressivo: sem JS, o conteúdo aparece normalmente.
 import Lenis from 'lenis';
 import './luz';
+import { iniciarRodas } from './roda';
 
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const podeHover = window.matchMedia('(hover: hover) and (min-width: 901px)').matches;
@@ -12,6 +13,9 @@ if (!reduzido) {
   const raf = (t: number) => { lenis!.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }
+
+/* Roda de modelos: presa na tela, girada pela rolagem */
+iniciarRodas(lenis);
 
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll<HTMLElement>('[data-revelar], [data-palavras], [data-revelar-simbolo]');

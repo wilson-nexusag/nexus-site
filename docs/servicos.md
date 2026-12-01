@@ -18,5 +18,5 @@ Múltipla escolha com os 7 serviços acima, mais **Pacote completo**.
 ## Categorias de Projetos (filtro do portfólio)
 Identidade visual, Sites, Tráfego pago, Marketing digital, Softwares e chatbots.
 
-## Templates de site (página Serviços)
-Espaços reservados em `src/data/conteudo.ts`: Institucional, Landing page, Portfólio, Catálogo.
+## Modelos de site (página Serviços)
+Os 13 segmentos do portfólio de modelos (https://portfolio-modelos.web.app), em `modelosSite` no `src/data/conteudo.ts`. As capas ficam em `public/modelos/<segmento>.webp`.
