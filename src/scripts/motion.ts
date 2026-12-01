@@ -4,6 +4,7 @@ import './luz';
 import { iniciarRodas } from './roda';
 import { iniciarNumeros } from './numeros';
 import { iniciarCarrosselCriativos } from './carrossel';
+import { iniciarTrilhaCriativos } from './trilha';
 
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const podeHover = window.matchMedia('(hover: hover) and (min-width: 901px)').matches;
@@ -21,6 +22,9 @@ iniciarRodas(lenis);
 
 /* Carrossel de criativos da Início */
 iniciarCarrosselCriativos(lenis, reduzido, podeHover);
+
+/* Rastro de criativos no topo de Projetos */
+iniciarTrilhaCriativos(reduzido, podeHover);
 
 /* Seção Impacto: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);
