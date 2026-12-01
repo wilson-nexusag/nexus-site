@@ -21,8 +21,12 @@ export function iniciarCarrosselCriativos(lenis: Lenis | null, reduzido: boolean
     let larguraCopia = 0;
     let larguraJanela = 0;
     let pos: { centro: number; meia: number }[] = [];
+    let raio = 600;
     const medir = () => {
       larguraJanela = janela.clientWidth;
+      // curva e câmera proporcionais à largura, para o efeito ser o mesmo em qualquer tela
+      raio = larguraJanela * 0.38;
+      janela.style.perspective = `${Math.round(larguraJanela * 0.52)}px`;
       larguraCopia = itens[porCopia].offsetLeft - itens[0].offsetLeft;
       pos = itens.map((li) => ({ centro: li.offsetLeft + li.offsetWidth / 2, meia: li.offsetWidth / 2 }));
     };
@@ -45,22 +49,30 @@ export function iniciarCarrosselCriativos(lenis: Lenis | null, reduzido: boolean
       deslocamento = ((deslocamento % larguraCopia) + larguraCopia) % larguraCopia;
     };
 
-    /* Desenho de cada quadro */
+    /* Desenho de cada quadro: espelho curvo à direita.
+       Do centro para a esquerda os quadros ficam planos; do centro para a direita eles avançam
+       na direção de quem olha (maiores) e giram, como a parede de um cilindro. Como a faixa anda
+       para a esquerda, cada criativo nasce grande e virado e se endireita ao chegar ao meio. */
     const desenhar = () => {
       const x = larguraCopia + deslocamento;
       trilho.style.transform = `translate3d(${-x}px,0,0)`;
       const meio = larguraJanela / 2;
-      const inclinacao = reduzido ? 0 : Math.max(-5, Math.min(5, velocidade * -0.0022));
+      const inicioCurva = meio - larguraJanela * 0.1; // onde a parede começa a dobrar
       for (let k = 0; k < itens.length; k++) {
-        const p = pos[k];
-        const n = (p.centro - x - meio) / meio; // -1 na borda esquerda, 1 na direita
-        if (n < -1.8 || n > 1.8) continue;
-        if (reduzido) continue;
-        const m = Math.max(-1.4, Math.min(1.4, n));
-        const giro = -m * 15; // curva côncava: as bordas viram para dentro
-        const z = m * m * 55 - Math.abs(m) * 10;
-        itens[k].style.transform = `translate3d(0,0,${z.toFixed(1)}px) rotateY(${giro.toFixed(2)}deg) skewX(${inclinacao.toFixed(2)}deg)`;
-        midias[k].style.setProperty('--px', `${(m * -16).toFixed(1)}px`);
+        const cx = pos[k].centro - x; // centro do quadro na janela, sem 3D
+        const n = (cx - meio) / meio;
+        if (n < -1.6 || n > 3) continue;
+        midias[k].style.setProperty('--px', `${(Math.max(-1, Math.min(1, n)) * -12).toFixed(1)}px`);
+        const s = cx - inicioCurva; // distância percorrida sobre a parede depois da dobra
+        if (reduzido || s <= 0) {
+          itens[k].style.transform = '';
+          continue;
+        }
+        // Arco de raio R curvado na direção de quem olha: os quadros seguem colados, giram e avançam.
+        const ang = Math.min(s / raio, 1.4);
+        const dx = raio * Math.sin(ang) - s;
+        const dz = raio * (1 - Math.cos(ang));
+        itens[k].style.transform = `translate3d(${dx.toFixed(1)}px,0,${dz.toFixed(1)}px) rotateY(${(-ang).toFixed(4)}rad)`;
       }
     };
 

@@ -1,33 +1,21 @@
 ---
-// Carrossel de criativos na Início: faixa infinita sempre em movimento, curvada em 3D.
+// Carrossel de criativos na Início: faixa infinita sempre em movimento, como um espelho curvo.
+// Os quadros entram pela direita grandes e virados para quem olha e se endireitam ao chegar ao centro.
 // O mouse arrasta (com inércia), a rodinha horizontal empurra, o hover desacelera e o clique amplia.
 // A lista é repetida 3 vezes para o laço não ter emenda; só a cópia do meio é lida por leitores de tela.
 import { criativos, rotuloTipo } from '../data/criativos';
 import Seta from './Seta.astro';
 
-// Tamanho e altura de cada quadro, em sequência, para o ritmo de galeria.
-const ritmo = [
-  { tam: 'g', topo: 0 },
-  { tam: 'p', topo: 5.5 },
-  { tam: 'm', topo: 1.75 },
-  { tam: 'p', topo: 7 },
-  { tam: 'g', topo: 2.5 },
-  { tam: 'm', topo: 0 },
-  { tam: 'p', topo: 4.25 },
-  { tam: 'g', topo: 1 },
-  { tam: 'm', topo: 6 },
-];
 const copias = [0, 1, 2];
 ---
 <div class="cc" data-carrossel-criativos>
   <div class="cc-janela" data-janela tabindex="0" aria-roledescription="carrossel" aria-label="Criativos de anúncios. Use as setas para mover e Enter para ampliar.">
     <ul class="cc-trilho" data-trilho>
       {copias.map((copia) =>
-        criativos.map((c, i) => {
-          const r = ritmo[i % ritmo.length];
+        criativos.map((c) => {
           const espelho = copia !== 1;
           return (
-            <li class:list={['cc-item', `tam-${r.tam}`, `tipo-${c.tipo}`]} style={`--topo:${r.topo}rem`} aria-hidden={espelho ? 'true' : undefined} data-item>
+            <li class:list={['cc-item', `tipo-${c.tipo}`]} aria-hidden={espelho ? 'true' : undefined} data-item>
               <button
                 type="button"
                 class="cc-quadro"
@@ -50,12 +38,12 @@ const copias = [0, 1, 2];
                   ) : (
                     <img src={c.imagens[0]} alt="" loading="lazy" decoding="async" draggable="false" />
                   )}
+                  <span class="cc-rotulo" aria-hidden="true">
+                    <strong>{c.nicho}</strong>
+                    <span>{rotuloTipo(c)}</span>
+                  </span>
                 </span>
               </button>
-              <div class="cc-legenda">
-                <h3>{c.nicho}</h3>
-                <p>{rotuloTipo(c)}</p>
-              </div>
             </li>
           );
         }),
@@ -88,10 +76,10 @@ const copias = [0, 1, 2];
   .cc { position: relative; }
 
   .cc-janela {
-    position: relative; overflow: hidden; perspective: 1500px; perspective-origin: 50% 40%;
-    padding-block: 2rem 1rem; touch-action: pan-y; outline: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    position: relative; overflow: hidden; perspective: 1100px; perspective-origin: 50% 50%;
+    padding-block: clamp(4.5rem, 11vw, 10rem); touch-action: pan-y; outline: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%);
+    mask-image: linear-gradient(90deg, transparent, #000 7%);
   }
   .cc-janela:focus-visible { box-shadow: inset 0 0 0 2px var(--lilas); }
   :global(html.js) .cc-janela { cursor: grab; }
@@ -101,52 +89,56 @@ const copias = [0, 1, 2];
   }
 
   .cc-trilho {
-    list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start;
-    gap: clamp(1.25rem, 3vw, 2.75rem); width: max-content; transform-style: preserve-3d; will-change: transform;
+    list-style: none; margin: 0; padding: 0; display: flex; align-items: center;
+    gap: clamp(0.6rem, 0.9vw, 0.9rem); width: max-content; transform-style: preserve-3d; will-change: transform;
     pointer-events: none; /* em 3D o plano do trilho fica na frente dos quadros no teste de clique */
   }
   /* Sem JS a faixa rola normalmente */
   :global(html:not(.js)) .cc-janela { overflow-x: auto; }
 
-  .cc-item { flex: none; margin-top: var(--topo); transform-style: preserve-3d; will-change: transform; user-select: none; pointer-events: auto; }
-  .tam-p { width: clamp(170px, 17vw, 250px); }
-  .tam-m { width: clamp(200px, 21vw, 320px); }
-  .tam-g { width: clamp(230px, 26vw, 400px); }
+  .cc-item {
+    flex: none; width: clamp(170px, 16vw, 270px); transform-origin: 50% 50%;
+    transform-style: preserve-3d; will-change: transform; user-select: none; pointer-events: auto;
+  }
 
   .cc-quadro {
     position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none;
     color: inherit; font: inherit;
   }
   .cc-janela:global(.arrastando) .cc-quadro { pointer-events: none; }
-  .cc-quadro:focus-visible { outline: 2px solid var(--lilas); outline-offset: 6px; border-radius: var(--raio); }
+  .cc-quadro:focus-visible { outline: 2px solid var(--lilas); outline-offset: 5px; border-radius: 6px; }
 
   .tela {
-    position: absolute; inset: 0; overflow: hidden; border-radius: var(--raio); background: var(--superficie-2);
-    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.07);
+    position: absolute; inset: 0; overflow: hidden; border-radius: 4px; background: var(--superficie-2);
+    box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.8);
     transition: transform 0.9s var(--ease), filter 0.9s var(--ease);
   }
   .tela img, .tela video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .tela-frente img, .tela-frente video {
-    transform: translate3d(var(--px, 0px), 0, 0) scale(1.14);
+    transform: translate3d(var(--px, 0px), 0, 0) scale(1.1);
     transition: scale 0.9s var(--ease);
   }
-  .cc-quadro:hover .tela-frente img, .cc-quadro:hover .tela-frente video { scale: 1.06; }
+  .cc-quadro:hover .tela-frente img, .cc-quadro:hover .tela-frente video { scale: 1.04; }
 
-  /* Carrossel: as telas seguintes aparecem atrás, em leque, e abrem no hover */
-  .tela-fundo { filter: brightness(0.55) saturate(0.8); }
-  .tela-1 { transform: translate3d(7%, -5%, -40px) rotate(4deg) scale(0.94); }
-  .tela-2 { transform: translate3d(13%, -9%, -80px) rotate(8deg) scale(0.88); }
-  .cc-quadro:hover .tela-1 { transform: translate3d(14%, -8%, -40px) rotate(7deg) scale(0.94); filter: brightness(0.7); }
-  .cc-quadro:hover .tela-2 { transform: translate3d(26%, -13%, -80px) rotate(13deg) scale(0.88); filter: brightness(0.6); }
-  .cc-quadro:hover .tela-frente { transform: translate3d(-3%, 2%, 0) rotate(-2deg); }
+  /* Carrossel: as telas seguintes aparecem empilhadas acima e sobem no hover */
+  .tela-fundo { filter: brightness(0.5) saturate(0.8); }
+  .tela-1 { transform: translate3d(0, -5%, 0) scale(0.92); }
+  .tela-2 { transform: translate3d(0, -9.5%, 0) scale(0.84); }
+  .cc-quadro:hover .tela-1 { transform: translate3d(0, -8%, 0) scale(0.92); filter: brightness(0.65); }
+  .cc-quadro:hover .tela-2 { transform: translate3d(0, -15%, 0) scale(0.84); filter: brightness(0.55); }
 
-  /* Motion: brilho em volta para diferenciar dos estáticos */
-  .tipo-motion .tela-frente { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(183 156 255 / 0.35), 0 0 50px -12px rgb(109 61 242 / 0.6); }
+  /* Motion: contorno lilás para diferenciar dos estáticos */
+  .tipo-motion .tela-frente { box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(183 156 255 / 0.4), 0 0 44px -14px rgb(109 61 242 / 0.65); }
 
-  .cc-legenda { margin-top: 1.1rem; transition: opacity 0.6s var(--ease); }
-  .cc-legenda h3 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); letter-spacing: -0.015em; line-height: 1.2; }
-  .cc-legenda p { margin-top: 0.2rem; font-size: 0.9rem; color: var(--texto-suave); }
-  .cc-item:has(.cc-quadro:hover) .cc-legenda h3 { color: var(--lilas); }
+  /* Nicho e formato aparecem dentro do quadro no hover ou no foco */
+  .cc-rotulo {
+    position: absolute; inset: auto 0 0; display: grid; gap: 0.1rem; padding: 2.5rem 0.9rem 0.8rem; text-align: left;
+    background: linear-gradient(180deg, transparent, rgb(10 7 20 / 0.85));
+    opacity: 0; translate: 0 8px; transition: opacity 0.5s var(--ease), translate 0.5s var(--ease);
+  }
+  .cc-rotulo strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.12rem; line-height: 1.2; }
+  .cc-rotulo span { font-size: 0.82rem; color: rgb(255 255 255 / 0.75); }
+  .cc-quadro:hover .cc-rotulo, .cc-quadro:focus-visible .cc-rotulo { opacity: 1; translate: 0 0; }
 
   /* Cursor que segue o mouse dentro da faixa */
   .cc-cursor {
@@ -192,10 +184,10 @@ const copias = [0, 1, 2];
   .cc-fechar:hover { text-decoration-color: var(--lilas); }
 
   @media (max-width: 900px) {
-    .cc-janela { -webkit-mask-image: none; mask-image: none; }
-    .cc-item { margin-top: calc(var(--topo) * 0.5); }
+    .cc-janela { -webkit-mask-image: none; mask-image: none; padding-block: 3.5rem; }
+    .cc-item { width: clamp(120px, 30vw, 200px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .tela, .tela-frente img, .tela-frente video { transition: none; }
+    .tela, .tela-frente img, .tela-frente video, .cc-rotulo { transition: none; }
   }
 </style>
