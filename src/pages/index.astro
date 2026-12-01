@@ -7,7 +7,7 @@ import Seta from '../components/Seta.astro';
 import Letreiro from '../components/Letreiro.astro';
 import ListaServicos from '../components/ListaServicos.astro';
 import CarrosselCriativos from '../components/CarrosselCriativos.astro';
-import Processo from '../components/Processo.astro';
+import LinhaDoTempo from '../components/LinhaDoTempo.astro';
 import VitrineModelos from '../components/VitrineModelos.astro';
 import Formulario from '../components/Formulario.astro';
 import Impacto from '../components/Impacto.astro';
@@ -93,14 +93,7 @@ import { servicos } from '../data/servicos';
 
   <!-- Processo -->
   <section class="secao processo">
-    <div class="container cabeca">
-      <div>
-        <p class="apoio" data-revelar>Como trabalhamos</p>
-        <TituloAnimado class="titulo-lg" texto="Do diagnóstico ao *resultado.*" />
-      </div>
-      <p class="suave cabeca-texto" data-revelar>Um caminho simples, com entregas claras em cada fase e você acompanhando tudo de perto.</p>
-    </div>
-    <Processo />
+    <LinhaDoTempo />
   </section>
 
   <!-- Contato -->
