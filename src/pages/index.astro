@@ -12,12 +12,6 @@ import VitrineModelos from '../components/VitrineModelos.astro';
 import Formulario from '../components/Formulario.astro';
 import Impacto from '../components/Impacto.astro';
 import { servicos } from '../data/servicos';
-
-const pilares = [
-  { titulo: 'Estratégia', texto: 'Cada ação parte de um diagnóstico e de um objetivo claro, não de achismo.' },
-  { titulo: 'Design', texto: 'Marca, site e criativos com acabamento de agência grande e linguagem única.' },
-  { titulo: 'Tecnologia', texto: 'Anúncios, automações e chatbots que fazem a operação rodar sozinha.' },
-];
 ---
 <Base titulo="Início">
   <!-- Capa -->
@@ -41,20 +35,11 @@ const pilares = [
         </div>
       </div>
     </div>
-    <a href="#manifesto" class="descer" aria-label="Rolar para o conteúdo"><span /></a>
-  </section>
-
-  <!-- Cartão manifesto: cresce conforme a página rola (como o "Showreel" da referência) -->
-  <section class="manifesto container" id="manifesto">
-    <div class="manifesto-cartao" data-escala>
-      <FundoLuz variante="chamada" />
-      <Simbolo class="manifesto-simbolo" />
-      <p class="manifesto-texto">Sua marca <em>conectada</em></p>
-    </div>
+    <a href="#sobre" class="descer" aria-label="Rolar para o conteúdo"><span /></a>
   </section>
 
   <!-- Sobre (resumo) -->
-  <section class="secao sobre">
+  <section class="secao sobre" id="sobre">
     <div class="container">
       <div class="sobre-topo">
         <p class="apoio" data-revelar>Sobre a Nexus</p>
@@ -65,14 +50,6 @@ const pilares = [
           </p>
           <a href="/sobre" class="link-seta" data-revelar>Nossa história <Seta /></a>
         </div>
-      </div>
-      <div class="pilares">
-        {pilares.map((p, i) => (
-          <div class="pilar" data-revelar style={`--atraso:${i * 120}ms`}>
-            <h3>{p.titulo}</h3>
-            <p class="suave">{p.texto}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
@@ -159,35 +136,10 @@ const pilares = [
   .descer span { position: absolute; left: 50%; top: 8px; width: 2px; height: 8px; margin-left: -1px; border-radius: 2px; background: var(--branco); animation: rolinho 2.2s var(--ease) infinite; }
   @keyframes rolinho { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
-  /* Manifesto */
-  .manifesto { padding-top: clamp(1rem, 3vw, 2rem); }
-  .manifesto-cartao {
-    position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 8.5; min-height: 340px;
-    border-radius: calc(var(--raio-grande) + (1 - var(--progresso, 1)) * 30px);
-    transform: scale(calc(0.86 + var(--progresso, 1) * 0.14));
-    transform-origin: center top; will-change: transform;
-    display: grid; place-items: center; align-content: center; gap: 1.5rem;
-    border: 1px solid rgb(255 255 255 / 0.08);
-  }
-  .manifesto-cartao :global(.manifesto-simbolo) { width: clamp(80px, 10vw, 130px); height: auto; }
-  .manifesto-texto {
-    font-family: var(--fonte-titulo); font-size: clamp(2.6rem, 1.4rem + 5.5vw, 7rem); line-height: 1; letter-spacing: -0.035em;
-    text-align: center; text-shadow: 0 10px 60px rgb(10 7 20 / 0.5);
-  }
-  .manifesto-texto em { color: var(--branco); }
-
   /* Sobre */
   .sobre-topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 2rem; }
   .sobre-topo :global(h2) { max-width: 18ch; }
   .sobre-texto { max-width: 52ch; font-size: 1.12rem; margin: 1.75rem 0 1.5rem; }
-  .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
-  .pilar {
-    padding: clamp(1.5rem, 2.5vw, 2.25rem); border-radius: var(--raio-grande);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015)); border: 1px solid var(--linha);
-    transition: border-color 0.5s, transform 0.7s var(--ease);
-  }
-  .pilar:hover { border-color: rgb(183 156 255 / 0.35); transform: translateY(-6px); }
-  .pilar h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); margin-bottom: 0.9rem; }
 
   /* Cabeça de seção */
   .cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -207,9 +159,7 @@ const pilares = [
 
   @media (max-width: 900px) {
     .sobre-topo, .contato-grade { grid-template-columns: 1fr; }
-    .pilares { grid-template-columns: 1fr; }
     .contato-texto { position: static; }
-    .manifesto-cartao { aspect-ratio: 4 / 5; }
     .descer { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .descer span { animation: none; } }
