@@ -1,17 +1,7 @@
-// Identidade visual em Projetos (ver IdentidadeVisual.astro): mostra as outras marcas e amplia a prancha.
+// Identidade visual em Projetos (ver IdentidadeVisual.astro): amplia a prancha da marca.
 import type Lenis from 'lenis';
 
 export function iniciarIdentidade(lenis: Lenis | null) {
-  document.querySelectorAll<HTMLButtonElement>('[data-kits-mais]').forEach((botao) => {
-    const lista = botao.closest('section')?.querySelector<HTMLElement>('[data-kits]');
-    if (!lista) return;
-    botao.addEventListener('click', () => {
-      lista.classList.add('todas');
-      botao.parentElement?.remove();
-      lenis?.resize();
-    });
-  });
-
   const caixa = document.querySelector<HTMLDialogElement>('[data-kit-caixa]');
   if (!caixa || typeof caixa.showModal !== 'function') return;
   const imagem = caixa.querySelector<HTMLImageElement>('[data-kit-imagem]')!;

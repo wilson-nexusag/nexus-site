@@ -2,12 +2,12 @@
 // Identidade visual na página de Projetos: um cartão claro por marca, empilhados ao rolar.
 // Em cada cartão: o nome grande, os layouts do kit em etiquetas, três recortes da prancha (logo, paleta e variações),
 // um texto curto e o botão que abre a prancha inteira. A paleta da marca ocupa a coluna da esquerda, no lugar
-// de um número. As primeiras marcas aparecem abertas; o botão no fim mostra as outras (sem JS, todas aparecem).
+// de um número. Só as primeiras marcas da lista aparecem (quantasMarcas, em src/data/identidade.ts).
 import TituloAnimado from './TituloAnimado.astro';
 import Seta from './Seta.astro';
-import { marcasIdentidade, layoutsIdentidade, recortesPrancha, quantasAbertas } from '../data/identidade';
+import { marcasIdentidade, layoutsIdentidade, recortesPrancha, quantasMarcas } from '../data/identidade';
 
-const restantes = marcasIdentidade.length - quantasAbertas;
+const marcas = marcasIdentidade.slice(0, quantasMarcas);
 ---
 <section class="secao identidade" id="identidade-visual">
   <div class="container cabeca">
@@ -21,11 +21,11 @@ const restantes = marcasIdentidade.length - quantasAbertas;
   </div>
 
   <div class="container">
-    <div class="kits" data-kits>
-      {marcasIdentidade.map((m, i) => {
+    <div class="kits">
+      {marcas.map((m) => {
         const prancha = `/identidade/${m.slug}.jpg`;
         return (
-          <article class="kit" data-extra={i >= quantasAbertas ? '' : undefined}>
+          <article class="kit">
             <div class="kit-lado">
               <span class="kit-segmento">{m.segmento}</span>
               <span class="kit-paleta" aria-label={`Paleta: ${m.paleta.join(', ')}`}>
@@ -66,13 +66,6 @@ const restantes = marcasIdentidade.length - quantasAbertas;
       })}
     </div>
 
-    {restantes > 0 && (
-      <div class="kits-mais">
-        <button type="button" class="botao botao-contorno" data-kits-mais data-magnetico>
-          Ver as outras {restantes} marcas <Seta />
-        </button>
-      </div>
-    )}
   </div>
 
   <dialog class="kit-caixa" data-kit-caixa aria-label="Prancha de identidade visual">
@@ -105,7 +98,6 @@ const restantes = marcasIdentidade.length - quantasAbertas;
     color: var(--carta-texto);
     box-shadow: 0 -24px 60px -30px rgb(0 0 0 / 0.85);
   }
-  .js .kits:not(.todas) .kit[data-extra] { display: none; }
 
   .kit-lado { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
   .kit-segmento { font-family: var(--fonte-titulo); font-style: italic; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.1; color: var(--roxo); }
@@ -143,9 +135,6 @@ const restantes = marcasIdentidade.length - quantasAbertas;
   }
   .kit-abrir :global(svg) { width: 1.1em; height: 1.1em; transform: rotate(-45deg); transition: transform 0.5s var(--ease); }
   .kit-abrir:hover :global(svg) { transform: rotate(0deg); }
-
-  .kits-mais { display: none; justify-content: center; margin-top: clamp(2rem, 4vw, 3rem); }
-  .js .kits-mais { display: flex; }
 
   /* Prancha ampliada */
   .kit-caixa { width: min(1200px, 94vw); max-height: 94vh; padding: 0; border: 0; border-radius: var(--raio-grande); background: var(--superficie); color: var(--texto); overflow: auto; }

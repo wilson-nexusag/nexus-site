@@ -40,4 +40,4 @@ export const recortesPrancha = [
   { rotulo: 'Aplicações do logo', x: 960, y: 622, l: 500 },
 ];
 
-export const quantasAbertas = 6; // marcas visíveis antes do botão "ver todas"
+export const quantasMarcas = 6; // marcas mostradas na página de Projetos, na ordem da lista

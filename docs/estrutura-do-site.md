@@ -32,7 +32,7 @@ Referência: Crevix `/service`.
 ## Projetos
 Referência: Crevix `/project`.
 - **Capa** com o rastro de criativos que segue o mouse (`TopoPagina` com `trilha`).
-- **Identidade visual:** um cartão claro por marca, empilhados ao rolar, com nome, layouts do kit, três recortes da prancha e o botão que amplia a prancha inteira (`IdentidadeVisual.astro`, dados em `src/data/identidade.ts`, pranchas em `public/identidade/`). As 20 marcas são fictícias, modelos de portfólio; as 6 primeiras aparecem abertas.
+- **Identidade visual:** um cartão claro por marca, empilhados ao rolar, com nome, layouts do kit, três recortes da prancha e o botão que amplia a prancha inteira (`IdentidadeVisual.astro`, dados em `src/data/identidade.ts`, pranchas em `public/identidade/`). As marcas são fictícias, modelos de portfólio; a página mostra só as 6 primeiras da lista (`quantasMarcas`).
 - **Criativos:** túnel 3D em tela cheia; a rolagem atravessa o túnel e os criativos da Início passam em volta do nome da seção (`TunelCriativos.astro`, `src/scripts/tunel.ts`). O túnel só segura a rolagem quando ocupa a maior parte da tela e se encaixa nela; nas pontas a página segue.
 - **Criação e desenvolvimento:** a mesma vitrine de sites da Início (`VitrineModelos.astro`).
 - Exibição criativa: nada de grade genérica de cards.
