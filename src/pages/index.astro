@@ -10,6 +10,7 @@ import FaixaProjetos from '../components/FaixaProjetos.astro';
 import Processo from '../components/Processo.astro';
 import VitrineModelos from '../components/VitrineModelos.astro';
 import Formulario from '../components/Formulario.astro';
+import Impacto from '../components/Impacto.astro';
 import { servicos } from '../data/servicos';
 
 const pilares = [
@@ -75,6 +76,9 @@ const pilares = [
       </div>
     </div>
   </section>
+
+  <!-- Impacto: números e gráficos animados -->
+  <Impacto />
 
   <Letreiro itens={servicos.map((s) => s.titulo)} />
 

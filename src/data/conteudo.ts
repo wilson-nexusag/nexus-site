@@ -50,6 +50,24 @@ export const numeros = [
   { valor: '[00]', rotulo: 'anos de experiência' },
 ];
 
+// Seção "Impacto" do Início (logo abaixo de "Sobre a Nexus").
+// ATENÇÃO: todos os valores abaixo são PROVISÓRIOS, só para visualizar o layout e as animações.
+// Troque pelos números reais da Nexus antes de publicar. As séries alimentam os gráficos.
+export const impacto = {
+  citacao: 'Não entregamos peças soltas. Cada projeto é uma parceria em que marca, site e anúncios trabalham pela mesma meta.',
+  autor: 'Equipe Nexus',
+  cargo: 'Estratégia, design e tecnologia',
+  projetos: {
+    valor: 120, sufixo: '+', rotulo: 'projetos entregues',
+    serie: [3, 5, 4, 7, 8, 7, 10, 12, 11, 14, 16, 19], // projetos por mês, últimos 12 meses
+  },
+  renovacao: { valor: 87, sufixo: '%', rotulo: 'dos clientes seguem com a gente depois do primeiro projeto' },
+  alcance: {
+    valor: 3.2, casas: 1, sufixo: 'x', rotulo: 'crescimento médio de alcance dos clientes nos seis primeiros meses',
+    serie: [1, 1.08, 1.2, 1.15, 1.42, 1.6, 1.78, 1.9, 2.3, 2.55, 2.9, 3.2],
+  },
+};
+
 // Modelos de site por segmento (página Serviços, roda "Criação e desenvolvimento").
 // Cada card leva à página do segmento no portfólio de modelos. As capas ficam em public/modelos/<segmento>.webp,
 // tiradas do próprio portfólio (1000 px de largura, WebP). modelo: o nome do site de demonstração; nicho: o nome

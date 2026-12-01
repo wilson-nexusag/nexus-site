@@ -2,6 +2,7 @@
 import Lenis from 'lenis';
 import './luz';
 import { iniciarRodas } from './roda';
+import { iniciarNumeros } from './numeros';
 
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const podeHover = window.matchMedia('(hover: hover) and (min-width: 901px)').matches;
@@ -16,6 +17,9 @@ if (!reduzido) {
 
 /* Roda de modelos: presa na tela, girada pela rolagem */
 iniciarRodas(lenis);
+
+/* Seção Impacto: gráficos e números que contam ao entrar na tela */
+iniciarNumeros(reduzido);
 
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll<HTMLElement>('[data-revelar], [data-palavras], [data-revelar-simbolo]');
