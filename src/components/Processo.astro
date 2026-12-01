@@ -1,0 +1,33 @@
+---
+// Processo como linha de conexões (conceito "nexus"): a ordem aparece pela linha e posição, sem números.
+import { processo } from '../data/conteudo';
+const cores = ['var(--roxo-medio)', 'var(--lilas)', 'var(--laranja)', 'var(--verde)', 'var(--branco)'];
+---
+<div class="processo" data-arrastar tabindex="0" aria-label="Etapas do processo, role para os lados">
+  <ol>
+    {processo.map((p, i) => (
+      <li data-revelar style={`--atraso:${i * 120}ms;--cor:${cores[i % cores.length]}`}>
+        <span class="no" aria-hidden="true" />
+        <h3>{p.titulo}</h3>
+        <p class="suave">{p.texto}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .processo { overflow-x: auto; scrollbar-width: none; cursor: grab; padding-inline: max(var(--gutter), calc((100vw - var(--largura)) / 2)); }
+  .processo::-webkit-scrollbar { display: none; }
+  ol { list-style: none; margin: 0; padding: 0 0 1rem; display: flex; width: max-content; position: relative; }
+  ol::before {
+    content: ''; position: absolute; top: 13px; left: 13px; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--roxo-medio), var(--lilas), var(--laranja), var(--verde));
+    opacity: 0.6;
+  }
+  li { width: clamp(240px, 26vw, 320px); padding-right: 2.5rem; position: relative; }
+  li:nth-child(even) { padding-top: 3.5rem; }
+  .no { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--navy-fundo); border: 2px solid var(--cor); position: relative; margin-bottom: 2rem; }
+  .no::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--cor); }
+  li:nth-child(even) .no { margin-top: -3.5rem; margin-bottom: 5.5rem; }
+  h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+</style>

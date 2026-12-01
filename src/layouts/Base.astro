@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { site } from '../data/site';
+
+interface Props { titulo: string; descricao?: string }
+const { titulo, descricao = site.descricao } = Astro.props;
+const tituloCompleto = titulo === 'Início' ? 'Nexus | Agência de marketing digital' : `${titulo} | Nexus`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#160c32" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:locale" content="pt_BR" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body id="topo">
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .pular { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--branco); color: var(--navy); padding: 0.75rem 1rem; border-radius: var(--raio); font-weight: 700; }
+  .pular:focus { top: 1rem; }
+</style>

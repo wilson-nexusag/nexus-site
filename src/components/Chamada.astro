@@ -1,0 +1,33 @@
+---
+// Chamada final (CTA) usada no fim das páginas internas.
+import TituloAnimado from './TituloAnimado.astro';
+import Simbolo from './Simbolo.astro';
+import Seta from './Seta.astro';
+interface Props { titulo?: string; texto?: string }
+const {
+  titulo = 'Vamos *conectar* a sua marca ao próximo resultado?',
+  texto = 'Conte o que você precisa. A gente analisa a sua presença digital e mostra por onde começar.',
+} = Astro.props;
+---
+<section class="secao chamada">
+  <div class="container caixa">
+    <Simbolo class="fundo" />
+    <TituloAnimado texto={titulo} class="titulo-lg" />
+    <p class="suave" data-revelar>{texto}</p>
+    <div data-revelar style="--atraso:120ms">
+      <a href="/contato" class="botao botao-primario">Diagnóstico gratuito <Seta /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .caixa {
+    position: relative; overflow: hidden; border-radius: var(--raio-grande);
+    background: radial-gradient(120% 120% at 100% 0%, var(--roxo) 0%, var(--navy) 55%);
+    padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 6vw, 6rem);
+    display: grid; gap: 1.75rem; justify-items: start;
+  }
+  .caixa :global(h2) { max-width: 16ch; position: relative; }
+  .caixa p { max-width: 46ch; font-size: 1.15rem; position: relative; color: rgb(255 255 255 / 0.8); }
+  .caixa :global(.fundo) { position: absolute; right: -8%; bottom: -30%; width: min(60%, 560px); height: auto; opacity: 0.35; }
+</style>

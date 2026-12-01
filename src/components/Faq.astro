@@ -1,0 +1,37 @@
+---
+import { faq } from '../data/conteudo';
+---
+<div class="faq">
+  {faq.map((f) => (
+    <details name="faq" data-revelar>
+      <summary>
+        <span>{f.pergunta}</span>
+        <span class="abre" aria-hidden="true" />
+      </summary>
+      <div class="resposta"><p>{f.resposta}</p></div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { border-top: 1px solid var(--linha); }
+  details { border-bottom: 1px solid var(--linha); }
+  summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; cursor: pointer; list-style: none;
+    padding-block: 1.6rem; font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); letter-spacing: -0.02em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--lilas); }
+  .abre { flex: none; width: 36px; height: 36px; position: relative; border-radius: 50%; border: 1.5px solid var(--linha); transition: background-color 0.4s, border-color 0.4s; }
+  .abre::before, .abre::after { content: ''; position: absolute; left: 10px; right: 10px; top: calc(50% - 1px); height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.5s var(--ease); }
+  .abre::after { transform: rotate(90deg); }
+  details[open] .abre { background: var(--roxo); border-color: var(--roxo); color: var(--branco); }
+  details[open] .abre::after { transform: rotate(0); }
+  .resposta { padding-bottom: 1.75rem; max-width: 62ch; color: var(--texto-suave); }
+
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: hidden; transition: height 0.5s var(--ease), content-visibility 0.5s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+</style>

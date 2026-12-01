@@ -1,0 +1,26 @@
+---
+// Topo das páginas internas: título grande revelado por palavras + texto de apoio simples.
+import TituloAnimado from './TituloAnimado.astro';
+interface Props { apoio: string; titulo: string; texto?: string }
+const { apoio, titulo, texto } = Astro.props;
+---
+<section class="topo">
+  <div class="container">
+    <p class="apoio" data-revelar>{apoio}</p>
+    <TituloAnimado texto={titulo} tag="h1" class="titulo-xl" atraso={150} />
+    {texto && <p class="texto suave" data-revelar style="--atraso:400ms">{texto}</p>}
+    <slot />
+  </div>
+  <div class="brilho" aria-hidden="true" />
+</section>
+
+<style>
+  .topo { position: relative; padding-top: clamp(9rem, 18vw, 14rem); padding-bottom: clamp(3rem, 7vw, 6rem); overflow: hidden; }
+  .apoio { margin-bottom: 1.5rem; }
+  .topo :global(h1) { max-width: 14ch; }
+  .texto { max-width: 52ch; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); margin-top: 2rem; }
+  .brilho {
+    position: absolute; z-index: -1; width: 70vw; height: 70vw; right: -25vw; top: -35vw; border-radius: 50%;
+    background: radial-gradient(circle, rgb(109 61 242 / 0.35), transparent 65%);
+  }
+</style>

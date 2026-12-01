@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+import TituloAnimado from '../components/TituloAnimado.astro';
+import ArteProjeto from '../components/ArteProjeto.astro';
+import Processo from '../components/Processo.astro';
+import Chamada from '../components/Chamada.astro';
+import Simbolo from '../components/Simbolo.astro';
+import { valores, numeros } from '../data/conteudo';
+---
+<Base titulo="Sobre nós" descricao="Conheça a Nexus, a agência que conecta estratégia, design e tecnologia.">
+  <TopoPagina
+    apoio="Sobre nós"
+    titulo="A história por trás da *Nexus.*"
+    texto="Uma agência criada para resolver um problema comum: marcas com peças soltas que não conversam entre si."
+  />
+
+  <section class="imagem-topo container" data-revelar>
+    <ArteProjeto categoria="identidade" variante={0} />
+    <p class="legenda">Espaço reservado para foto da equipe</p>
+  </section>
+
+  <!-- Nossa história -->
+  <section class="secao">
+    <div class="container historia">
+      <TituloAnimado class="titulo-md" texto="Começamos juntando o que estava *separado.*" />
+      <div class="historia-texto">
+        <p data-revelar>
+          A Nexus surgiu de uma percepção simples: as empresas investiam em marca, site e anúncios, mas cada coisa era feita por alguém diferente, com uma linguagem diferente. O resultado era dinheiro gasto e pouca conexão com o cliente.
+        </p>
+        <p class="suave" data-revelar style="--atraso:100ms">
+          Decidimos reunir tudo no mesmo lugar. Hoje cuidamos da identidade visual, do site, do tráfego pago, das redes sociais e das automações de atendimento, sempre com o mesmo plano por trás.
+        </p>
+        <p class="suave" data-revelar style="--atraso:200ms">
+          O nome veio daí. Nexus é ligação, ponto de encontro. É o centro do nosso símbolo, de onde saem todas as conexões.
+        </p>
+      </div>
+    </div>
+
+    <div class="container numeros">
+      {numeros.map((n, i) => (
+        <div data-revelar style={`--atraso:${i * 100}ms`}>
+          <strong>{n.valor}</strong>
+          <span class="suave">{n.rotulo}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Missão, visão e valores -->
+  <section class="secao secao-clara">
+    <div class="container mvv">
+      <div class="mvv-topo">
+        <TituloAnimado class="titulo-lg" texto="O que nos *move.*" />
+        <Simbolo tema="claro" class="mvv-simbolo" />
+      </div>
+      <div class="mvv-lista">
+        {valores.map((v, i) => (
+          <div class="mvv-item" data-revelar style={`--atraso:${i * 120}ms`}>
+            <h3>{v.titulo}</h3>
+            <p>{v.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Como trabalhamos -->
+  <section class="secao">
+    <div class="container cabeca">
+      <p class="apoio" data-revelar>Como trabalhamos</p>
+      <TituloAnimado class="titulo-lg" texto="Do diagnóstico ao *resultado.*" />
+    </div>
+    <Processo />
+  </section>
+
+  <Chamada />
+</Base>
+
+<style>
+  .imagem-topo :global(.arte) { aspect-ratio: 21 / 9; }
+  .legenda { font-size: 0.85rem; color: var(--texto-suave); margin-top: 0.75rem; }
+
+  .historia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); }
+  .historia :global(h2) { max-width: 13ch; }
+  .historia-texto { display: grid; gap: 1.25rem; font-size: 1.12rem; }
+
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--linha); }
+  .numeros > div { padding: 2rem 2rem 0 0; display: grid; gap: 0.5rem; }
+  .numeros > div + div { padding-left: 2rem; border-left: 1px solid var(--linha); }
+  .numeros strong { font-family: var(--fonte-titulo); font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--lilas); }
+
+  .mvv-topo { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .mvv-topo :global(.mvv-simbolo) { width: clamp(90px, 14vw, 170px); height: auto; flex: none; }
+  .mvv-lista { display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1.5px solid var(--navy); }
+  .mvv-item { padding: 2rem 2rem 0 0; }
+  .mvv-item + .mvv-item { padding-left: 2rem; border-left: 1px solid var(--linha); }
+  .mvv-item h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 1rem; color: var(--roxo); }
+  .mvv-item:first-child p { font-size: 1.25rem; }
+
+  .cabeca { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .cabeca :global(h2) { margin-top: 1rem; }
+
+  @media (max-width: 800px) {
+    .historia, .mvv-lista, .numeros { grid-template-columns: 1fr; }
+    .mvv-item + .mvv-item, .numeros > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linha); margin-top: 2rem; }
+  }
+</style>

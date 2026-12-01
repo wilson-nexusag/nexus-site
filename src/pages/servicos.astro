@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+import TituloAnimado from '../components/TituloAnimado.astro';
+import ListaServicos from '../components/ListaServicos.astro';
+import Templates from '../components/Templates.astro';
+import Processo from '../components/Processo.astro';
+import Faq from '../components/Faq.astro';
+import Formulario from '../components/Formulario.astro';
+import Letreiro from '../components/Letreiro.astro';
+---
+<Base titulo="Serviços" descricao="Tráfego pago, identidade visual, sites, criativos, redes sociais, marketing digital, softwares e chatbots.">
+  <TopoPagina
+    apoio="Serviços"
+    titulo="Serviços digitais para marcas que querem *crescer.*"
+    texto="Escolha um serviço ou conecte todos. Cada entrega é pensada para funcionar junto com as outras."
+  />
+
+  <section class="secao lista">
+    <div class="container">
+      <ListaServicos completo />
+    </div>
+  </section>
+
+  <Letreiro itens={['Institucional', 'Landing page', 'Portfólio', 'Catálogo']} reverso />
+
+  <!-- Templates de site -->
+  <section class="secao">
+    <div class="container">
+      <div class="cabeca">
+        <div>
+          <p class="apoio" data-revelar>Criação de sites</p>
+          <TituloAnimado class="titulo-lg" texto="Modelos prontos para *personalizar.*" />
+        </div>
+        <p class="suave" data-revelar>
+          Comece a partir de um dos nossos modelos e adapte tudo à sua marca: cores, textos, fotos e seções. Passe o mouse para ver a página rolar.
+        </p>
+      </div>
+      <Templates />
+    </div>
+  </section>
+
+  <!-- Processo -->
+  <section class="secao secao-processo">
+    <div class="container cabeca">
+      <div>
+        <p class="apoio" data-revelar>Como trabalhamos</p>
+        <TituloAnimado class="titulo-lg" texto="Cada etapa *conectada* à próxima." />
+      </div>
+    </div>
+    <Processo />
+  </section>
+
+  <!-- FAQ -->
+  <section class="secao">
+    <div class="container faq-grade">
+      <div>
+        <p class="apoio" data-revelar>Perguntas frequentes</p>
+        <TituloAnimado class="titulo-lg" texto="Tudo o que você *precisa saber.*" />
+      </div>
+      <Faq />
+    </div>
+  </section>
+
+  <!-- Formulário -->
+  <section class="secao secao-form" id="contato">
+    <div class="container form-grade">
+      <div class="form-texto">
+        <TituloAnimado class="titulo-lg" texto="Não sabe por onde *começar?*" />
+        <p class="suave" data-revelar>Marque os serviços que te interessam. A gente indica o melhor caminho no diagnóstico gratuito.</p>
+      </div>
+      <div class="form-caixa" data-revelar><Formulario /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lista { padding-top: 0; }
+  .cabeca { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .cabeca :global(h2) { margin-top: 1rem; max-width: 14ch; }
+  .cabeca > p { max-width: 42ch; }
+  .secao-processo { background: var(--navy); }
+
+  .faq-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .faq-grade > div:first-child { position: sticky; top: 120px; }
+  .faq-grade :global(h2) { margin-top: 1rem; }
+
+  .secao-form { border-top: 1px solid var(--linha); }
+  .form-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .form-texto { display: grid; gap: 1.5rem; position: sticky; top: 120px; }
+  .form-texto p { max-width: 40ch; font-size: 1.1rem; }
+  .form-caixa { background: var(--navy); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
+
+  @media (max-width: 900px) {
+    .cabeca, .faq-grade, .form-grade { grid-template-columns: 1fr; }
+    .faq-grade > div:first-child, .form-texto { position: static; }
+  }
+</style>

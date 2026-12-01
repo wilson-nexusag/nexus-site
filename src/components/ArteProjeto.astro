@@ -1,0 +1,111 @@
+---
+// Arte de espaço reservado para projetos/serviços sem imagem real.
+// Cada categoria tem uma composição própria, desenhada com as cores da marca.
+import type { Categoria } from '../data/servicos';
+interface Props {
+  categoria: Categoria;
+  variante?: number;
+  imagem?: string;
+  alt?: string;
+}
+const { categoria, variante = 0, imagem, alt = '' } = Astro.props;
+const paletas = [
+  ['#6d3df2', '#b79cff', '#ff8a3d'],
+  ['#261a50', '#ff8a3d', '#b79cff'],
+  ['#8a5cff', '#3fbf7f', '#ffffff'],
+  ['#160c32', '#b79cff', '#3fbf7f'],
+];
+const [fundo, a, b] = paletas[variante % paletas.length];
+---
+<div class:list={['arte', `arte-${categoria}`]} style={`--f:${fundo};--a:${a};--b:${b}`}>
+  {imagem ? (
+    <img src={imagem} alt={alt} loading="lazy" />
+  ) : (
+    <div class="comp" aria-hidden="true">
+      {categoria === 'sites' && (
+        <div class="janela">
+          <div class="barra"><i /><i /><i /></div>
+          <div class="tela">
+            <div class="hero-b" />
+            <div class="linhas"><i /><i /><i /></div>
+            <div class="blocos"><i /><i /></div>
+          </div>
+        </div>
+      )}
+      {categoria === 'identidade' && (
+        <div class="marca">
+          <div class="mono">N</div>
+          <div class="amostras"><i /><i /><i /><i /></div>
+        </div>
+      )}
+      {categoria === 'trafego' && (
+        <svg class="grafico" viewBox="0 0 200 120" preserveAspectRatio="none">
+          <polyline points="0,110 30,95 60,100 90,70 120,76 150,40 200,18" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="0,115 40,108 80,104 120,96 160,82 200,70" fill="none" stroke="var(--b)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" />
+        </svg>
+      )}
+      {categoria === 'marketing' && (
+        <div class="feed">{Array.from({ length: 9 }).map((_, i) => <i style={`--k:${i}`} />)}</div>
+      )}
+      {categoria === 'softwares' && (
+        <div class="chat">
+          <i class="r" /><i class="e" /><i class="r curto" /><i class="e longo" />
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+<style>
+  .arte {
+    position: relative; overflow: hidden; border-radius: var(--raio-grande);
+    background: var(--f); aspect-ratio: 4 / 3; isolation: isolate;
+  }
+  .arte::after {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--a) 45%, transparent), transparent 55%);
+  }
+  .arte img { width: 100%; height: 100%; object-fit: cover; }
+  .comp { position: absolute; inset: 12%; display: grid; place-items: center; transition: transform 0.9s var(--ease); }
+  :global(a:hover) .comp, :global(.ativo) .comp { transform: scale(1.04) rotate(-1deg); }
+
+  /* Sites */
+  .janela { width: 100%; height: 100%; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.5); display: flex; flex-direction: column; }
+  .barra { display: flex; gap: 5px; padding: 8px 10px; background: #ece9f5; }
+  .barra i { width: 7px; height: 7px; border-radius: 50%; background: #c9c3dc; }
+  .tela { flex: 1; padding: 8%; display: grid; gap: 8%; grid-template-rows: 1.2fr auto 1fr; }
+  .hero-b { border-radius: 8px; background: linear-gradient(120deg, var(--a), var(--b)); }
+  .linhas { display: grid; gap: 5px; }
+  .linhas i { height: 6px; border-radius: 3px; background: #ddd8ea; }
+  .linhas i:nth-child(2) { width: 70%; }
+  .linhas i:nth-child(3) { width: 45%; }
+  .blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+  .blocos i { border-radius: 6px; background: #ece9f5; }
+
+  /* Identidade */
+  .marca { width: 100%; height: 100%; display: grid; grid-template-rows: 1fr auto; gap: 8%; }
+  .mono { display: grid; place-items: center; font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(4rem, 12vw, 9rem); line-height: 1; color: var(--a); letter-spacing: -0.06em; }
+  .amostras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; height: 18%; min-height: 28px; }
+  .amostras i { border-radius: 6px; background: var(--a); }
+  .amostras i:nth-child(2) { background: var(--b); }
+  .amostras i:nth-child(3) { background: #fff; }
+  .amostras i:nth-child(4) { background: #1e1240; outline: 1px solid rgb(255 255 255 / 0.2); }
+
+  /* Tráfego */
+  .grafico { width: 100%; height: 70%; overflow: visible; }
+
+  /* Marketing */
+  .feed { height: 100%; max-width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .feed i { border-radius: 6px; background: var(--a); opacity: 0.55; }
+  .feed i:nth-child(odd) { opacity: 0.9; }
+  .feed i:nth-child(3n + 2) { background: var(--b); }
+  .feed i:nth-child(5) { background: #fff; opacity: 1; }
+
+  /* Softwares e chatbots */
+  .chat { width: 80%; display: flex; flex-direction: column; gap: 10px; }
+  .chat i { height: 30px; border-radius: 14px; width: 62%; }
+  .chat .r { background: rgb(255 255 255 / 0.9); border-bottom-left-radius: 4px; }
+  .chat .e { background: var(--a); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat .curto { width: 38%; }
+  .chat .longo { width: 74%; background: var(--b); }
+</style>

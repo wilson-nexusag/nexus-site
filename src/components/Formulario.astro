@@ -1,0 +1,71 @@
+---
+// Formulário de contato. O destino (site.formularioEndpoint) está vazio de propósito:
+// o backend será configurado depois. Enquanto isso, o envio mostra um aviso e não sai da página.
+import { site } from '../data/site';
+import { opcoesFormulario } from '../data/servicos';
+import Seta from './Seta.astro';
+const id = `f${Math.random().toString(36).slice(2, 7)}`;
+---
+<form class="formulario" method="post" action={site.formularioEndpoint || undefined} data-formulario data-endpoint={site.formularioEndpoint}>
+  <div class="campo">
+    <label for={`${id}-nome`}>Nome</label>
+    <input id={`${id}-nome`} name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required />
+  </div>
+  <div class="campo">
+    <label for={`${id}-whats`}>WhatsApp</label>
+    <input id={`${id}-whats`} name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(DDD) 99999-9999" required data-mascara-tel />
+  </div>
+  <div class="campo">
+    <label for={`${id}-empresa`}>Empresa ou projeto</label>
+    <input id={`${id}-empresa`} name="empresa" type="text" autocomplete="organization" placeholder="Nome da sua empresa" />
+  </div>
+
+  <fieldset>
+    <legend>Do que você precisa?</legend>
+    <div class="opcoes">
+      {opcoesFormulario.map((o) => (
+        <label class="opcao">
+          <input type="checkbox" name="servicos" value={o} />
+          <span class="marca" aria-hidden="true" />
+          <span>{o}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <button type="submit" class="botao botao-primario enviar">Quero meu diagnóstico gratuito <Seta /></button>
+  <p class="aviso" role="status" aria-live="polite" data-aviso></p>
+</form>
+
+<style>
+  .formulario { display: grid; gap: 1.75rem; }
+  .campo { display: grid; gap: 0.4rem; }
+  label, legend { font-weight: 600; font-size: 0.95rem; }
+  input[type='text'], input[type='tel'] {
+    background: transparent; border: 0; border-bottom: 1.5px solid var(--linha);
+    padding: 0.7rem 0; font-size: 1.1rem; outline: none; transition: border-color 0.3s; border-radius: 0;
+  }
+  input::placeholder { color: var(--texto-suave); opacity: 0.7; }
+  input[type='text']:focus, input[type='tel']:focus { border-color: var(--lilas); }
+
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { margin-bottom: 0.9rem; }
+  .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .opcao {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; cursor: pointer;
+    border: 1.5px solid var(--linha); border-radius: var(--raio); font-weight: 500; transition: border-color 0.3s, background-color 0.3s;
+  }
+  .opcao:hover { border-color: rgb(183 156 255 / 0.5); }
+  .opcao input { position: absolute; opacity: 0; pointer-events: none; }
+  .marca { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--texto-suave); position: relative; transition: background-color 0.3s, border-color 0.3s; }
+  .marca::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform 0.3s var(--ease); }
+  .opcao:has(input:checked) { border-color: var(--lilas); background: rgb(183 156 255 / 0.08); }
+  .opcao:has(input:checked) .marca { background: var(--lilas); border-color: var(--lilas); }
+  .opcao:has(input:checked) .marca::after { transform: rotate(45deg) scale(1); }
+  .opcao:has(input:focus-visible) { outline: 2px solid var(--lilas); outline-offset: 2px; }
+
+  .enviar { justify-content: center; padding-block: 1.15rem; font-size: 1.05rem; }
+  .aviso { min-height: 1.5em; font-size: 0.95rem; color: var(--lilas); }
+
+  @media (max-width: 520px) { .opcoes { grid-template-columns: 1fr; } }
+</style>

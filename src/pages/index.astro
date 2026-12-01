@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import TituloAnimado from '../components/TituloAnimado.astro';
+import Simbolo from '../components/Simbolo.astro';
+import Seta from '../components/Seta.astro';
+import Letreiro from '../components/Letreiro.astro';
+import ListaServicos from '../components/ListaServicos.astro';
+import FaixaProjetos from '../components/FaixaProjetos.astro';
+import ArteProjeto from '../components/ArteProjeto.astro';
+import Formulario from '../components/Formulario.astro';
+import { servicos } from '../data/servicos';
+---
+<Base titulo="Início">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grade">
+      <div class="hero-texto">
+        <TituloAnimado tag="h1" class="titulo-xl" texto="Sua marca *conectada* a tudo que faz ela crescer." />
+        <p class="lead suave" data-revelar style="--atraso:500ms">
+          Identidade, site, tráfego, conteúdo e automação trabalhando juntos. Um só time cuidando de cada ponto de contato da sua marca.
+        </p>
+        <div class="acoes" data-revelar style="--atraso:650ms">
+          <a href="#contato" class="botao botao-primario">Diagnóstico gratuito <Seta /></a>
+          <a href="/projetos" class="botao botao-contorno">Ver projetos</a>
+        </div>
+      </div>
+
+      <div class="hero-simbolo" data-parallax>
+        <Simbolo />
+        <span class="rotulo r-topo">Sites</span>
+        <span class="rotulo r-dir">Tráfego</span>
+        <span class="rotulo r-base">Automação</span>
+        <span class="rotulo r-esq">Marca</span>
+      </div>
+    </div>
+  </section>
+
+  <Letreiro itens={servicos.map((s) => s.titulo)} />
+
+  <!-- Sobre (resumo) -->
+  <section class="secao secao-clara sobre">
+    <div class="container sobre-grade">
+      <div>
+        <p class="apoio" data-revelar>Sobre a Nexus</p>
+        <TituloAnimado class="titulo-lg" texto="Nexus quer dizer *conexão.* É isso que a gente faz." />
+      </div>
+      <div class="sobre-texto">
+        <p data-revelar>
+          Muita empresa tem um logo de um lugar, o site de outro e os anúncios com um terceiro. Nada conversa. A Nexus nasceu para juntar essas pontas: estratégia, design e tecnologia no mesmo plano.
+        </p>
+        <p class="suave" data-revelar style="--atraso:100ms">
+          Somos um time enxuto, próximo e direto. Você fala com quem faz, acompanha cada etapa e sabe exatamente o que está sendo entregue.
+        </p>
+        <a href="/sobre" class="link-seta" data-revelar style="--atraso:200ms">Conheça a Nexus <Seta /></a>
+      </div>
+      <div class="sobre-imagem" data-revelar>
+        <ArteProjeto categoria="identidade" variante={1} />
+        <p class="legenda">Espaço reservado para foto da equipe ou do escritório</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços (resumo) -->
+  <section class="secao">
+    <div class="container">
+      <div class="cabeca">
+        <div>
+          <p class="apoio" data-revelar>Serviços</p>
+          <TituloAnimado class="titulo-lg" texto="Tudo o que a sua marca precisa, num *só lugar.*" />
+        </div>
+        <a href="/servicos" class="link-seta" data-revelar>Todos os serviços <Seta /></a>
+      </div>
+      <ListaServicos />
+    </div>
+  </section>
+
+  <!-- Projetos (resumo) -->
+  <section class="secao projetos">
+    <div class="container cabeca">
+      <div>
+        <p class="apoio" data-revelar>Projetos</p>
+        <TituloAnimado class="titulo-lg" texto="Trabalhos que *saíram do papel.*" />
+      </div>
+      <a href="/projetos" class="link-seta" data-revelar>Ver todos os projetos <Seta /></a>
+    </div>
+    <div data-revelar><FaixaProjetos /></div>
+    <p class="container dica suave">Arraste para o lado</p>
+  </section>
+
+  <!-- Contato -->
+  <section class="secao contato" id="contato">
+    <div class="container contato-grade">
+      <div class="contato-texto">
+        <p class="apoio" data-revelar>Contato</p>
+        <TituloAnimado class="titulo-lg" texto="Peça o seu *diagnóstico gratuito.*" />
+        <p class="suave" data-revelar>
+          Preencha o formulário e conte do que precisa. Analisamos a sua presença digital e voltamos com um caminho claro para os próximos passos.
+        </p>
+      </div>
+      <div class="contato-form" data-revelar>
+        <Formulario />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: min(100svh, 1000px); display: grid; align-items: center; padding-block: 8rem 4rem; overflow: hidden; }
+  .hero::before {
+    content: ''; position: absolute; z-index: -1; inset: auto -20% -40% auto; width: 90vw; height: 90vw; border-radius: 50%;
+    background: radial-gradient(circle, rgb(109 61 242 / 0.4), transparent 62%);
+  }
+  .hero-grade { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+  .hero-texto :global(h1) { max-width: 11ch; }
+  .lead { max-width: 46ch; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); margin-top: 2rem; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+
+  .hero-simbolo { position: relative; aspect-ratio: 1; transform: translate(var(--px, 0), var(--py, 0)); transition: transform 0.8s var(--ease); }
+  .hero-simbolo :global(.simbolo) { width: 100%; height: 100%; }
+  .rotulo {
+    position: absolute; font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(0.85rem, 0.7rem + 0.4vw, 1.05rem);
+    color: var(--texto-suave); opacity: 0; animation: surgir 0.8s var(--ease) forwards;
+  }
+  .r-topo { top: -2%; left: 58%; animation-delay: 1.4s; }
+  .r-dir { top: 44%; right: -6%; animation-delay: 1.55s; }
+  .r-base { bottom: 4%; left: 64%; animation-delay: 1.7s; }
+  .r-esq { top: 44%; left: -4%; animation-delay: 1.85s; }
+  @keyframes surgir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Cabeça de seção com link à direita */
+  .cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .cabeca :global(h2) { max-width: 14ch; margin-top: 1rem; }
+
+  /* Sobre */
+  .sobre-grade { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+  .sobre-grade > div:first-child { grid-column: 1 / span 7; }
+  .sobre-grade :global(h2) { margin-top: 1rem; }
+  .sobre-texto { grid-column: 8 / span 5; display: grid; gap: 1.25rem; justify-items: start; padding-top: 2.5rem; font-size: 1.1rem; }
+  .sobre-imagem { grid-column: 1 / span 9; margin-top: clamp(1rem, 3vw, 3rem); }
+  .sobre-imagem :global(.arte) { aspect-ratio: 21 / 9; }
+  .legenda { font-size: 0.85rem; color: var(--texto-suave); margin-top: 0.75rem; }
+
+  .dica { margin-top: 1.5rem; font-size: 0.9rem; }
+
+  /* Contato */
+  .contato { border-top: 1px solid var(--linha); }
+  .contato-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .contato-texto { position: sticky; top: 120px; display: grid; gap: 1.5rem; }
+  .contato-texto p.suave { max-width: 42ch; font-size: 1.1rem; }
+  .contato-form { background: var(--navy); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
+
+  @media (max-width: 900px) {
+    .hero-grade { grid-template-columns: 1fr; }
+    .hero-simbolo { width: min(78%, 380px); margin-inline: auto; order: -1; }
+    .hero { padding-top: 7rem; }
+    .sobre-grade > div, .sobre-texto, .sobre-imagem { grid-column: 1 / -1 !important; }
+    .sobre-texto { padding-top: 0; }
+    .contato-grade { grid-template-columns: 1fr; }
+    .contato-texto { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rotulo { animation: none; opacity: 1; } }
+</style>

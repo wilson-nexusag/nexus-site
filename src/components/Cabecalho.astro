@@ -1,0 +1,72 @@
+---
+import { menu } from '../data/site';
+import Seta from './Seta.astro';
+const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="cabecalho" data-cabecalho>
+  <div class="container barra">
+    <a href="/" class="logo" aria-label="Nexus, página inicial">
+      <img src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="140" height="50" />
+    </a>
+
+    <nav class="menu" id="menu-principal" aria-label="Principal">
+      <ul>
+        {menu.map((item) => (
+          <li>
+            <a href={item.href} aria-current={atual === item.href ? 'page' : undefined}>{item.rotulo}</a>
+          </li>
+        ))}
+      </ul>
+      <a href="/contato" class="botao botao-primario cta-menu">Diagnóstico gratuito <Seta /></a>
+    </nav>
+
+    <button class="abrir" aria-expanded="false" aria-controls="menu-principal" data-abrir-menu>
+      <span class="sr-only">Abrir menu</span>
+      <i /><i />
+    </button>
+  </div>
+</header>
+
+<style>
+  .cabecalho {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    transition: background-color 0.4s, backdrop-filter 0.4s, transform 0.5s var(--ease);
+  }
+  .cabecalho:global(.rolou) { background: rgb(22 12 50 / 0.78); backdrop-filter: blur(14px); }
+  .cabecalho:global(.escondido) { transform: translateY(-100%); }
+  .barra { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .logo img { width: 132px; height: auto; }
+
+  .menu { display: flex; align-items: center; gap: 2.5rem; }
+  .menu ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  .menu ul a { font-weight: 600; font-size: 0.98rem; color: var(--texto-suave); position: relative; transition: color 0.3s; }
+  .menu ul a:hover, .menu ul a[aria-current] { color: var(--branco); }
+  .menu ul a[aria-current]::after {
+    content: ''; position: absolute; left: 50%; bottom: -10px; width: 5px; height: 5px;
+    transform: translateX(-50%) rotate(45deg); background: var(--lilas); border-radius: 1px;
+  }
+  .cta-menu { padding: 0.8rem 1.15rem; font-size: 0.95rem; }
+
+  .abrir { display: none; }
+
+  @media (max-width: 960px) {
+    .abrir {
+      display: grid; gap: 7px; place-content: center; width: 48px; height: 48px;
+      background: none; border: 1.5px solid var(--linha); border-radius: var(--raio); cursor: pointer; position: relative; z-index: 2;
+    }
+    .abrir i { display: block; width: 20px; height: 2px; background: var(--branco); border-radius: 2px; transition: transform 0.4s var(--ease); }
+    .abrir[aria-expanded='true'] i:first-of-type { transform: translateY(4.5px) rotate(45deg); }
+    .abrir[aria-expanded='true'] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
+
+    .menu {
+      position: fixed; inset: 0; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 6rem var(--gutter) 3rem; background: var(--navy-fundo);
+      clip-path: inset(0 0 100% 0); transition: clip-path 0.7s var(--ease); gap: 3rem;
+    }
+    .menu:global(.aberto) { clip-path: inset(0); }
+    .menu ul { flex-direction: column; gap: 0.5rem; }
+    .menu ul a { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(2.2rem, 9vw, 3.5rem); letter-spacing: -0.03em; color: var(--branco); }
+    .menu ul a[aria-current] { color: var(--lilas); }
+    .menu ul a[aria-current]::after { display: none; }
+  }
+</style>

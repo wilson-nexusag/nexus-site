@@ -1,0 +1,58 @@
+// Verifica as regras de docs/regras-de-conteudo.md no código do site.
+// Roda sozinho antes de todo build (npm run build). Para rodar à parte: npm run check:regras
+import fs from 'node:fs';
+import path from 'node:path';
+
+const RAIZ = path.resolve(import.meta.dirname, '..');
+const PASTAS = ['src', 'public'];
+const EXTENSOES = new Set(['.astro', '.ts', '.js', '.mjs', '.css', '.html', '.md', '.mdx', '.json', '.svg']);
+
+const fontesProibidas = [
+  'Inter', 'Manrope', 'Outfit', 'Plus Jakarta Sans', 'DM Sans', 'Space Grotesk', 'Satoshi', 'General Sans',
+  'Poppins', 'Montserrat', 'Roboto', 'Open Sans', 'Lato', 'Nunito', 'Raleway', 'Geist', 'IBM Plex Sans',
+  'Work Sans', 'Sora', 'Instrument Serif', 'Fraunces', 'Playfair Display',
+];
+const iconesProibidos = [
+  'lucide', 'heroicons', 'feather-icons', 'react-feather', 'tabler', 'phosphor', 'font-awesome', 'fontawesome',
+  'material-icons', 'material-symbols', 'bootstrap-icons', 'ionicons',
+];
+
+const regras = [
+  { nome: 'Travessão ou meia-risca', re: /[—–]/ },
+  { nome: 'Ponto médio ou bolinha separadora', re: /[·•]/ },
+  { nome: 'Cápsula: border-radius 999px/9999px', re: /border-radius\s*:\s*9{3,}px/i },
+  { nome: 'Cápsula: rounded-full', re: /\brounded-full\b/ },
+  { nome: 'Numeral marcando tópico (01, /01, Nº 01, Etapa 01)', re: /(?:>|["'`]|^)\s*(?:\/?0[1-9]|N[ºo°]\s*\d+|Etapa\s+\d+)\s*(?:<|["'`]|$)/ },
+  { nome: 'Biblioteca de ícones proibida', re: new RegExp(`(?:from|import|href|src)[^\\n]*(?:${iconesProibidos.join('|')})`, 'i') },
+  { nome: 'Fonte proibida', re: new RegExp(`(?:font-family|@fontsource[-\\w]*/|fonts\\.googleapis\\.com[^\\n]*family=)[^;\\n]*\\b(?:${fontesProibidas.map((f) => f.replace(/ /g, '[ +-]')).join('|')})\\b`, 'i') },
+  { nome: 'Emoji', re: /\p{Extended_Pictographic}/u, ignorar: /©|®|™/ },
+];
+
+function arquivos(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return arquivos(p);
+    return EXTENSOES.has(path.extname(e.name)) ? [p] : [];
+  });
+}
+
+const problemas = [];
+for (const arq of PASTAS.flatMap((p) => arquivos(path.join(RAIZ, p)))) {
+  const linhas = fs.readFileSync(arq, 'utf8').split(/\r?\n/);
+  linhas.forEach((linha, i) => {
+    for (const r of regras) {
+      if (!r.re.test(linha)) continue;
+      if (r.ignorar && !r.re.test(linha.replace(new RegExp(r.ignorar, 'g'), ''))) continue;
+      problemas.push(`${path.relative(RAIZ, arq)}:${i + 1}  [${r.nome}]  ${linha.trim().slice(0, 110)}`);
+    }
+  });
+}
+
+if (problemas.length) {
+  console.error(`\nRegras de conteúdo violadas (${problemas.length}). Veja docs/regras-de-conteudo.md\n`);
+  for (const p of problemas) console.error('  ' + p);
+  console.error('');
+  process.exit(1);
+}
+console.log('Regras de conteúdo: tudo certo.');

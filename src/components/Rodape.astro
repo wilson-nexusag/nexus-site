@@ -1,0 +1,66 @@
+---
+import { menu, site } from '../data/site';
+import { servicos } from '../data/servicos';
+import Simbolo from './Simbolo.astro';
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="container">
+    <div class="grade">
+      <div class="marca">
+        <img src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="180" height="64" />
+        <p class="suave">{site.descricao}</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <p class="rotulo">Navegação</p>
+        <ul>{menu.map((m) => <li><a href={m.href}>{m.rotulo}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="rotulo">Serviços</p>
+        <ul>{servicos.map((s) => <li><a href="/servicos">{s.titulo}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="rotulo">Contato</p>
+        <ul>
+          <li>WhatsApp: {site.contato.whatsapp}</li>
+          <li>E-mail: {site.contato.email}</li>
+          <li>Instagram: {site.contato.instagram}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gigante" aria-hidden="true">
+      <span>ne</span><Simbolo animado={false} class="x" /><span>us</span>
+    </div>
+
+    <div class="base suave">
+      <p>© {ano} Nexus Agência. Todos os direitos reservados.</p>
+      <a href="#topo">Voltar ao topo</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rodape { padding-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--linha); overflow: hidden; }
+  .grade { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr; gap: 3rem; }
+  .marca img { width: 170px; height: auto; margin-bottom: 1.25rem; }
+  .marca p { max-width: 34ch; }
+  .rotulo { font-weight: 700; margin-bottom: 1rem; color: var(--lilas); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; color: var(--texto-suave); }
+  ul a { transition: color 0.3s; }
+  ul a:hover { color: var(--branco); }
+
+  .gigante {
+    display: flex; align-items: center; justify-content: center; gap: 0.02em;
+    font-family: var(--fonte-titulo); font-weight: 800; letter-spacing: -0.06em; line-height: 0.8;
+    font-size: clamp(6rem, 26vw, 24rem); color: rgb(255 255 255 / 0.06);
+    margin: clamp(3rem, 6vw, 5rem) 0 1rem; user-select: none;
+  }
+  .gigante :global(.x) { width: 0.92em; height: 0.92em; opacity: 0.08; filter: grayscale(1) brightness(3); margin-inline: -0.04em; }
+
+  .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem 2rem; border-top: 1px solid var(--linha); font-size: 0.9rem; }
+  .base a:hover { color: var(--branco); }
+
+  @media (max-width: 900px) { .grade { grid-template-columns: 1fr 1fr; } .marca { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .grade { grid-template-columns: 1fr; } }
+</style>

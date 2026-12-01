@@ -1,0 +1,67 @@
+---
+// Galeria de projetos com filtro por categoria. Layout em mosaico com tamanhos variados
+// (nada de grade uniforme de cards).
+import { projetos, categoriasProjetos, rotuloCategoria } from '../data/projetos';
+import ArteProjeto from './ArteProjeto.astro';
+---
+<div class="galeria" data-galeria>
+  <div class="filtros" role="tablist" aria-label="Filtrar projetos por categoria">
+    <button role="tab" aria-selected="true" data-filtro="todos">Todos</button>
+    {categoriasProjetos.map((c) => (
+      <button role="tab" aria-selected="false" data-filtro={c.id}>{c.rotulo}</button>
+    ))}
+  </div>
+
+  <ul class="mosaico">
+    {projetos.map((p, i) => (
+      <li class="item" data-categoria={p.categoria} data-revelar style={`--atraso:${(i % 3) * 90}ms`}>
+        <a href={p.link || '#'} target={p.link ? '_blank' : undefined} rel={p.link ? 'noopener' : undefined}>
+          <ArteProjeto categoria={p.categoria} variante={i} imagem={p.imagem} alt={p.titulo} />
+          <div class="info">
+            <h3>{p.titulo}</h3>
+            <p class="suave">{rotuloCategoria(p.categoria)}, {p.cliente}, {p.ano}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="vazio suave" hidden data-vazio>Nenhum projeto nesta categoria ainda.</p>
+</div>
+
+<style>
+  .filtros { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--linha); }
+  .filtros button {
+    background: none; border: 0; padding: 0.9rem 0; cursor: pointer; font-weight: 600; color: var(--texto-suave);
+    position: relative; transition: color 0.3s;
+  }
+  .filtros button::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--lilas);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease);
+  }
+  .filtros button:hover { color: var(--branco); }
+  .filtros button[aria-selected='true'] { color: var(--branco); }
+  .filtros button[aria-selected='true']::after { transform: scaleX(1); }
+
+  .mosaico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 2rem); }
+  /* Ritmo em ciclos de 6: largo/estreito, estreito/largo, meio/meio. O segundo de cada par desce um pouco. */
+  .item { grid-column: span 6; }
+  .item:nth-child(6n + 1), .item:nth-child(6n + 4) { grid-column: span 7; }
+  .item:nth-child(6n + 2), .item:nth-child(6n + 3) { grid-column: span 5; }
+  .item:nth-child(even) { margin-top: clamp(2rem, 6vw, 5rem); }
+  .item[hidden] { display: none; }
+
+  .info { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1rem; flex-wrap: wrap; }
+  .info h3 { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); letter-spacing: -0.025em; }
+  .info p { font-size: 0.95rem; }
+  a:hover h3 { color: var(--lilas); }
+
+  /* Quando há filtro ativo, o mosaico vira uma grade regular para não sobrar buracos */
+  .galeria:global(.filtrado) .item { grid-column: span 6 !important; margin-top: 0 !important; }
+  .galeria:global(.filtrado) .item :global(.arte) { aspect-ratio: 4 / 3; }
+
+  @media (max-width: 760px) {
+    .item, .galeria:global(.filtrado) .item { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+    .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+    .filtros button { white-space: nowrap; }
+  }
+</style>
