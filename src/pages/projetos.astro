@@ -1,14 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import TopoPagina from '../components/TopoPagina.astro';
-import TituloAnimado from '../components/TituloAnimado.astro';
-import ArteProjeto from '../components/ArteProjeto.astro';
-import GaleriaProjetos from '../components/GaleriaProjetos.astro';
+import IdentidadeVisual from '../components/IdentidadeVisual.astro';
+import TunelCriativos from '../components/TunelCriativos.astro';
+import VitrineModelos from '../components/VitrineModelos.astro';
 import Chamada from '../components/Chamada.astro';
-import { projetos, rotuloCategoria } from '../data/projetos';
-const destaques = projetos.filter((p) => p.destaque).slice(0, 3);
 ---
-<Base titulo="Projetos" descricao="Projetos de identidade visual, sites, tráfego pago, marketing digital, softwares e chatbots.">
+<Base titulo="Projetos" descricao="Projetos de identidade visual, criativos para anúncios e sites feitos pela Nexus.">
   <TopoPagina
     apoio="Projetos"
     titulo="Projetos criativos e *casos reais.*"
@@ -16,48 +14,14 @@ const destaques = projetos.filter((p) => p.destaque).slice(0, 3);
     trilha
   />
 
-  <!-- Destaques em tamanho grande, empilhados ao rolar -->
-  <section class="destaques container">
-    {destaques.map((p, i) => (
-      <article class="destaque-item" style={`--i:${i}`}>
-        <a href={p.link || '#'} class="destaque-link">
-          <ArteProjeto categoria={p.categoria} variante={i} imagem={p.imagem} alt={p.titulo} />
-          <div class="destaque-info">
-            <h2>{p.titulo}</h2>
-            <p>{rotuloCategoria(p.categoria)}, {p.cliente}, {p.ano}</p>
-          </div>
-        </a>
-      </article>
-    ))}
-  </section>
+  <!-- Identidade visual: kits de marca empilhados ao rolar -->
+  <IdentidadeVisual />
 
-  <section class="secao">
-    <div class="container">
-      <div class="cabeca">
-        <TituloAnimado class="titulo-lg" texto="Da ideia ao *impacto.*" />
-      </div>
-      <GaleriaProjetos />
-    </div>
-  </section>
+  <!-- Criativos: túnel 3D com os criativos da Início -->
+  <TunelCriativos />
+
+  <!-- Criação e desenvolvimento: a vitrine de sites da Início -->
+  <VitrineModelos />
 
   <Chamada titulo="O próximo projeto pode ser *o seu.*" />
 </Base>
-
-<style>
-  .destaques { display: grid; gap: 2rem; padding-bottom: 2rem; }
-  .destaque-item { position: sticky; top: calc(100px + var(--i) * 28px); }
-  .destaque-link { display: block; position: relative; border-radius: var(--raio-grande); overflow: hidden; box-shadow: 0 -20px 60px -30px rgb(0 0 0 / 0.8); }
-  .destaque-link :global(.arte) { aspect-ratio: 16 / 8; border-radius: 0; }
-  .destaque-info {
-    position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap;
-    padding: clamp(1.25rem, 3vw, 2.5rem); background: linear-gradient(transparent, rgb(22 12 50 / 0.85));
-  }
-  .destaque-info h2 { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3.5rem); }
-  .destaque-info p { color: rgb(255 255 255 / 0.8); }
-  .cabeca { margin-bottom: clamp(2rem, 4vw, 3rem); }
-
-  @media (max-width: 700px) {
-    .destaque-link :global(.arte) { aspect-ratio: 4 / 5; }
-    .destaque-item { top: calc(90px + var(--i) * 16px); }
-  }
-</style>

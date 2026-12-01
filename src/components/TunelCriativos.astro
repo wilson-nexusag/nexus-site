@@ -1,0 +1,230 @@
+---
+// Criativos em túnel 3D (Perspective Tunnel Hero adaptado para HTML estático, sem React).
+// A rolagem vira viagem: os criativos da Início nascem no fundo do túnel, passam em volta do nome da seção e saem
+// pela frente da tela. O mouse mexe a câmera de leve. Nas pontas (começo subindo, fim descendo) a rolagem volta
+// para a página. Toda a animação mora em src/scripts/tunel.ts; sem JS, aparece só o nome da seção.
+import { criativos, rotuloTipo } from '../data/criativos';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  convite?: string;
+  autoPlay?: boolean;
+  duracao?: number; // com autoPlay, os segundos de uma viagem inteira
+}
+const {
+  titulo = 'Criativos',
+  descricao = 'Cards, carrosséis e motions feitos para cada nicho. Role para atravessar o túnel.',
+  convite = 'Role para explorar',
+  autoPlay = false,
+  duracao = 14,
+} = Astro.props;
+---
+<section
+  class="pt-root"
+  id="criativos"
+  aria-label={titulo}
+  data-tunel
+  data-autoplay={autoPlay ? '' : undefined}
+  data-duracao={duracao}
+>
+  <!-- a grade de pontos e a luz no centro -->
+  <div class="pt-grid"></div>
+  <div class="pt-glow"></div>
+
+  <!-- os anéis de profundidade -->
+  <div class="pt-ring"></div>
+  <div class="pt-ring pt-ring--outer"></div>
+
+  <!-- o nome da seção no meio do túnel -->
+  <div class="pt-copy" data-tunel-copy>
+    <h2 class="pt-title">{titulo}</h2>
+    {descricao && <p class="pt-description">{descricao}</p>}
+  </div>
+
+  <!-- o convite para rolar, que some no começo da viagem -->
+  {convite && (
+    <div class="pt-hint" data-tunel-hint>
+      <span>{convite}</span>
+      <div class="pt-hint__line"></div>
+    </div>
+  )}
+
+  <!-- o espaço 3D dos cartões -->
+  <div class="pt-space">
+    {criativos.map((c) => (
+      <div class="pt-card" data-tunel-card>
+        <div class="pt-card__frame">
+          <img class="pt-card__img" src={c.imagens[0]} alt={`${rotuloTipo(c)}, ${c.nicho}`} loading="lazy" decoding="async" draggable="false" />
+          <div class="pt-card__shade">
+            <span class="pt-card__title">{c.nicho}</span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .pt-root {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    margin: 0;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    perspective: 1200px;
+    background: var(--fundo);
+    color: #fff;
+    text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pt-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--navy) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 60%, transparent 100%);
+    opacity: 0.65;
+    pointer-events: none;
+  }
+  .pt-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgb(109 61 242 / 0.2) 0%, transparent 75%);
+    pointer-events: none;
+  }
+  .pt-ring {
+    position: absolute;
+    width: calc(48 * var(--pt-vmin, 9px));
+    height: calc(48 * var(--pt-vmin, 9px));
+    border: 1px solid rgb(183 156 255 / 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .pt-ring--outer {
+    width: calc(76 * var(--pt-vmin, 9px));
+    height: calc(76 * var(--pt-vmin, 9px));
+    border: 1px dashed rgb(255 255 255 / 0.1);
+  }
+
+  .pt-copy {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 36rem;
+    padding: 0 24px;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .js .pt-copy { opacity: 0.25; transform: scale(0.7); }
+  .pt-title {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    background: linear-gradient(to bottom, #fff, #fff, rgb(255 255 255 / 0.4));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .pt-description {
+    max-width: 36ch;
+    margin: 16px 0 0;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 20px;
+    color: var(--texto-suave);
+  }
+
+  .pt-hint {
+    position: absolute;
+    bottom: 32px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    pointer-events: none;
+  }
+  .pt-hint__line { width: 1px; height: 24px; background: linear-gradient(to bottom, var(--roxo), transparent); }
+
+  .pt-space { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+  .pt-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 220px;
+    aspect-ratio: 4 / 5;
+    opacity: 0;
+    will-change: transform;
+    pointer-events: auto;
+  }
+  .pt-card__frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--superficie-2);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15), 0 25px 50px -12px rgb(0 0 0 / 0.9);
+    transition: box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .pt-card__frame:hover { box-shadow: 0 0 0 1px rgb(183 156 255 / 0.7), 0 25px 50px -12px rgb(109 61 242 / 0.25); }
+  .pt-card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0, 0, 0.2, 1);
+    -webkit-user-drag: none;
+  }
+  .pt-card__frame:hover .pt-card__img { transform: scale(1.1); }
+  .pt-card__shade {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.1), transparent);
+  }
+  .pt-card__title {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    color: rgb(255 255 255 / 0.95);
+    filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+  }
+
+  /* os tamanhos seguem a largura do túnel, não a da tela */
+  @container (min-width: 640px) {
+    .pt-title { font-size: 72px; }
+    .pt-description { font-size: 16px; line-height: 24px; }
+    .pt-card__shade { padding: 20px; }
+    .pt-card__title { font-size: 14px; line-height: 20px; }
+  }
+  @container (min-width: 768px) {
+    .pt-title { font-size: 96px; }
+  }
+</style>

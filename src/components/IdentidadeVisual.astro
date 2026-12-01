@@ -1,0 +1,174 @@
+---
+// Identidade visual na página de Projetos: um cartão claro por marca, empilhados ao rolar.
+// Em cada cartão: o nome grande, os layouts do kit em etiquetas, três recortes da prancha (logo, paleta e variações),
+// um texto curto e o botão que abre a prancha inteira. A paleta da marca ocupa a coluna da esquerda, no lugar
+// de um número. As primeiras marcas aparecem abertas; o botão no fim mostra as outras (sem JS, todas aparecem).
+import TituloAnimado from './TituloAnimado.astro';
+import Seta from './Seta.astro';
+import { marcasIdentidade, layoutsIdentidade, recortesPrancha, quantasAbertas } from '../data/identidade';
+
+const restantes = marcasIdentidade.length - quantasAbertas;
+---
+<section class="secao identidade" id="identidade-visual">
+  <div class="container cabeca">
+    <div>
+      <p class="apoio" data-revelar>Identidade visual</p>
+      <TituloAnimado class="titulo-lg" texto="Marcas com *kit completo* de identidade." />
+    </div>
+    <p class="suave" data-revelar>
+      Cada marca sai com logo em cinco layouts e cinco versões de cor, paleta e tipografia definidas. As marcas abaixo são modelos de portfólio.
+    </p>
+  </div>
+
+  <div class="container">
+    <div class="kits" data-kits>
+      {marcasIdentidade.map((m, i) => {
+        const prancha = `/identidade/${m.slug}.jpg`;
+        return (
+          <article class="kit" data-extra={i >= quantasAbertas ? '' : undefined}>
+            <div class="kit-lado">
+              <span class="kit-segmento">{m.segmento}</span>
+              <span class="kit-paleta" aria-label={`Paleta: ${m.paleta.join(', ')}`}>
+                {m.paleta.map((cor) => <i style={`background:${cor}`} />)}
+              </span>
+            </div>
+
+            <div class="kit-corpo">
+              <h3>{m.nome}</h3>
+              <ul class="kit-tags" aria-label="Layouts do logo incluídos">
+                {layoutsIdentidade.map((l) => <li>{l}</li>)}
+              </ul>
+
+              <div class="kit-linha">
+                {recortesPrancha.map((r) => (
+                  <button
+                    type="button"
+                    class="recorte"
+                    style={`--x:${r.x};--y:${r.y};--l:${r.l}`}
+                    data-prancha={prancha}
+                    data-nome={m.nome}
+                    aria-label={`Ampliar a prancha de ${m.nome}: ${r.rotulo.toLowerCase()}`}
+                  >
+                    <img src={prancha} alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" />
+                  </button>
+                ))}
+
+                <div class="kit-texto">
+                  <p>Kit pensado para {m.segmento.toLowerCase()}: logo, paleta, tipografia e as versões para fundo claro, escuro e da marca.</p>
+                  <button type="button" class="kit-abrir" data-prancha={prancha} data-nome={m.nome}>
+                    Ver o kit completo <Seta />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    {restantes > 0 && (
+      <div class="kits-mais">
+        <button type="button" class="botao botao-contorno" data-kits-mais data-magnetico>
+          Ver as outras {restantes} marcas <Seta />
+        </button>
+      </div>
+    )}
+  </div>
+
+  <dialog class="kit-caixa" data-kit-caixa aria-label="Prancha de identidade visual">
+    <div class="kit-caixa-corpo">
+      <img data-kit-imagem alt="" width="1500" height="1000" />
+      <div class="kit-caixa-base">
+        <strong data-kit-nome></strong>
+        <button type="button" class="botao botao-contorno" data-kit-fechar>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .cabeca { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .cabeca :global(h2) { margin-top: 1rem; max-width: 14ch; }
+  .cabeca > p { max-width: 42ch; }
+
+  /* Pilha: cada cartão gruda no topo e o seguinte passa por cima */
+  .kits { display: grid; gap: 1.25rem; }
+  .kit {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    grid-template-columns: minmax(150px, 0.9fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.75rem);
+    border-radius: var(--raio-grande);
+    background: var(--carta);
+    color: var(--carta-texto);
+    box-shadow: 0 -24px 60px -30px rgb(0 0 0 / 0.85);
+  }
+  .js .kits:not(.todas) .kit[data-extra] { display: none; }
+
+  .kit-lado { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+  .kit-segmento { font-family: var(--fonte-titulo); font-style: italic; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.1; color: var(--roxo); }
+  .kit-paleta { display: flex; gap: 0.4rem; }
+  .kit-paleta i { width: clamp(30px, 3vw, 42px); aspect-ratio: 1; border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(30 18 64 / 0.1); }
+
+  .kit-corpo { min-width: 0; }
+  .kit h3 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); letter-spacing: -0.03em; }
+  .kit-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 clamp(1.5rem, 3vw, 2.25rem); padding: 0; list-style: none; }
+  .kit-tags li { padding: 0.35em 0.9em; border: 1px solid rgb(30 18 64 / 0.18); border-radius: 8px; font-size: 0.88rem; color: #5b5470; }
+
+  .kit-linha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, 1.15fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); align-items: start; }
+
+  /* Recorte de uma área da prancha: a imagem inteira é posicionada para mostrar só aquele pedaço */
+  .recorte {
+    position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; border: 0; border-radius: 12px;
+    background: #ece9f5; cursor: zoom-in;
+  }
+  .recorte img {
+    position: absolute; max-width: none; height: auto;
+    width: calc(1500 / var(--l) * 100%);
+    left: calc(var(--x) / var(--l) * -100%);
+    top: calc(var(--y) / (var(--l) * 0.75) * -100%);
+    transform-origin: calc(var(--x) / 15 * 1%) calc(var(--y) / 10 * 1%);
+    transition: transform 0.8s var(--ease);
+  }
+  .recorte:hover img { transform: scale(1.06); }
+  .recorte:focus-visible, .kit-abrir:focus-visible { outline: 2px solid var(--roxo); outline-offset: 4px; }
+
+  .kit-texto { display: grid; gap: 1.25rem; align-content: start; }
+  .kit-texto p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: #5b5470; }
+  .kit-abrir {
+    display: inline-flex; align-items: center; gap: 0.55rem; justify-self: start; padding: 0; border: 0; background: none;
+    font-weight: 600; color: var(--carta-texto); cursor: pointer;
+  }
+  .kit-abrir :global(svg) { width: 1.1em; height: 1.1em; transform: rotate(-45deg); transition: transform 0.5s var(--ease); }
+  .kit-abrir:hover :global(svg) { transform: rotate(0deg); }
+
+  .kits-mais { display: none; justify-content: center; margin-top: clamp(2rem, 4vw, 3rem); }
+  .js .kits-mais { display: flex; }
+
+  /* Prancha ampliada */
+  .kit-caixa { width: min(1200px, 94vw); max-height: 94vh; padding: 0; border: 0; border-radius: var(--raio-grande); background: var(--superficie); color: var(--texto); overflow: auto; }
+  .kit-caixa::backdrop { background: rgb(6 4 14 / 0.82); backdrop-filter: blur(6px); }
+  .kit-caixa-corpo { display: grid; gap: 1rem; padding: clamp(0.75rem, 2vw, 1.25rem); }
+  .kit-caixa img { width: 100%; height: auto; border-radius: 16px; }
+  .kit-caixa-base { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0 0.25rem 0.25rem; }
+  .kit-caixa-base strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); }
+
+  @media (max-width: 1100px) {
+    .kit-linha { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kit-texto { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    .cabeca { grid-template-columns: 1fr; }
+    .kit { grid-template-columns: 1fr; position: relative; top: auto; }
+    .kit-lado { flex-direction: row; align-items: center; }
+  }
+  @media (max-width: 560px) {
+    .kit-linha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kit-linha .recorte:nth-child(3) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .recorte img, .kit-abrir :global(svg) { transition: none; }
+  }
+</style>

@@ -31,7 +31,10 @@ Referência: Crevix `/service`.
 
 ## Projetos
 Referência: Crevix `/project`.
-- Filtro por categoria: Identidade visual, Sites, Tráfego pago, Marketing digital, Softwares e chatbots.
+- **Capa** com o rastro de criativos que segue o mouse (`TopoPagina` com `trilha`).
+- **Identidade visual:** um cartão claro por marca, empilhados ao rolar, com nome, layouts do kit, três recortes da prancha e o botão que amplia a prancha inteira (`IdentidadeVisual.astro`, dados em `src/data/identidade.ts`, pranchas em `public/identidade/`). As 20 marcas são fictícias, modelos de portfólio; as 6 primeiras aparecem abertas.
+- **Criativos:** túnel 3D em tela cheia; a rolagem atravessa o túnel e os criativos da Início passam em volta do nome da seção (`TunelCriativos.astro`, `src/scripts/tunel.ts`). O túnel só segura a rolagem quando ocupa a maior parte da tela e se encaixa nela; nas pontas a página segue.
+- **Criação e desenvolvimento:** a mesma vitrine de sites da Início (`VitrineModelos.astro`).
 - Exibição criativa: nada de grade genérica de cards.
 
 ## Contato
@@ -61,7 +64,7 @@ O destino fica vazio por enquanto: o backend será configurado depois (ver [depl
 | Lista de serviços com prévia que segue o cursor | Crevix `/service` | `ListaServicos.astro` |
 | Letreiro rolante | Kontra (logos) | `Letreiro.astro`, com o "X" do símbolo como separador |
 | Faixa horizontal arrastável | Kontra (processo) | `FaixaProjetos.astro`, `Processo.astro` |
-| Destaques grandes empilhados ao rolar | Crevix `/project` | `projetos.astro` |
+| Cartões empilhados ao rolar | Crevix `/project` | `IdentidadeVisual.astro` |
 | Mosaico com filtro por categoria | Crevix `/project` | `GaleriaProjetos.astro` (filtro em abas sublinhadas, sem cápsula) |
 | FAQ em acordeão | Crevix e Kontra | `Faq.astro` (sem numeração) |
 | Roda de modelos (anel que vira tambor ao rolar) | Works Wheel (ProfitizeBuild), portado de React | `RodaModelos.astro`, `src/scripts/roda.ts` |

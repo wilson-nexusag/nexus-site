@@ -5,6 +5,8 @@ import { iniciarRodas } from './roda';
 import { iniciarNumeros } from './numeros';
 import { iniciarCarrosselCriativos } from './carrossel';
 import { iniciarTrilhaCriativos } from './trilha';
+import { iniciarTunel } from './tunel';
+import { iniciarIdentidade } from './identidade';
 
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const podeHover = window.matchMedia('(hover: hover) and (min-width: 901px)').matches;
@@ -25,6 +27,10 @@ iniciarCarrosselCriativos(lenis, reduzido, podeHover);
 
 /* Rastro de criativos no topo de Projetos */
 iniciarTrilhaCriativos(reduzido, podeHover);
+
+/* Projetos: túnel 3D de criativos e kits de identidade visual */
+iniciarTunel(lenis, reduzido);
+iniciarIdentidade(lenis);
 
 /* Seção Impacto: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);
