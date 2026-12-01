@@ -1,0 +1,32 @@
+---
+// Fundo de luz animado (shader WebGL próprio). Recria a ideia da capa da referência:
+// uma esfera de luz roxa e lilás que se move devagar. Sem WebGL, cai num gradiente CSS.
+interface Props {
+  variante?: 'capa' | 'topo' | 'chamada';
+  class?: string;
+}
+const { variante = 'capa', class: classe = '' } = Astro.props;
+---
+<div class:list={['luz', `luz-${variante}`, classe]} aria-hidden="true">
+  <canvas data-luz={variante}></canvas>
+</div>
+
+<style>
+  .luz { position: absolute; inset: 0; overflow: hidden; z-index: -1; background: var(--fundo); }
+  .luz canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 2s var(--ease-suave); }
+  .luz canvas:global(.pronto) { opacity: 1; }
+
+  /* Gradiente reserva (sem WebGL ou antes de carregar) */
+  .luz::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 75% at 78% 18%, rgb(214 196 255 / 0.85), transparent 60%),
+      radial-gradient(70% 90% at 70% 30%, rgb(138 92 255 / 0.9), transparent 65%),
+      radial-gradient(90% 110% at 64% 40%, rgb(109 61 242 / 0.55), transparent 70%);
+    animation: deriva 18s ease-in-out infinite alternate;
+  }
+  .luz:global(.com-webgl)::before { display: none; }
+  .luz-topo::before { opacity: 0.6; }
+  @keyframes deriva { to { transform: translate3d(-4%, 3%, 0) scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .luz::before { animation: none; } }
+</style>

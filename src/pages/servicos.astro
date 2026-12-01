@@ -53,8 +53,8 @@ import Letreiro from '../components/Letreiro.astro';
 
   <!-- FAQ -->
   <section class="secao">
-    <div class="container faq-grade">
-      <div>
+    <div class="container">
+      <div class="faq-cabeca">
         <p class="apoio" data-revelar>Perguntas frequentes</p>
         <TituloAnimado class="titulo-lg" texto="Tudo o que você *precisa saber.*" />
       </div>
@@ -79,20 +79,19 @@ import Letreiro from '../components/Letreiro.astro';
   .cabeca { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
   .cabeca :global(h2) { margin-top: 1rem; max-width: 14ch; }
   .cabeca > p { max-width: 42ch; }
-  .secao-processo { background: var(--navy); }
+  .secao-processo { background: linear-gradient(180deg, transparent, rgb(109 61 242 / 0.07) 50%, transparent); }
 
-  .faq-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-  .faq-grade > div:first-child { position: sticky; top: 120px; }
-  .faq-grade :global(h2) { margin-top: 1rem; }
+  .faq-cabeca { text-align: center; display: grid; justify-items: center; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .faq-cabeca :global(h2) { max-width: 16ch; }
 
   .secao-form { border-top: 1px solid var(--linha); }
   .form-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
   .form-texto { display: grid; gap: 1.5rem; position: sticky; top: 120px; }
   .form-texto p { max-width: 40ch; font-size: 1.1rem; }
-  .form-caixa { background: var(--navy); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
+  .form-caixa { background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
 
   @media (max-width: 900px) {
-    .cabeca, .faq-grade, .form-grade { grid-template-columns: 1fr; }
-    .faq-grade > div:first-child, .form-texto { position: static; }
+    .cabeca, .form-grade { grid-template-columns: 1fr; }
+    .form-texto { position: static; }
   }
 </style>

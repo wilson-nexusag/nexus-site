@@ -1,26 +1,24 @@
 ---
-// Topo das páginas internas: título grande revelado por palavras + texto de apoio simples.
+// Topo das páginas internas: luz animada mais discreta, título grande revelado por palavras.
 import TituloAnimado from './TituloAnimado.astro';
+import FundoLuz from './FundoLuz.astro';
 interface Props { apoio: string; titulo: string; texto?: string }
 const { apoio, titulo, texto } = Astro.props;
 ---
 <section class="topo">
+  <FundoLuz variante="topo" />
   <div class="container">
     <p class="apoio" data-revelar>{apoio}</p>
     <TituloAnimado texto={titulo} tag="h1" class="titulo-xl" atraso={150} />
-    {texto && <p class="texto suave" data-revelar style="--atraso:400ms">{texto}</p>}
+    {texto && <p class="texto" data-revelar style="--atraso:450ms">{texto}</p>}
     <slot />
   </div>
-  <div class="brilho" aria-hidden="true" />
 </section>
 
 <style>
-  .topo { position: relative; padding-top: clamp(9rem, 18vw, 14rem); padding-bottom: clamp(3rem, 7vw, 6rem); overflow: hidden; }
+  .topo { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(10rem, 20vw, 15rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+  .topo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 50%, var(--fundo)), linear-gradient(90deg, rgb(10 7 20 / 0.6), transparent 70%); }
   .apoio { margin-bottom: 1.5rem; }
   .topo :global(h1) { max-width: 14ch; }
-  .texto { max-width: 52ch; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); margin-top: 2rem; }
-  .brilho {
-    position: absolute; z-index: -1; width: 70vw; height: 70vw; right: -25vw; top: -35vw; border-radius: 50%;
-    background: radial-gradient(circle, rgb(109 61 242 / 0.35), transparent 65%);
-  }
+  .texto { max-width: 52ch; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); margin-top: 2rem; color: rgb(255 255 255 / 0.78); }
 </style>

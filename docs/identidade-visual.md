@@ -53,9 +53,15 @@ Regras de uso:
 ## Tipografia
 
 - Logotipo: grotesca pesada para "nexus" e um peso mais leve com "g" de dois andares para "ag". Fonte original desconhecida.
-- **Títulos: Schibsted Grotesk** (peso 800, espaçamento apertado). Grotesca editorial e pesada, conversa com o "nexus" do logo.
+- **Títulos: Newsreader** (serifada editorial, peso 400, com tamanho óptico). Escolhida em 2026-12 para um visual mais sério e premium, no lugar da Schibsted Grotesk.
+- **Palavras de destaque nos títulos:** Newsreader *itálico*, na cor lilás.
 - **Texto: Hanken Grotesk.** Grotesca limpa e legível, de desenho próximo ao "ag".
 - As duas são servidas pelo próprio site (pacotes `@fontsource-variable`), sem Google Fonts.
+
+## Estilo geral (premium)
+- Fundo preto profundo com leve tom navy (`--fundo: #0a0714`). Cartões claros (`--carta: #faf9ff`) para processo e FAQ.
+- Luz animada em WebGL nos topos e nas chamadas (`src/scripts/luz.ts`), sempre com as cores da marca.
+- Grão sutil sobre o site inteiro, vidro fosco no menu e nos pilares.
 - O print de formulário enviado como referência usa **Poppins**, que está na lista proibida. Desse print aproveitamos só a estrutura dos campos.
 
 ## Tom de voz

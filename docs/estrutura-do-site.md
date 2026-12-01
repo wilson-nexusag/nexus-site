@@ -46,6 +46,16 @@ O destino fica vazio por enquanto: o backend será configurado depois (ver [depl
 ## Animações e padrões adaptados das referências
 | Padrão | De onde veio | Onde está |
 |---|---|---|
+| Luz animada no fundo da capa | Crevix (vídeo na capa) | `FundoLuz.astro` + `src/scripts/luz.ts` (shader próprio, não usamos o vídeo deles) |
+| Rolagem suave com inércia | Crevix (Framer) | Lenis, em `src/scripts/motion.ts` |
+| Entrada de baixo para cima com desfoque (0,6 a 1,1s) | Crevix (parâmetros extraídos do HTML) | `[data-revelar]` em `global.css` |
+| Cartão grande que cresce ao rolar | Crevix ("Showreel") | Manifesto na Início, `[data-escala]` |
+| Menu de vidro fosco flutuante, texto que rola no hover | Crevix | `Cabecalho.astro` |
+| Botões com preenchimento que sobe e efeito magnético | Novo | `.botao` + `[data-magnetico]` |
+| Processo em cartões claros | Crevix | `Processo.astro` (ordem pela trilha de nós, sem números) |
+| FAQ em duas colunas de cartões claros | Crevix | `Faq.astro` |
+| Chamada final com fundo animado | Crevix | `Chamada.astro` |
+| Logo gigante no rodapé | Crevix | `Rodape.astro` |
 | Título revelado palavra por palavra | Crevix (todas as páginas) | `TituloAnimado.astro` |
 | Lista de serviços com prévia que segue o cursor | Crevix `/service` | `ListaServicos.astro` |
 | Letreiro rolante | Kontra (logos) | `Letreiro.astro`, com o "X" do símbolo como separador |

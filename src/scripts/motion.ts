@@ -1,6 +1,17 @@
 // Interações e animações do site. Tudo progressivo: sem JS, o conteúdo aparece normalmente.
+import Lenis from 'lenis';
+import './luz';
 
 const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const podeHover = window.matchMedia('(hover: hover) and (min-width: 901px)').matches;
+
+/* Rolagem suave com inércia */
+let lenis: Lenis | null = null;
+if (!reduzido) {
+  lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, anchors: { offset: -90 } });
+  const raf = (t: number) => { lenis!.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
 
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll<HTMLElement>('[data-revelar], [data-palavras], [data-revelar-simbolo]');
@@ -14,27 +25,44 @@ if ('IntersectionObserver' in window && !reduzido) {
         }
       }
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+    { rootMargin: '0px 0px -6% 0px', threshold: 0.1 },
   );
   alvos.forEach((el) => io.observe(el));
 } else {
   alvos.forEach((el) => el.classList.add('visivel'));
 }
 
-/* Cabeçalho: fundo ao rolar, some ao descer e volta ao subir */
+/* Efeitos ligados à rolagem: escala ([data-escala]) e parallax ([data-parallax-y]) */
+const escalas = [...document.querySelectorAll<HTMLElement>('[data-escala]')];
+const parallax = [...document.querySelectorAll<HTMLElement>('[data-parallax-y]')];
 const cabecalho = document.querySelector<HTMLElement>('[data-cabecalho]');
 let ultimoY = window.scrollY;
-window.addEventListener(
-  'scroll',
-  () => {
-    const y = window.scrollY;
-    cabecalho?.classList.toggle('rolou', y > 20);
-    const menuAberto = document.querySelector('.menu.aberto');
-    cabecalho?.classList.toggle('escondido', !menuAberto && y > 400 && y > ultimoY);
-    ultimoY = y;
-  },
-  { passive: true },
-);
+
+const aoRolar = () => {
+  const y = window.scrollY;
+  const vh = window.innerHeight;
+
+  cabecalho?.classList.toggle('rolou', y > 20);
+  const menuAberto = document.querySelector('.menu.aberto');
+  cabecalho?.classList.toggle('escondido', !menuAberto && y > 500 && y > ultimoY + 2);
+  if (y < ultimoY - 2) cabecalho?.classList.remove('escondido');
+  ultimoY = y;
+
+  if (reduzido) return;
+  for (const el of escalas) {
+    const r = el.getBoundingClientRect();
+    // 0 quando o topo do elemento entra pela base da tela, 1 quando chega a 15% do topo
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)));
+    el.style.setProperty('--progresso', p.toFixed(4));
+  }
+  for (const el of parallax) {
+    const r = el.getBoundingClientRect();
+    const centro = (r.top + r.height / 2 - vh / 2) / vh;
+    el.style.setProperty('--py', `${(centro * Number(el.dataset.parallaxY || 60)).toFixed(1)}px`);
+  }
+};
+window.addEventListener('scroll', aoRolar, { passive: true });
+aoRolar();
 
 /* Menu mobile */
 const botaoMenu = document.querySelector<HTMLButtonElement>('[data-abrir-menu]');
@@ -43,6 +71,7 @@ botaoMenu?.addEventListener('click', () => {
   const aberto = botaoMenu.getAttribute('aria-expanded') === 'true';
   botaoMenu.setAttribute('aria-expanded', String(!aberto));
   menu?.classList.toggle('aberto', !aberto);
+  if (aberto) lenis?.start(); else lenis?.stop();
   document.body.style.overflow = aberto ? '' : 'hidden';
 });
 document.addEventListener('keydown', (e) => {
@@ -50,7 +79,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* Prévia que segue o cursor na lista de serviços */
-const podeHover = window.matchMedia('(hover: hover) and (min-width: 901px)').matches;
 if (podeHover) {
   document.querySelectorAll<HTMLElement>('[data-lista-previa]').forEach((lista) => {
     lista.addEventListener('pointermove', (e) => {
@@ -61,6 +89,19 @@ if (podeHover) {
       linha.addEventListener('pointerenter', () => linha.classList.add('ativo'));
       linha.addEventListener('pointerleave', () => linha.classList.remove('ativo'));
     });
+  });
+}
+
+/* Botões magnéticos: acompanham levemente o cursor */
+if (podeHover && !reduzido) {
+  document.querySelectorAll<HTMLElement>('[data-magnetico]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.25;
+      const y = (e.clientY - r.top - r.height / 2) * 0.35;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
 }
 
@@ -91,12 +132,6 @@ document.querySelectorAll<HTMLElement>('[data-arrastar]').forEach((faixa) => {
     setTimeout(() => faixa.classList.remove('arrastando'), 0);
   });
   faixa.addEventListener('click', (e) => { if (moveu) e.preventDefault(); }, true);
-  faixa.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.shiftKey) {
-      faixa.scrollLeft += e.deltaY;
-      e.preventDefault();
-    }
-  }, { passive: false });
 });
 
 /* Filtro da galeria de projetos */
@@ -120,20 +155,10 @@ document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((galeria) => {
         }
       });
       if (vazio) vazio.hidden = visiveis > 0;
+      lenis?.resize();
     }),
   );
 });
-
-/* Símbolo do topo: leve parallax com o mouse */
-const heroSimbolo = document.querySelector<HTMLElement>('[data-parallax]');
-if (heroSimbolo && podeHover && !reduzido) {
-  window.addEventListener('pointermove', (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 2;
-    const y = (e.clientY / window.innerHeight - 0.5) * 2;
-    heroSimbolo.style.setProperty('--px', `${x * 14}px`);
-    heroSimbolo.style.setProperty('--py', `${y * 14}px`);
-  });
-}
 
 /* Máscara de telefone */
 document.querySelectorAll<HTMLInputElement>('[data-mascara-tel]').forEach((input) => {

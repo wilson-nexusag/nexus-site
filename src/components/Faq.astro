@@ -1,37 +1,45 @@
 ---
+// FAQ em duas colunas de cartões claros (padrão da referência), acordeão nativo.
 import { faq } from '../data/conteudo';
+const metade = Math.ceil(faq.length / 2);
+const colunas = [faq.slice(0, metade), faq.slice(metade)];
 ---
 <div class="faq">
-  {faq.map((f) => (
-    <details name="faq" data-revelar>
-      <summary>
-        <span>{f.pergunta}</span>
-        <span class="abre" aria-hidden="true" />
-      </summary>
-      <div class="resposta"><p>{f.resposta}</p></div>
-    </details>
+  {colunas.map((col) => (
+    <div class="coluna">
+      {col.map((f) => (
+        <details name="faq" data-revelar>
+          <summary>
+            <span>{f.pergunta}</span>
+            <span class="abre" aria-hidden="true" />
+          </summary>
+          <div class="resposta"><p>{f.resposta}</p></div>
+        </details>
+      ))}
+    </div>
   ))}
 </div>
 
 <style>
-  .faq { border-top: 1px solid var(--linha); }
-  details { border-bottom: 1px solid var(--linha); }
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
+  .coluna { display: grid; gap: 0.75rem; }
+  details { background: var(--carta); color: var(--carta-texto); border-radius: 16px; transition: box-shadow 0.5s var(--ease); }
+  details[open] { box-shadow: 0 24px 50px -30px rgb(138 92 255 / 0.7); }
   summary {
-    display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; cursor: pointer; list-style: none;
-    padding-block: 1.6rem; font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); letter-spacing: -0.02em;
+    display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; cursor: pointer; list-style: none;
+    padding: 1.3rem 1.4rem; font-weight: 600; font-size: 1.05rem; line-height: 1.35;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { color: var(--lilas); }
-  .abre { flex: none; width: 36px; height: 36px; position: relative; border-radius: 50%; border: 1.5px solid var(--linha); transition: background-color 0.4s, border-color 0.4s; }
-  .abre::before, .abre::after { content: ''; position: absolute; left: 10px; right: 10px; top: calc(50% - 1px); height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.5s var(--ease); }
+  .abre { flex: none; width: 14px; height: 14px; position: relative; }
+  .abre::before, .abre::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 0.75px); height: 1.5px; background: currentColor; border-radius: 2px; transition: transform 0.5s var(--ease); }
   .abre::after { transform: rotate(90deg); }
-  details[open] .abre { background: var(--roxo); border-color: var(--roxo); color: var(--branco); }
   details[open] .abre::after { transform: rotate(0); }
-  .resposta { padding-bottom: 1.75rem; max-width: 62ch; color: var(--texto-suave); }
+  .resposta { padding: 0 1.4rem 1.4rem; color: #5b5470; max-width: 60ch; }
 
   @supports (interpolate-size: allow-keywords) {
     .faq { interpolate-size: allow-keywords; }
-    details::details-content { height: 0; overflow: hidden; transition: height 0.5s var(--ease), content-visibility 0.5s allow-discrete; }
+    details::details-content { height: 0; overflow: hidden; transition: height 0.55s var(--ease), content-visibility 0.55s allow-discrete; }
     details[open]::details-content { height: auto; }
   }
+  @media (max-width: 760px) { .faq { grid-template-columns: 1fr; } }
 </style>

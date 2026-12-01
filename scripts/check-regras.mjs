@@ -26,6 +26,7 @@ const regras = [
   { nome: 'Biblioteca de ícones proibida', re: new RegExp(`(?:from|import|href|src)[^\\n]*(?:${iconesProibidos.join('|')})`, 'i') },
   { nome: 'Fonte proibida', re: new RegExp(`(?:font-family|@fontsource[-\\w]*/|fonts\\.googleapis\\.com[^\\n]*family=)[^;\\n]*\\b(?:${fontesProibidas.map((f) => f.replace(/ /g, '[ +-]')).join('|')})\\b`, 'i') },
   { nome: 'Emoji', re: /\p{Extended_Pictographic}/u, ignorar: /©|®|™/ },
+  { nome: 'Acentuação corrompida (arquivo salvo com codificação errada)', re: /Ã[\u0080-¿ -ÿ]|Â[ -¿]/ },
 ];
 
 function arquivos(dir) {
