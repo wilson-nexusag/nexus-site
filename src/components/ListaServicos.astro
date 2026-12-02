@@ -20,14 +20,14 @@ const { completo = false } = Astro.props;
           <p>{s.descricao}</p>
           <ul>{s.entregas.map((e) => <li>{e}</li>)}</ul>
         </div>
-        <div class="previa" aria-hidden="true"><ArteProjeto categoria={s.categoria} variante={i} /></div>
+        <div class="previa" aria-hidden="true"><ArteProjeto categoria={s.categoria} variante={i} imagem={s.previa} /></div>
       </details>
     ) : (
       <a href="/servicos" class="linha" data-revelar style={`--cor:${s.cor}`}>
         <h3>{s.titulo}</h3>
         <p class="sub suave">{s.subtitulo}</p>
         <span class="ir" aria-hidden="true"><Seta /></span>
-        <div class="previa" aria-hidden="true"><ArteProjeto categoria={s.categoria} variante={i} /></div>
+        <div class="previa" aria-hidden="true"><ArteProjeto categoria={s.categoria} variante={i} imagem={s.previa} /></div>
       </a>
     )
   ))}
@@ -74,10 +74,13 @@ const { completo = false } = Astro.props;
 
   /* Prévia flutuante: posicionada pelo motion.ts via --mx/--my */
   .previa {
-    position: fixed; left: 0; top: 0; width: 300px; pointer-events: none; z-index: 5;
+    position: fixed; left: 0; top: 0; width: 340px; pointer-events: none; z-index: 5;
     transform: translate(calc(var(--mx, -999px) - 50%), calc(var(--my, -999px) - 50%)) scale(0.6) rotate(-6deg);
     opacity: 0; transition: opacity 0.35s, transform 0.6s var(--ease);
   }
+  /* A prévia mostra a imagem inteira, na proporção dela (site 16:10, prancha 3:2, criativo 1:1) */
+  .previa :global(.arte) { aspect-ratio: auto; box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55); }
+  .previa :global(.arte img) { display: block; height: auto; }
   .linha:global(.ativo) .previa { opacity: 1; transform: translate(calc(var(--mx) - 50%), calc(var(--my) - 50%)) scale(1) rotate(-3deg); }
   .completo .linha[open] .previa { opacity: 0; }
 

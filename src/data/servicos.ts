@@ -1,4 +1,6 @@
-// Serviços da Nexus. Textos PROVISÓRIOS (fictícios), revisar antes de publicar.
+// Serviços da Nexus. Prévias: Criação de sites usa o modelo N3 Drinks, Identidade visual a prancha Pixel Forge,
+// Criativos um card da Vyra; as demais são fotos CC0 do rawpixel (via Openverse) em public/previas/.
+// Textos PROVISÓRIOS (fictícios), revisar antes de publicar.
 
 export type Categoria = 'identidade' | 'sites' | 'trafego' | 'marketing' | 'softwares';
 
@@ -10,6 +12,7 @@ export interface Servico {
   entregas: string[];
   categoria: Categoria; // usada para o visual de prévia
   cor: string;
+  previa: string; // imagem que segue o cursor na lista de serviços (4:3, cortada ao centro)
 }
 
 export const servicos: Servico[] = [
@@ -22,6 +25,7 @@ export const servicos: Servico[] = [
     entregas: ['Planejamento de campanhas', 'Configuração de pixel e conversões', 'Otimização contínua', 'Relatórios claros'],
     categoria: 'trafego',
     cor: 'var(--laranja)',
+    previa: '/previas/trafego-pago.webp',
   },
   {
     slug: 'identidade-visual',
@@ -32,6 +36,7 @@ export const servicos: Servico[] = [
     entregas: ['Conceito e logotipo', 'Paleta e tipografia', 'Manual de marca', 'Aplicações principais'],
     categoria: 'identidade',
     cor: 'var(--lilas)',
+    previa: '/identidade/pixel-forge.jpg',
   },
   {
     slug: 'criacao-de-sites',
@@ -42,6 +47,7 @@ export const servicos: Servico[] = [
     entregas: ['Site institucional', 'Landing page', 'Otimização de velocidade', 'Estrutura para SEO'],
     categoria: 'sites',
     cor: 'var(--roxo-medio)',
+    previa: '/modelos/bebidas.webp',
   },
   {
     slug: 'criativos',
@@ -52,6 +58,7 @@ export const servicos: Servico[] = [
     entregas: ['Artes para anúncios', 'Vídeos curtos', 'Carrosséis', 'Variações para teste'],
     categoria: 'marketing',
     cor: 'var(--verde)',
+    previa: '/criativos/provedores-card-1.jpg',
   },
   {
     slug: 'gestao-de-redes-sociais',
@@ -62,6 +69,7 @@ export const servicos: Servico[] = [
     entregas: ['Calendário editorial', 'Produção de posts', 'Legendas e roteiros', 'Acompanhamento mensal'],
     categoria: 'marketing',
     cor: 'var(--lilas)',
+    previa: '/previas/gestao-de-redes-sociais.webp',
   },
   {
     slug: 'marketing-digital',
@@ -72,6 +80,7 @@ export const servicos: Servico[] = [
     entregas: ['Diagnóstico de presença digital', 'Posicionamento', 'Plano de ação', 'Acompanhamento de resultados'],
     categoria: 'marketing',
     cor: 'var(--laranja)',
+    previa: '/previas/marketing-digital.webp',
   },
   {
     slug: 'softwares-e-chatbots',
@@ -82,6 +91,7 @@ export const servicos: Servico[] = [
     entregas: ['Chatbot para WhatsApp', 'Automação de atendimento', 'Integrações', 'Sistemas sob medida'],
     categoria: 'softwares',
     cor: 'var(--verde)',
+    previa: '/previas/softwares-e-chatbots.webp',
   },
 ];
 
