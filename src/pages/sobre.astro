@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FundoRede from '../components/FundoRede.astro';
 import TopoPagina from '../components/TopoPagina.astro';
 import TituloAnimado from '../components/TituloAnimado.astro';
 import ArteProjeto from '../components/ArteProjeto.astro';
@@ -48,11 +49,12 @@ import { valores, numeros } from '../data/conteudo';
   </section>
 
   <!-- Missão, visão e valores -->
-  <section class="secao secao-clara">
+  <section class="secao secao-clara com-rede">
+    <FundoRede />
     <div class="container mvv">
       <div class="mvv-topo">
         <TituloAnimado class="titulo-lg" texto="O que nos *move.*" />
-        <Simbolo tema="claro" class="mvv-simbolo" />
+        <Simbolo class="mvv-simbolo" />
       </div>
       <div class="mvv-lista">
         {valores.map((v, i) => (
@@ -88,14 +90,14 @@ import { valores, numeros } from '../data/conteudo';
   .numeros { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--linha); }
   .numeros > div { padding: 2rem 2rem 0 0; display: grid; gap: 0.5rem; }
   .numeros > div + div { padding-left: 2rem; border-left: 1px solid var(--linha); }
-  .numeros strong { font-family: var(--fonte-titulo); font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--lilas); }
+  .numeros strong { font-family: var(--fonte-titulo); font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--destaque); }
 
   .mvv-topo { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
   .mvv-topo :global(.mvv-simbolo) { width: clamp(90px, 14vw, 170px); height: auto; flex: none; }
-  .mvv-lista { display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1.5px solid var(--navy); }
+  .mvv-lista { display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1.5px solid var(--texto); }
   .mvv-item { padding: 2rem 2rem 0 0; }
   .mvv-item + .mvv-item { padding-left: 2rem; border-left: 1px solid var(--linha); }
-  .mvv-item h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 1rem; color: var(--roxo); }
+  .mvv-item h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 1rem; color: var(--destaque); }
   .mvv-item:first-child p { font-size: 1.25rem; }
 
   .cabeca { margin-bottom: clamp(2.5rem, 5vw, 4rem); }

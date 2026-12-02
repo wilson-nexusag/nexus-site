@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FundoRede from '../components/FundoRede.astro';
 import FundoLuz from '../components/FundoLuz.astro';
 import TituloAnimado from '../components/TituloAnimado.astro';
 import Simbolo from '../components/Simbolo.astro';
@@ -39,7 +40,8 @@ import { servicos } from '../data/servicos';
   </section>
 
   <!-- Sobre (resumo) -->
-  <section class="secao sobre" id="sobre">
+  <section class="secao sobre com-rede" id="sobre">
+    <FundoRede />
     <div class="container">
       <div class="sobre-topo">
         <p class="apoio" data-revelar>Sobre a Nexus</p>
@@ -97,7 +99,8 @@ import { servicos } from '../data/servicos';
   </section>
 
   <!-- Contato -->
-  <section class="secao contato" id="contato">
+  <section class="secao contato com-rede" id="contato">
+    <FundoRede densa />
     <div class="container contato-grade">
       <div class="contato-texto">
         <p class="apoio" data-revelar>Contato</p>
@@ -118,18 +121,18 @@ import { servicos } from '../data/servicos';
   .capa { position: relative; isolation: isolate; min-height: max(100svh, 640px); display: flex; align-items: flex-end; padding-block: 9rem clamp(3rem, 7vh, 5.5rem); overflow: hidden; }
   .capa::after { /* escurece a base para o texto ler bem sobre a luz */
     content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(180deg, transparent 45%, rgb(10 7 20 / 0.55) 100%), linear-gradient(90deg, rgb(10 7 20 / 0.55), transparent 60%);
+    background: linear-gradient(180deg, transparent 45%, rgb(var(--fundo-rgb) / 0.55) 100%), linear-gradient(90deg, rgb(var(--fundo-rgb) / 0.55), transparent 60%);
   }
   .capa-conteudo { display: grid; gap: clamp(2rem, 4vw, 3rem); }
   .capa :global(h1) { max-width: 15ch; font-size: clamp(3rem, 1.8rem + 4.6vw, 6.25rem); }
   .capa-base { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
-  .lead { max-width: 44ch; font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem); color: rgb(255 255 255 / 0.8); }
+  .lead { max-width: 44ch; font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem); color: rgb(var(--tinta-rgb) / 0.8); }
   .acoes { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
-  .selo { display: flex; flex-direction: column; gap: 1rem; max-width: 220px; font-size: 1rem; line-height: 1.45; color: rgb(255 255 255 / 0.85); }
+  .selo { display: flex; flex-direction: column; gap: 1rem; max-width: 220px; font-size: 1rem; line-height: 1.45; color: rgb(var(--tinta-rgb) / 0.85); }
   .selo :global(.selo-simbolo) { width: 54px; height: 54px; }
 
-  .descer { position: absolute; left: 50%; bottom: 1.6rem; width: 26px; height: 42px; transform: translateX(-50%); border: 1px solid rgb(255 255 255 / 0.3); border-radius: 14px; }
-  .descer span { position: absolute; left: 50%; top: 8px; width: 2px; height: 8px; margin-left: -1px; border-radius: 2px; background: var(--branco); animation: rolinho 2.2s var(--ease) infinite; }
+  .descer { position: absolute; left: 50%; bottom: 1.6rem; width: 26px; height: 42px; transform: translateX(-50%); border: 1px solid rgb(var(--tinta-rgb) / 0.3); border-radius: 14px; }
+  .descer span { position: absolute; left: 50%; top: 8px; width: 2px; height: 8px; margin-left: -1px; border-radius: 2px; background: var(--texto); animation: rolinho 2.2s var(--ease) infinite; }
   @keyframes rolinho { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
   /* Sobre */
@@ -144,14 +147,13 @@ import { servicos } from '../data/servicos';
   .projetos-lado { display: grid; justify-items: start; gap: 1.25rem; max-width: 36ch; }
   .projetos { overflow: hidden; }
 
-  .processo { background: linear-gradient(180deg, transparent, rgb(109 61 242 / 0.06) 50%, transparent); }
 
   /* Contato */
   .contato-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
   .contato-texto { position: sticky; top: 130px; display: grid; gap: 1.5rem; }
   .contato-texto p.suave { max-width: 42ch; font-size: 1.1rem; }
   .contato-form {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.02)); border: 1px solid var(--linha);
+    background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha);
     border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); backdrop-filter: blur(10px);
   }
 

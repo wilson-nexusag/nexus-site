@@ -35,11 +35,11 @@ import ArteProjeto from './ArteProjeto.astro';
     position: relative; transition: color 0.3s;
   }
   .filtros button::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--lilas);
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--destaque);
     transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease);
   }
-  .filtros button:hover { color: var(--branco); }
-  .filtros button[aria-selected='true'] { color: var(--branco); }
+  .filtros button:hover { color: var(--texto); }
+  .filtros button[aria-selected='true'] { color: var(--texto); }
   .filtros button[aria-selected='true']::after { transform: scaleX(1); }
 
   .mosaico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 2rem); }
@@ -53,7 +53,7 @@ import ArteProjeto from './ArteProjeto.astro';
   .info { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 1rem; flex-wrap: wrap; }
   .info h3 { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); letter-spacing: -0.025em; }
   .info p { font-size: 0.95rem; }
-  a:hover h3 { color: var(--lilas); }
+  a:hover h3 { color: var(--destaque); }
 
   /* Quando há filtro ativo, o mosaico vira uma grade regular para não sobrar buracos */
   .galeria:global(.filtrado) .item { grid-column: span 6 !important; margin-top: 0 !important; }

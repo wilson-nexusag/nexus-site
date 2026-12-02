@@ -1,5 +1,6 @@
 ﻿---
 import Base from '../layouts/Base.astro';
+import FundoRede from '../components/FundoRede.astro';
 import TopoPagina from '../components/TopoPagina.astro';
 import Formulario from '../components/Formulario.astro';
 import Simbolo from '../components/Simbolo.astro';
@@ -12,7 +13,8 @@ import { site } from '../data/site';
     texto="Preencha o formulário e conte do que você precisa. Respondemos pelo WhatsApp."
   />
 
-  <section class="secao contato">
+  <section class="secao contato com-rede">
+    <FundoRede densa />
     <div class="container grade">
       <div class="form-caixa" data-revelar>
         <Formulario />
@@ -33,12 +35,12 @@ import { site } from '../data/site';
 <style>
   .contato { padding-top: 0; }
   .grade { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-  .form-caixa { background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
+  .form-caixa { background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
   .info { position: sticky; top: 120px; display: grid; gap: 2.5rem; }
   .info :global(.info-simbolo) { width: min(200px, 55%); height: auto; }
   dl { margin: 0; display: grid; border-top: 1px solid var(--linha); }
   dl > div { padding-block: 1.1rem; border-bottom: 1px solid var(--linha); display: grid; gap: 0.2rem; }
-  dt { color: var(--lilas); font-weight: 500; font-size: 0.95rem; }
+  dt { color: var(--destaque); font-weight: 500; font-size: 0.95rem; }
   dd { margin: 0; font-family: var(--fonte-titulo); font-size: 1.5rem; letter-spacing: -0.02em; }
   @media (max-width: 900px) { .grade { grid-template-columns: 1fr; } .info { position: static; } }
 </style>

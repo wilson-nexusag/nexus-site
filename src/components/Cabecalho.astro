@@ -6,7 +6,8 @@ const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
 <header class="cabecalho" data-cabecalho>
   <div class="container barra">
     <a href="/" class="logo" aria-label="Nexus, página inicial">
-      <img src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="150" height="54" />
+      <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="150" height="54" />
+      <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="nexusag" width="150" height="54" />
     </a>
 
     <nav class="menu" id="menu-principal" aria-label="Principal">
@@ -22,6 +23,14 @@ const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
       <a href="/contato" class="botao botao-primario cta-menu">Diagnóstico gratuito <Seta /></a>
     </nav>
 
+    <button class="tema" type="button" data-trocar-tema aria-label="Mudar para o tema claro">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" />
+        <circle cx="12" cy="12" r="2.2" fill="var(--laranja)" />
+      </svg>
+    </button>
+
     <button class="abrir" aria-expanded="false" aria-controls="menu-principal" data-abrir-menu>
       <span class="sr-only">Abrir menu</span>
       <i /><i />
@@ -32,29 +41,42 @@ const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
 <style>
   .cabecalho { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: 18px; transition: transform 0.7s var(--ease); }
   .cabecalho:global(.escondido) { transform: translateY(-120%); }
-  .barra { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .logo { margin-right: auto; }
   .logo img { width: 138px; height: auto; }
 
   .menu { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-end; }
   .vidro {
     display: flex; gap: 0.25rem; list-style: none; margin: 0 auto; padding: 0.35rem;
-    background: rgb(18 12 34 / 0.45); border: 1px solid rgb(255 255 255 / 0.1); border-radius: 16px;
+    background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.1); border-radius: 16px;
     backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
     transition: background-color 0.5s;
   }
-  .cabecalho:global(.rolou) .vidro { background: rgb(18 12 34 / 0.75); }
+  .cabecalho:global(.rolou) .vidro { background: rgb(var(--fundo-rgb) / 0.85); }
   .vidro a {
     display: block; padding: 0.6rem 1rem; border-radius: 11px; font-weight: 500; font-size: 0.95rem;
-    color: rgb(255 255 255 / 0.78); transition: background-color 0.4s, color 0.4s;
+    color: rgb(var(--tinta-rgb) / 0.78); transition: background-color 0.4s, color 0.4s;
   }
-  .vidro a:hover { color: var(--branco); background: rgb(255 255 255 / 0.06); }
-  .vidro a[aria-current] { color: var(--branco); background: rgb(255 255 255 / 0.1); }
+  .vidro a:hover { color: var(--texto); background: rgb(var(--tinta-rgb) / 0.06); }
+  .vidro a[aria-current] { color: var(--texto); background: rgb(var(--tinta-rgb) / 0.1); }
 
   /* Texto que rola para cima no hover */
   .rolar { display: block; overflow: hidden; position: relative; height: 1.5em; line-height: 1.5em; }
   .rolar > span { display: block; transition: transform 0.55s var(--ease); }
   .rolar::after { content: attr(data-texto); position: absolute; left: 0; top: 100%; transition: transform 0.55s var(--ease); }
   a:hover .rolar > span, a:hover .rolar::after { transform: translateY(-100%); }
+
+  .tema {
+    flex: none; width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; position: relative; z-index: 2;
+    background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.12); border-radius: var(--raio);
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    transition: border-color 0.4s, background-color 0.4s;
+  }
+  .tema:hover { border-color: rgb(var(--tinta-rgb) / 0.3); }
+  .tema svg { width: 22px; height: 22px; transition: transform 0.9s var(--ease); }
+  :global([data-tema="claro"]) .tema svg { transform: rotate(180deg); }
+  .tema:hover svg { transform: rotate(35deg); }
+  :global([data-tema="claro"]) .tema:hover svg { transform: rotate(215deg); }
 
   .cta-menu { padding: 0.85rem 1.2rem; font-size: 0.93rem; }
 
@@ -63,9 +85,9 @@ const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
   @media (max-width: 1020px) {
     .abrir {
       display: grid; gap: 7px; place-content: center; width: 48px; height: 48px; cursor: pointer; position: relative; z-index: 2;
-      background: rgb(18 12 34 / 0.55); border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--raio); backdrop-filter: blur(14px);
+      background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.12); border-radius: var(--raio); backdrop-filter: blur(14px);
     }
-    .abrir i { display: block; width: 20px; height: 1.5px; background: var(--branco); border-radius: 2px; transition: transform 0.5s var(--ease); }
+    .abrir i { display: block; width: 20px; height: 1.5px; background: var(--texto); border-radius: 2px; transition: transform 0.5s var(--ease); }
     .abrir[aria-expanded='true'] i:first-of-type { transform: translateY(4.25px) rotate(45deg); }
     .abrir[aria-expanded='true'] i:last-of-type { transform: translateY(-4.25px) rotate(-45deg); }
 
@@ -76,8 +98,8 @@ const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
     }
     .menu:global(.aberto) { clip-path: inset(0); }
     .vidro { flex-direction: column; background: none; border: 0; padding: 0; margin: 0; backdrop-filter: none; }
-    .vidro a { padding: 0.2rem 0; font-family: var(--fonte-titulo); font-size: clamp(2.4rem, 10vw, 3.75rem); letter-spacing: -0.03em; color: var(--branco); background: none !important; }
-    .vidro a[aria-current] { font-style: italic; color: var(--lilas); }
+    .vidro a { padding: 0.2rem 0; font-family: var(--fonte-titulo); font-size: clamp(2.4rem, 10vw, 3.75rem); letter-spacing: -0.03em; color: var(--texto); background: none !important; }
+    .vidro a[aria-current] { font-style: italic; color: var(--destaque); }
     .rolar { height: 1.2em; line-height: 1.2em; }
   }
 </style>

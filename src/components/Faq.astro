@@ -34,7 +34,7 @@ const colunas = [faq.slice(0, metade), faq.slice(metade)];
   .abre::before, .abre::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 0.75px); height: 1.5px; background: currentColor; border-radius: 2px; transition: transform 0.5s var(--ease); }
   .abre::after { transform: rotate(90deg); }
   details[open] .abre::after { transform: rotate(0); }
-  .resposta { padding: 0 1.4rem 1.4rem; color: #5b5470; max-width: 60ch; }
+  .resposta { padding: 0 1.4rem 1.4rem; color: var(--carta-suave); max-width: 60ch; }
 
   @supports (interpolate-size: allow-keywords) {
     .faq { interpolate-size: allow-keywords; }

@@ -1,25 +1,23 @@
 ---
 // Símbolo da Nexus (extraído de brand/logo/*.svg). Desenha as conexões ao entrar na tela.
 interface Props {
-  tema?: 'escuro' | 'claro'; // escuro = símbolo branco (para fundo navy)
+  // Sem "tema", o símbolo segue o tema da página (traço papel no escuro, navy no claro).
+  tema?: 'escuro' | 'claro';
   animado?: boolean;
   class?: string;
 }
-const { tema = 'escuro', animado = true, class: classe = '' } = Astro.props;
-const traco = tema === 'escuro' ? '#FFFFFF' : '#1E1240';
-const cores = tema === 'escuro'
-  ? { topo: '#8A5CFF', dir: '#FF8A3D', base: '#3FBF7F', esq: '#B79CFF' }
-  : { topo: '#6D3DF2', dir: '#FF8A3D', base: '#15803D', esq: '#8A5CFF' };
+const { tema, animado = true, class: classe = '' } = Astro.props;
 const id = `m${Math.random().toString(36).slice(2, 8)}`;
 ---
 <svg
   class:list={['simbolo', classe, { animado }]}
+  data-tema={tema}
   viewBox="-100 -100 200 200"
   role="img"
   aria-label="Símbolo da Nexus"
   data-revelar-simbolo
 >
-  <g class="aneis" fill="none" stroke={traco} stroke-opacity=".28" stroke-width="2.4">
+  <g class="aneis" fill="none" style="stroke: var(--simbolo-traco)" stroke-opacity=".28" stroke-width="2.4">
     <circle r="60" />
     <circle r="90" />
   </g>
@@ -31,21 +29,21 @@ const id = `m${Math.random().toString(36).slice(2, 8)}`;
     class="conexoes"
     pathLength="1"
     d="M-43.8 -43.8L0 -84M43.8 -43.8L0 -84M43.8 -43.8L62 0M43.8 43.8L62 0M43.8 43.8L0 72M-43.8 43.8L0 72M-43.8 43.8L-46 0M-43.8 -43.8L-46 0"
-    fill="none" stroke={traco} stroke-width="3.6" stroke-linecap="round" stroke-opacity=".85"
+    fill="none" style="stroke: var(--simbolo-traco)" stroke-width="3.6" stroke-linecap="round" stroke-opacity=".85"
   />
-  <g class="nos" fill={traco}>
+  <g class="nos" style="fill: var(--simbolo-traco)">
     <circle cx="-43.8" cy="-43.8" r="6" /><circle cx="43.8" cy="-43.8" r="6" />
     <circle cx="43.8" cy="43.8" r="6" /><circle cx="-43.8" cy="43.8" r="6" />
   </g>
   <g mask={`url(#${id})`}>
     <g class="x" transform="rotate(45)">
-      <path d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" fill={traco} stroke={traco} stroke-width="8" stroke-linejoin="round" />
+      <path d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" style="fill: var(--simbolo-traco); stroke: var(--simbolo-traco)" stroke-width="8" stroke-linejoin="round" />
     </g>
   </g>
-  <circle class="ponto" style="--d:0" cx="0" cy="-84" r="12" fill={cores.topo} />
-  <circle class="ponto" style="--d:1" cx="62" cy="0" r="12" fill={cores.dir} />
-  <circle class="ponto" style="--d:2" cx="0" cy="72" r="12" fill={cores.base} />
-  <circle class="ponto" style="--d:3" cx="-46" cy="0" r="12" fill={cores.esq} />
+  <circle class="ponto" cx="0" cy="-84" r="12" style="--d:0; fill: var(--ponto-topo)" />
+  <circle class="ponto" cx="62" cy="0" r="12" style="--d:1; fill: var(--laranja)" />
+  <circle class="ponto" cx="0" cy="72" r="12" style="--d:2; fill: var(--ponto-base)" />
+  <circle class="ponto" cx="-46" cy="0" r="12" style="--d:3; fill: var(--ponto-esq)" />
 </svg>
 
 <style>

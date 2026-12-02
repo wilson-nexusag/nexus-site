@@ -46,8 +46,25 @@ Tabela original, extraída dos JPGs:
 | `--cinza-anel` | `#BEBCC6` | Anéis do símbolo | Linhas finas, divisórias, texto secundário |
 | `--branco` | `#FFFFFF` | Letras na versão escura | Texto sobre navy |
 
+## Temas claro e escuro
+
+O site tem dois temas. O visitante troca pelo botão do cabeçalho (disco meio cheio) e a escolha fica salva no navegador; na primeira visita vale a preferência do sistema. Os tokens dos dois temas estão em `src/styles/global.css`: componentes usam sempre os tokens semânticos (`--fundo`, `--texto`, `--destaque`, `--tinta-rgb`...), nunca branco ou preto fixos.
+
+| Papel | Escuro "tinta" | Claro "papel" |
+|---|---|---|
+| Fundo | navy profundo `#120D26` | papel quente `#F3EEE4` |
+| Texto | papel `#F4F0E8` | navy `#1E1240` |
+| Palavra de destaque (itálico) | laranja `#FF8A3D` | roxo `#6D3DF2` |
+| Texto de apoio acima dos títulos | verde `#3FBF7F` | verde escuro `#15803D` |
+| Botão principal | laranja com texto navy | laranja com texto navy |
+
+- A seção `.secao-clara` é a seção invertida: papel no tema escuro, navy no tema claro.
+- Blocos com `data-tema="escuro"` (chamadas e citação) ficam escuros nos dois temas, sobre o degradê vivo das quatro cores.
+- O logo troca sozinho: `.so-escuro` mostra a versão de letras claras e `.so-claro` a de letras navy.
+
 Regras de uso:
-- Base do site: **navy + branco + roxo/lilás**. Laranja e verde aparecem pouco, como os pontos do símbolo: são temperos, não cores de fundo.
+- As quatro cores do símbolo trabalham juntas: roxo e lilás nas luzes e gráficos, **laranja** como cor de ação e destaque (botões, letreiro, palavras em itálico no escuro), **verde** como cor de apoio (textos acima dos títulos, anel de resultados, sinais da malha).
+- Quando as quatro aparecem juntas, seguem a posição do símbolo: roxo em cima, laranja à direita, verde embaixo, lilás à esquerda.
 - Laranja e verde nunca viram "bolinha de status" (proibido em [regras-de-conteudo.md](regras-de-conteudo.md)).
 
 ## Tipografia
@@ -58,10 +75,13 @@ Regras de uso:
 - **Texto: Hanken Grotesk.** Grotesca limpa e legível, de desenho próximo ao "ag".
 - As duas são servidas pelo próprio site (pacotes `@fontsource-variable`), sem Google Fonts.
 
-## Estilo geral (premium)
-- Fundo preto profundo com leve tom navy (`--fundo: #0a0714`). Cartões claros (`--carta: #faf9ff`) para processo e FAQ.
-- Luz animada em WebGL nos topos e nas chamadas (`src/scripts/luz.ts`), sempre com as cores da marca.
-- Grão sutil sobre o site inteiro, vidro fosco no menu e nos pilares.
+## Estilo geral
+- Fundos animados próprios, sem o "orbe de luz" genérico:
+  - **Curvas de nível** (`src/scripts/luz.ts`, modo contornos) na capa e nos topos: um mapa de dados que se move devagar, tingido pelas quatro cores nas posições do símbolo. As curvas desviam do cursor.
+  - **Malha viva** (mesmo shader, modo malha) nas chamadas e na citação: degradê das quatro cores sobre navy.
+  - **Rede** (`src/components/FundoRede.astro`) nas seções de conteúdo: malha técnica fina com sinais coloridos correndo pelas linhas, que acende em volta do cursor.
+- Letreiro em faixa laranja inclinada.
+- Grão sutil sobre o site inteiro (multiplicado no tema claro), vidro fosco no menu.
 - O print de formulário enviado como referência usa **Poppins**, que está na lista proibida. Desse print aproveitamos só a estrutura dos campos.
 
 ## Tom de voz

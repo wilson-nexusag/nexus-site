@@ -18,7 +18,8 @@ import { processo } from '../data/conteudo';
         <linearGradient id="linha-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
           <stop offset="0" stop-color="#8a5cff" stop-opacity="0" />
           <stop offset="0.08" stop-color="#8a5cff" />
-          <stop offset="1" stop-color="#b79cff" />
+          <stop offset="0.55" stop-color="#ff8a3d" />
+          <stop offset="1" stop-color="#3fbf7f" />
         </linearGradient>
       </defs>
       <path class="base" />
@@ -134,14 +135,14 @@ import { processo } from '../data/conteudo';
   /* Curva */
   .trilho { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .trilho path { fill: none; stroke-linecap: round; }
-  .base { stroke: rgb(255 255 255 / 0.1); stroke-width: 2; stroke-dasharray: 2 7; }
+  .base { stroke: rgb(var(--tinta-rgb) / 0.1); stroke-width: 2; stroke-dasharray: 2 7; }
   .cheio { stroke-width: 2.5; }
   .brilho { stroke-width: 10; opacity: 0.35; filter: blur(6px); }
   .linha:not(:global(.animada)):not(:global(.completa)) .trilho { display: none; } /* sem JS não há curva */
   .cometa {
     position: absolute; left: 0; top: 0; z-index: 2; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--branco); opacity: 0; pointer-events: none; transition: opacity 0.4s;
-    box-shadow: 0 0 0 5px rgb(183 156 255 / 0.25), 0 0 26px 8px rgb(138 92 255 / 0.8);
+    background: var(--laranja); opacity: 0; pointer-events: none; transition: opacity 0.4s;
+    box-shadow: 0 0 0 5px rgb(255 138 61 / 0.25), 0 0 26px 8px rgb(255 138 61 / 0.7);
   }
 
   /* Etapas alternando de lado */
@@ -150,19 +151,19 @@ import { processo } from '../data/conteudo';
   .etapa:nth-child(even) { margin-left: var(--desvio); }
   .no {
     width: var(--no); height: var(--no); margin-top: 0.55em; border-radius: 50%; position: relative; z-index: 1;
-    border: 1.5px solid rgb(255 255 255 / 0.22); background: var(--fundo);
+    border: 1.5px solid rgb(var(--tinta-rgb) / 0.22); background: var(--fundo);
     transition: border-color 0.6s var(--ease), box-shadow 0.6s var(--ease);
   }
-  .no::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--lilas); transform: scale(0); transition: transform 0.6s var(--ease); }
+  .no::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--destaque); transform: scale(0); transition: transform 0.6s var(--ease); }
 
-  h3 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.4rem); color: rgb(255 255 255 / 0.28); transition: color 0.7s var(--ease); }
+  h3 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.4rem); color: rgb(var(--tinta-rgb) / 0.28); transition: color 0.7s var(--ease); }
   .etapa-corpo p { max-width: 36ch; margin-top: 0.85rem; font-size: 1.08rem; color: var(--texto-suave); opacity: 0.35; transform: translateY(10px); transition: opacity 0.7s var(--ease), transform 0.8s var(--ease); }
 
   /* Acesa pelo brilho (ou tudo acesa sem JS / movimento reduzido) */
-  .linha:not(:global(.animada)) .no, .etapa:global(.acesa) .no { border-color: var(--lilas); box-shadow: 0 0 0 6px rgb(138 92 255 / 0.14), 0 0 24px rgb(138 92 255 / 0.5); }
+  .linha:not(:global(.animada)) .no, .etapa:global(.acesa) .no { border-color: var(--destaque); box-shadow: 0 0 0 6px rgb(var(--destaque-rgb) / 0.14), 0 0 24px rgb(var(--destaque-rgb) / 0.5); }
   .linha:not(:global(.animada)) .no::after, .etapa:global(.acesa) .no::after { transform: scale(1); }
-  .linha:not(:global(.animada)) h3 { color: var(--branco); }
-  .etapa:global(.acesa) h3 { font-style: italic; color: var(--lilas); }
+  .linha:not(:global(.animada)) h3 { color: var(--texto); }
+  .etapa:global(.acesa) h3 { font-style: italic; color: var(--destaque); }
   .linha:not(:global(.animada)) .etapa-corpo p, .etapa:global(.acesa) .etapa-corpo p { opacity: 1; transform: none; }
 
   @media (max-width: 900px) {

@@ -86,6 +86,36 @@ const aoRolar = () => {
 window.addEventListener('scroll', aoRolar, { passive: true });
 aoRolar();
 
+/* Tema claro e escuro. A troca abre num círculo a partir do botão quando o navegador tem View Transitions.
+   Os fundos em WebGL (luz.ts) ouvem o evento "nexus:tema" para trocar as cores. */
+const botoesTema = document.querySelectorAll<HTMLButtonElement>('[data-trocar-tema]');
+const rotularTema = () => {
+  const claro = document.documentElement.dataset.tema === 'claro';
+  botoesTema.forEach((b) => b.setAttribute('aria-label', claro ? 'Mudar para o tema escuro' : 'Mudar para o tema claro'));
+};
+rotularTema();
+botoesTema.forEach((botao) => {
+  botao.addEventListener('click', () => {
+    const raiz = document.documentElement;
+    const novo = raiz.dataset.tema === 'claro' ? 'escuro' : 'claro';
+    const aplicar = () => {
+      raiz.dataset.tema = novo;
+      try { localStorage.setItem('nexus-tema', novo); } catch { /* navegação privada */ }
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', novo === 'claro' ? '#f3eee4' : '#120d26');
+      rotularTema();
+      window.dispatchEvent(new CustomEvent('nexus:tema', { detail: novo }));
+    };
+    const r = botao.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    raiz.style.setProperty('--vt-x', `${x}px`);
+    raiz.style.setProperty('--vt-y', `${y}px`);
+    raiz.style.setProperty('--vt-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+    const doc = document as Document & { startViewTransition?: (f: () => void) => unknown };
+    if (doc.startViewTransition && !reduzido) doc.startViewTransition(aplicar);
+    else aplicar();
+  });
+});
+
 /* Menu mobile */
 const botaoMenu = document.querySelector<HTMLButtonElement>('[data-abrir-menu]');
 const menu = document.getElementById('menu-principal');
@@ -110,6 +140,22 @@ if (podeHover) {
     lista.querySelectorAll<HTMLElement>('.linha').forEach((linha) => {
       linha.addEventListener('pointerenter', () => linha.classList.add('ativo'));
       linha.addEventListener('pointerleave', () => linha.classList.remove('ativo'));
+    });
+  });
+}
+
+/* Fundo de rede: a malha acende em volta do cursor */
+if (podeHover && !reduzido) {
+  document.querySelectorAll<HTMLElement>('[data-rede]').forEach((rede) => {
+    const secao = rede.parentElement;
+    secao?.addEventListener('pointermove', (e) => {
+      const r = rede.getBoundingClientRect();
+      rede.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      rede.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+    secao?.addEventListener('pointerleave', () => {
+      rede.style.removeProperty('--mx');
+      rede.style.removeProperty('--my');
     });
   });
 }

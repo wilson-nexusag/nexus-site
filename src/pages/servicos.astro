@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FundoRede from '../components/FundoRede.astro';
 import TopoPagina from '../components/TopoPagina.astro';
 import TituloAnimado from '../components/TituloAnimado.astro';
 import ListaServicos from '../components/ListaServicos.astro';
@@ -50,7 +51,8 @@ import Letreiro from '../components/Letreiro.astro';
   </section>
 
   <!-- Formulário -->
-  <section class="secao secao-form" id="contato">
+  <section class="secao secao-form com-rede" id="contato">
+    <FundoRede densa />
     <div class="container form-grade">
       <div class="form-texto">
         <TituloAnimado class="titulo-lg" texto="Não sabe por onde *começar?*" />
@@ -75,7 +77,7 @@ import Letreiro from '../components/Letreiro.astro';
   .form-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
   .form-texto { display: grid; gap: 1.5rem; position: sticky; top: 120px; }
   .form-texto p { max-width: 40ch; font-size: 1.1rem; }
-  .form-caixa { background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
+  .form-caixa { background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
 
   @media (max-width: 900px) {
     .cabeca, .form-grade { grid-template-columns: 1fr; }

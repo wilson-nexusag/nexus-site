@@ -1,0 +1,75 @@
+---
+// Fundo animado das seções de conteúdo: uma malha técnica fina com sinais nas cores da marca
+// correndo pelas linhas, como dados passando por uma rede. Perto do cursor a malha acende
+// (motion.ts escreve --mx/--my). Só CSS; com movimento reduzido, os sinais ficam parados.
+// Use dentro de uma seção com a classe "com-rede".
+interface Props { densa?: boolean }
+const { densa = false } = Astro.props;
+
+// Linha (ou coluna) da malha, cor, duração e atraso de cada sinal
+const sinais = [
+  { tipo: 'h', pos: 2, cor: 'var(--laranja)', dur: 11, atraso: -3 },
+  { tipo: 'h', pos: 5, cor: 'var(--roxo-medio)', dur: 15, atraso: -9 },
+  { tipo: 'h', pos: 8, cor: 'var(--verde)', dur: 13, atraso: -1 },
+  { tipo: 'v', pos: 4, cor: 'var(--lilas)', dur: 12, atraso: -6 },
+  { tipo: 'v', pos: 11, cor: 'var(--laranja)', dur: 16, atraso: -12 },
+  { tipo: 'v', pos: 17, cor: 'var(--verde)', dur: 10, atraso: -4 },
+];
+---
+<div class:list={['rede', { densa }]} aria-hidden="true" data-rede>
+  <div class="malha"></div>
+  <div class="malha acesa"></div>
+  {sinais.map((s) => (
+    <span class:list={['sinal', s.tipo]} style={`--pos:${s.pos};--cor:${s.cor};--dur:${s.dur}s;--atraso:${s.atraso}s`} />
+  ))}
+</div>
+
+<style>
+  .rede {
+    --passo: 76px;
+    position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 35%, transparent 90%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 35%, transparent 90%);
+  }
+  .densa { --passo: 56px; }
+  .malha {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgb(var(--tinta-rgb) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--tinta-rgb) / 0.07) 1px, transparent 1px);
+    background-size: var(--passo) var(--passo);
+  }
+  /* Camada que acende em volta do cursor */
+  .acesa {
+    background-image:
+      linear-gradient(rgb(var(--destaque-rgb) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--destaque-rgb) / 0.5) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(240px 240px at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+    mask-image: radial-gradient(240px 240px at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+  }
+
+  .sinal { position: absolute; display: block; animation: var(--dur) linear var(--atraso) infinite; }
+  .sinal::after {
+    content: ''; position: absolute; width: 5px; height: 5px; background: var(--cor);
+    box-shadow: 0 0 12px 2px var(--cor);
+  }
+  .h {
+    left: 0; top: calc(var(--pos) * var(--passo)); width: 24%; height: 1.5px; margin-top: -0.25px;
+    background: linear-gradient(90deg, transparent, var(--cor));
+    animation-name: correr-h;
+  }
+  .h::after { right: -2px; top: -1.75px; }
+  .v {
+    top: 0; left: calc(var(--pos) * var(--passo)); width: 1.5px; height: 28%; margin-left: -0.25px;
+    background: linear-gradient(180deg, transparent, var(--cor));
+    animation-name: correr-v;
+  }
+  .v::after { bottom: -2px; left: -1.75px; }
+  @keyframes correr-h { from { transform: translateX(-100%); } to { transform: translateX(520%); } }
+  @keyframes correr-v { from { transform: translateY(-100%); } to { transform: translateY(460%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sinal { animation: none; transform: translateX(150%); }
+    .v { transform: translateY(120%); }
+  }
+</style>

@@ -45,7 +45,7 @@ const { completo = false } = Astro.props;
     font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem); letter-spacing: -0.03em;
     transition: transform 0.7s var(--ease), color 0.4s;
   }
-  .linha:hover h3, .linha[open] h3 { transform: translateX(16px); color: var(--lilas); font-style: italic; }
+  .linha:hover h3, .linha[open] h3 { transform: translateX(16px); color: var(--destaque); font-style: italic; }
   .linha::before {
     content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, rgb(138 92 255 / 0.12), transparent 70%);

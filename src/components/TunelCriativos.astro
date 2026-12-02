@@ -79,7 +79,7 @@ const {
     transform-style: preserve-3d;
     perspective: 1200px;
     background: var(--fundo);
-    color: #fff;
+    color: var(--texto);
     text-align: center;
     -webkit-user-select: none;
     user-select: none;
@@ -89,7 +89,7 @@ const {
   .pt-grid {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(var(--navy) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(var(--tinta-rgb) / 0.2) 1px, transparent 1px);
     background-size: 28px 28px;
     -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 60%, transparent 100%);
     mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 60%, transparent 100%);
@@ -106,14 +106,14 @@ const {
     position: absolute;
     width: calc(48 * var(--pt-vmin, 9px));
     height: calc(48 * var(--pt-vmin, 9px));
-    border: 1px solid rgb(183 156 255 / 0.1);
+    border: 1px solid rgb(var(--destaque-rgb) / 0.1);
     border-radius: 50%;
     pointer-events: none;
   }
   .pt-ring--outer {
     width: calc(76 * var(--pt-vmin, 9px));
     height: calc(76 * var(--pt-vmin, 9px));
-    border: 1px dashed rgb(255 255 255 / 0.1);
+    border: 1px dashed rgb(var(--tinta-rgb) / 0.1);
   }
 
   .pt-copy {
@@ -135,7 +135,7 @@ const {
     font-weight: 400;
     line-height: 0.9;
     letter-spacing: -0.04em;
-    background: linear-gradient(to bottom, #fff, #fff, rgb(255 255 255 / 0.4));
+    background: linear-gradient(to bottom, var(--texto), var(--texto), rgb(var(--tinta-rgb) / 0.4));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -185,10 +185,10 @@ const {
     overflow: hidden;
     border-radius: 16px;
     background: var(--superficie-2);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15), 0 25px 50px -12px rgb(0 0 0 / 0.9);
+    box-shadow: 0 0 0 1px rgb(var(--tinta-rgb) / 0.15), 0 25px 50px -12px rgb(0 0 0 / 0.9);
     transition: box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .pt-card__frame:hover { box-shadow: 0 0 0 1px rgb(183 156 255 / 0.7), 0 25px 50px -12px rgb(109 61 242 / 0.25); }
+  .pt-card__frame:hover { box-shadow: 0 0 0 1px rgb(var(--destaque-rgb) / 0.7), 0 25px 50px -12px rgb(109 61 242 / 0.25); }
   .pt-card__img {
     display: block;
     width: 100%;

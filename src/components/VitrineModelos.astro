@@ -85,16 +85,16 @@ const faixas = [
     overflow: hidden;
     border-radius: 10px;
     background: var(--superficie-2);
-    box-shadow: 0 30px 60px -34px rgb(109 61 242 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+    box-shadow: 0 30px 60px -34px rgb(109 61 242 / 0.5), 0 0 0 1px rgb(var(--tinta-rgb) / 0.06);
   }
   .capa img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.9s var(--ease); }
   .cartao:hover .capa img { transform: scale(1.04); }
-  .cartao:focus-visible { outline: 2px solid var(--lilas); outline-offset: 6px; border-radius: 12px; }
+  .cartao:focus-visible { outline: 2px solid var(--destaque); outline-offset: 6px; border-radius: 12px; }
 
   .legenda { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
   .legenda strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.1; }
   .legenda span { color: var(--texto-suave); font-size: 0.9rem; text-align: right; transition: color 0.3s var(--ease); }
-  .cartao:hover .legenda span { color: var(--lilas); }
+  .cartao:hover .legenda span { color: var(--destaque); }
 
   @media (max-width: 900px) { .cabeca { grid-template-columns: 1fr; } }
   @media (max-width: 560px) {
