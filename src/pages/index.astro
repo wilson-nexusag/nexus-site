@@ -4,6 +4,7 @@ import FundoRede from '../components/FundoRede.astro';
 import FundoLuz from '../components/FundoLuz.astro';
 import TituloAnimado from '../components/TituloAnimado.astro';
 import Simbolo from '../components/Simbolo.astro';
+import SimboloVivo from '../components/SimboloVivo.astro';
 import Seta from '../components/Seta.astro';
 import Letreiro from '../components/Letreiro.astro';
 import ListaServicos from '../components/ListaServicos.astro';
@@ -44,8 +45,11 @@ import { servicos } from '../data/servicos';
     <FundoRede />
     <div class="container">
       <div class="sobre-topo">
-        <p class="apoio" data-revelar>Sobre a Nexus</p>
-        <div>
+        <div class="sobre-lado">
+          <p class="apoio" data-revelar>Sobre a Nexus</p>
+          <div class="sobre-simbolo" data-revelar style="--atraso:150ms"><SimboloVivo /></div>
+        </div>
+        <div class="sobre-corpo">
           <TituloAnimado class="titulo-lg" texto="Juntamos o que estava *separado* para a sua marca crescer." />
           <p class="suave sobre-texto" data-revelar>
             Muita empresa tem o logo de um lugar, o site de outro e os anúncios com um terceiro. A Nexus nasceu para conectar essas pontas, com um time próximo e direto que acompanha cada etapa.
@@ -136,7 +140,9 @@ import { servicos } from '../data/servicos';
   @keyframes rolinho { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
   /* Sobre */
-  .sobre-topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 2rem; }
+  .sobre-topo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .sobre-lado { display: grid; gap: 1.5rem; align-content: start; }
+  .sobre-simbolo { width: min(100%, 420px); margin-inline: auto; }
   .sobre-topo :global(h2) { max-width: 18ch; }
   .sobre-texto { max-width: 52ch; font-size: 1.12rem; margin: 1.75rem 0 1.5rem; }
 
@@ -159,6 +165,7 @@ import { servicos } from '../data/servicos';
 
   @media (max-width: 900px) {
     .sobre-topo, .contato-grade { grid-template-columns: 1fr; }
+    .sobre-simbolo { width: min(100%, 300px); }
     .contato-texto { position: static; }
     .descer { display: none; }
   }
