@@ -1,6 +1,7 @@
 // Interações e animações do site. Tudo progressivo: sem JS, o conteúdo aparece normalmente.
 import Lenis from 'lenis';
 import './luz';
+import { iniciarAnel } from './anel';
 import { iniciarRodas } from './roda';
 import { iniciarNumeros } from './numeros';
 import { iniciarCarrosselCriativos } from './carrossel';
@@ -18,6 +19,9 @@ if (!reduzido) {
   const raf = (t: number) => { lenis!.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }
+
+/* Capa da Início: anel de modelos em volta do logotipo */
+iniciarAnel(reduzido);
 
 /* Roda de modelos: presa na tela, girada pela rolagem */
 iniciarRodas(lenis);
