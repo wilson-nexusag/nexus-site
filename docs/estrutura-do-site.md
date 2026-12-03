@@ -12,7 +12,7 @@
 
 ## Início
 Uma prévia de todas as páginas, mais objetiva:
-- **Hero** com a proposta da agência e o CTA.
+- **Hero:** logotipo nexusag em tamanho de tela com um anel 3D dos modelos de site girando em volta (`AnelModelos.astro`, `src/scripts/anel.ts`). Gira sozinho, acelera com a rolagem, pode ser arrastado e inclina com o mouse; clicar numa capa abre o modelo. Na base, a proposta da agência e o CTA. Referência: draper.framer.website.
 - **Sobre nós (resumo):** texto curto e imagem, com link para `/sobre`.
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
 - **Criação e desenvolvimento:** vitrine de modelos em duas faixas que passam devagar, a de cima para a esquerda e a de baixo para a direita, com o nome do modelo e o nicho (`VitrineModelos.astro`).
