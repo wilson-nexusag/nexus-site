@@ -1,0 +1,263 @@
+// Interações e animações do site. Tudo progressivo: sem JS, o conteúdo aparece normalmente.
+import Lenis from './vendor/lenis.mjs';
+import "./luz.js";
+import { iniciarAnel } from "./anel.js";
+import { iniciarRodas } from "./roda.js";
+import { iniciarNumeros } from "./numeros.js";
+import { iniciarCarrosselCriativos } from "./carrossel.js";
+import { iniciarTrilhaCriativos } from "./trilha.js";
+import { iniciarTunel } from "./tunel.js";
+import { iniciarIdentidade } from "./identidade.js";
+const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
+/* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
+document.querySelectorAll("[data-ano]").forEach((el) => {
+  el.textContent = String(new Date().getFullYear());
+});
+/* Rolagem suave com inércia */
+let lenis = null;
+if (!reduzido) {
+  lenis = new Lenis({
+    lerp: .085,
+    wheelMultiplier: .95,
+    anchors: { offset: -90 }
+  });
+  const raf = (t) => {
+    lenis.raf(t);
+    requestAnimationFrame(raf);
+  };
+  requestAnimationFrame(raf);
+}
+/* Capa da Início: anel de modelos em volta do logotipo */
+iniciarAnel(reduzido);
+/* Roda de modelos: presa na tela, girada pela rolagem */
+iniciarRodas(lenis);
+/* Carrossel de criativos da Início */
+iniciarCarrosselCriativos(lenis, reduzido, podeHover);
+/* Rastro de criativos no topo de Projetos */
+iniciarTrilhaCriativos(reduzido, podeHover);
+/* Projetos: túnel 3D de criativos e kits de identidade visual */
+iniciarTunel(lenis, reduzido);
+iniciarIdentidade(lenis);
+/* Seção Impacto: gráficos e números que contam ao entrar na tela */
+iniciarNumeros(reduzido);
+/* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
+const alvos = document.querySelectorAll("[data-revelar], [data-palavras], [data-revelar-simbolo]");
+if ("IntersectionObserver" in window && !reduzido) {
+  const io = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (e.isIntersecting) {
+        e.target.classList.add("visivel");
+        io.unobserve(e.target);
+      }
+    }
+  }, {
+    rootMargin: "0px 0px -6% 0px",
+    threshold: .1
+  });
+  alvos.forEach((el) => io.observe(el));
+} else {
+  alvos.forEach((el) => el.classList.add("visivel"));
+}
+/* Efeitos ligados à rolagem: escala ([data-escala]) e parallax ([data-parallax-y]) */
+const escalas = [...document.querySelectorAll("[data-escala]")];
+const parallax = [...document.querySelectorAll("[data-parallax-y]")];
+const cabecalho = document.querySelector("[data-cabecalho]");
+let ultimoY = window.scrollY;
+const aoRolar = () => {
+  const y = window.scrollY;
+  const vh = window.innerHeight;
+  cabecalho?.classList.toggle("rolou", y > 20);
+  const menuAberto = document.querySelector(".menu.aberto");
+  cabecalho?.classList.toggle("escondido", !menuAberto && y > 500 && y > ultimoY + 2);
+  if (y < ultimoY - 2) cabecalho?.classList.remove("escondido");
+  ultimoY = y;
+  if (reduzido) return;
+  for (const el of escalas) {
+    const r = el.getBoundingClientRect();
+    // 0 quando o topo do elemento entra pela base da tela, 1 quando chega a 15% do topo
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .85)));
+    el.style.setProperty("--progresso", p.toFixed(4));
+  }
+  for (const el of parallax) {
+    const r = el.getBoundingClientRect();
+    const centro = (r.top + r.height / 2 - vh / 2) / vh;
+    el.style.setProperty("--py", `${(centro * Number(el.dataset.parallaxY || 60)).toFixed(1)}px`);
+  }
+};
+window.addEventListener("scroll", aoRolar, { passive: true });
+aoRolar();
+/* Tema claro e escuro. A troca abre num círculo a partir do botão quando o navegador tem View Transitions.
+Os fundos em WebGL (luz.ts) ouvem o evento "nexus:tema" para trocar as cores. */
+const botoesTema = document.querySelectorAll("[data-trocar-tema]");
+const rotularTema = () => {
+  const claro = document.documentElement.dataset.tema === "claro";
+  botoesTema.forEach((b) => b.setAttribute("aria-label", claro ? "Mudar para o tema escuro" : "Mudar para o tema claro"));
+};
+rotularTema();
+botoesTema.forEach((botao) => {
+  botao.addEventListener("click", () => {
+    const raiz = document.documentElement;
+    const novo = raiz.dataset.tema === "claro" ? "escuro" : "claro";
+    const aplicar = () => {
+      raiz.dataset.tema = novo;
+      try {
+        localStorage.setItem("nexus-tema", novo);
+      } catch {}
+      document.querySelector("meta[name=theme-color]")?.setAttribute("content", novo === "claro" ? "#f3eee4" : "#120d26");
+      rotularTema();
+      window.dispatchEvent(new CustomEvent("nexus:tema", { detail: novo }));
+    };
+    const r = botao.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    raiz.style.setProperty("--vt-x", `${x}px`);
+    raiz.style.setProperty("--vt-y", `${y}px`);
+    raiz.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+    const doc = document;
+    if (doc.startViewTransition && !reduzido) doc.startViewTransition(aplicar);
+    else aplicar();
+  });
+});
+/* Menu mobile */
+const botaoMenu = document.querySelector("[data-abrir-menu]");
+const menu = document.getElementById("menu-principal");
+botaoMenu?.addEventListener("click", () => {
+  const aberto = botaoMenu.getAttribute("aria-expanded") === "true";
+  botaoMenu.setAttribute("aria-expanded", String(!aberto));
+  menu?.classList.toggle("aberto", !aberto);
+  if (aberto) lenis?.start();
+  else lenis?.stop();
+  document.body.style.overflow = aberto ? "" : "hidden";
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu?.classList.contains("aberto")) botaoMenu?.click();
+});
+/* Prévia que segue o cursor na lista de serviços */
+if (podeHover) {
+  document.querySelectorAll("[data-lista-previa]").forEach((lista) => {
+    lista.addEventListener("pointermove", (e) => {
+      lista.style.setProperty("--mx", `${e.clientX}px`);
+      lista.style.setProperty("--my", `${e.clientY}px`);
+    });
+    lista.querySelectorAll(".linha").forEach((linha) => {
+      linha.addEventListener("pointerenter", () => linha.classList.add("ativo"));
+      linha.addEventListener("pointerleave", () => linha.classList.remove("ativo"));
+    });
+  });
+}
+/* Fundo de rede: a malha acende em volta do cursor */
+if (podeHover && !reduzido) {
+  document.querySelectorAll("[data-rede]").forEach((rede) => {
+    const secao = rede.parentElement;
+    secao?.addEventListener("pointermove", (e) => {
+      const r = rede.getBoundingClientRect();
+      rede.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      rede.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+    secao?.addEventListener("pointerleave", () => {
+      rede.style.removeProperty("--mx");
+      rede.style.removeProperty("--my");
+    });
+  });
+}
+/* Botões magnéticos: acompanham levemente o cursor */
+if (podeHover && !reduzido) {
+  document.querySelectorAll("[data-magnetico]").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * .25;
+      const y = (e.clientY - r.top - r.height / 2) * .35;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.transform = "";
+    });
+  });
+}
+/* Faixas arrastáveis (projetos e processo) */
+document.querySelectorAll("[data-arrastar]").forEach((faixa) => {
+  let inicioX = 0;
+  let inicioScroll = 0;
+  let movendo = false;
+  let moveu = false;
+  faixa.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    movendo = true;
+    moveu = false;
+    inicioX = e.clientX;
+    inicioScroll = faixa.scrollLeft;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!movendo) return;
+    const dx = e.clientX - inicioX;
+    if (Math.abs(dx) > 5) {
+      moveu = true;
+      faixa.classList.add("arrastando");
+    }
+    faixa.scrollLeft = inicioScroll - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    movendo = false;
+    setTimeout(() => faixa.classList.remove("arrastando"), 0);
+  });
+  faixa.addEventListener("click", (e) => {
+    if (moveu) e.preventDefault();
+  }, true);
+});
+/* Filtro da galeria de projetos */
+document.querySelectorAll("[data-galeria]").forEach((galeria) => {
+  const botoes = galeria.querySelectorAll("[data-filtro]");
+  const itens = galeria.querySelectorAll("[data-categoria]");
+  const vazio = galeria.querySelector("[data-vazio]");
+  botoes.forEach((b) => b.addEventListener("click", () => {
+    const filtro = b.dataset.filtro;
+    botoes.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    galeria.classList.toggle("filtrado", filtro !== "todos");
+    let visiveis = 0;
+    itens.forEach((item) => {
+      const mostra = filtro === "todos" || item.dataset.categoria === filtro;
+      item.hidden = !mostra;
+      if (mostra) {
+        visiveis++;
+        item.classList.remove("visivel");
+        requestAnimationFrame(() => requestAnimationFrame(() => item.classList.add("visivel")));
+      }
+    });
+    if (vazio) vazio.hidden = visiveis > 0;
+    lenis?.resize();
+  }));
+});
+/* Máscara de telefone */
+document.querySelectorAll("[data-mascara-tel]").forEach((input) => {
+  input.addEventListener("input", () => {
+    const d = input.value.replace(/\D/g, "").slice(0, 11);
+    let v = d;
+    if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    input.value = v;
+  });
+});
+/* Formulário: destino ainda não configurado */
+document.querySelectorAll("[data-formulario]").forEach((form) => {
+  form.addEventListener("submit", async (e) => {
+    const aviso = form.querySelector("[data-aviso]");
+    const endpoint = form.dataset.endpoint;
+    e.preventDefault();
+    if (!endpoint) {
+      if (aviso) aviso.textContent = "Formulário em configuração. Em breve você poderá enviar por aqui.";
+      return;
+    }
+    try {
+      const resp = await fetch(endpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+      if (!resp.ok) throw new Error(String(resp.status));
+      form.reset();
+      if (aviso) aviso.textContent = "Recebemos o seu contato. Vamos falar com você pelo WhatsApp em breve.";
+    } catch {
+      if (aviso) aviso.textContent = "Não foi possível enviar agora. Tente novamente em instantes.";
+    }
+  });
+});

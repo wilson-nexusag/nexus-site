@@ -1,0 +1,3 @@
+/* pagina-404: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-404. */
+
+.voltar[data-c-pagina-404] { margin-top: 2.5rem; }

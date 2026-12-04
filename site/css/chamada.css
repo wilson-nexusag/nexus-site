@@ -1,0 +1,12 @@
+/* chamada: estilos desta parte do site. Valem só para os elementos com o atributo data-c-chamada.
+   Chamada final: cartão com a luz animada e título centralizado (padrão da referência). */
+
+.caixa[data-c-chamada] {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: var(--raio-grande);
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 6vw, 6rem);
+  display: grid; gap: 1.75rem; justify-items: center; text-align: center;
+  border: 1px solid rgb(var(--tinta-rgb) / 0.08);
+  transform: scale(calc(0.94 + var(--progresso, 1) * 0.06));
+}
+.caixa[data-c-chamada] h2 { max-width: 18ch; }
+.caixa[data-c-chamada] p[data-c-chamada] { max-width: 46ch; font-size: 1.15rem; color: rgb(var(--tinta-rgb) / 0.85); }

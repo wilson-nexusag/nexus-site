@@ -1,0 +1,26 @@
+/* simbolo: estilos desta parte do site. Valem só para os elementos com o atributo data-c-simbolo.
+   Símbolo da Nexus (extraído de brand/logo/*.svg). Desenha as conexões ao entrar na tela.
+   Sem "tema", o símbolo segue o tema da página (traço papel no escuro, navy no claro). */
+
+.simbolo[data-c-simbolo] { overflow: visible; }
+.ponto[data-c-simbolo], .x[data-c-simbolo], .nos[data-c-simbolo] circle[data-c-simbolo] { transform-box: fill-box; transform-origin: center; }
+
+.js .animado[data-c-simbolo] .conexoes[data-c-simbolo] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) 0.3s; }
+.js .animado[data-c-simbolo] .ponto[data-c-simbolo] { transform: scale(0); transition: transform 0.8s var(--ease); transition-delay: calc(0.9s + var(--d) * 0.12s); }
+.js .animado[data-c-simbolo] .x[data-c-simbolo] { transform: rotate(45deg) scale(0.6); opacity: 0; transition: transform 1.2s var(--ease), opacity 0.6s; }
+.js .animado[data-c-simbolo] .nos[data-c-simbolo] circle[data-c-simbolo] { transform: scale(0); transition: transform 0.6s var(--ease) 0.5s; }
+
+.js .animado.visivel[data-c-simbolo] .conexoes[data-c-simbolo] { stroke-dashoffset: 0; }
+.js .animado.visivel[data-c-simbolo] .ponto[data-c-simbolo],
+.js .animado.visivel[data-c-simbolo] .nos[data-c-simbolo] circle[data-c-simbolo] { transform: scale(1); }
+.js .animado.visivel[data-c-simbolo] .x[data-c-simbolo] { transform: rotate(45deg) scale(1); opacity: 1; }
+
+.animado[data-c-simbolo] .aneis[data-c-simbolo] { transform-origin: center; animation: respirar 7s ease-in-out infinite; }
+@keyframes respirar { 50% { transform: scale(1.035); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .animado[data-c-simbolo] .aneis[data-c-simbolo] { animation: none; }
+  .js .animado[data-c-simbolo] .conexoes[data-c-simbolo] { stroke-dashoffset: 0; }
+  .js .animado[data-c-simbolo] .ponto[data-c-simbolo], .js .animado[data-c-simbolo] .nos[data-c-simbolo] circle[data-c-simbolo] { transform: none; }
+  .js .animado[data-c-simbolo] .x[data-c-simbolo] { transform: rotate(45deg); opacity: 1; }
+}

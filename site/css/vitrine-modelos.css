@@ -1,0 +1,65 @@
+/* vitrine-modelos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-vitrine-modelos.
+   Vitrine de modelos da Início: duas faixas de capas que passam devagar, a de cima para a esquerda e a de baixo para
+   a direita. Cada capa abre o segmento no portfólio de modelos, com o nome do modelo e o nicho embaixo.
+   Só CSS: cada faixa repete a lista duas vezes e anda metade da própria largura, então o laço não tem emenda.
+   Com o mouse em cima, a faixa para. Com "reduzir movimento", as faixas ficam paradas e rolam para o lado. */
+
+.vitrine[data-c-vitrine-modelos] { overflow: hidden; }
+.cabeca[data-c-vitrine-modelos] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.cabeca[data-c-vitrine-modelos] h2 { margin-top: 1rem; max-width: 14ch; }
+.cabeca[data-c-vitrine-modelos] > p[data-c-vitrine-modelos] { max-width: 42ch; }
+
+.faixas[data-c-vitrine-modelos] { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.faixa[data-c-vitrine-modelos] {
+  --largura: clamp(240px, 26vw, 470px);
+  --vao: clamp(1rem, 2.2vw, 2.5rem);
+  overflow: hidden;
+  /* as pontas somem no fundo, em vez de cortar a capa seco */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.trilho[data-c-vitrine-modelos] {
+  display: flex;
+  gap: var(--vao);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: andar 70s linear infinite;
+}
+/* a lista se repete duas vezes; com um vão também depois da última capa, metade da faixa é exatamente uma cópia */
+.trilho[data-c-vitrine-modelos] > li[data-c-vitrine-modelos]:last-child { margin-right: var(--vao); }
+.direita[data-c-vitrine-modelos] .trilho[data-c-vitrine-modelos] { animation-direction: reverse; }
+.faixa[data-c-vitrine-modelos]:hover .trilho[data-c-vitrine-modelos] { animation-play-state: paused; }
+@keyframes andar { to { transform: translateX(-50%); } }
+
+.cartao[data-c-vitrine-modelos] { display: grid; gap: 0.9rem; width: var(--largura); color: inherit; text-decoration: none; }
+.capa[data-c-vitrine-modelos] {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--superficie-2);
+  box-shadow: 0 30px 60px -34px rgb(109 61 242 / 0.5), 0 0 0 1px rgb(var(--tinta-rgb) / 0.06);
+}
+.capa[data-c-vitrine-modelos] img[data-c-vitrine-modelos] { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.9s var(--ease); }
+.cartao[data-c-vitrine-modelos]:hover .capa[data-c-vitrine-modelos] img[data-c-vitrine-modelos] { transform: scale(1.04); }
+.cartao[data-c-vitrine-modelos]:focus-visible { outline: 2px solid var(--destaque); outline-offset: 6px; border-radius: 12px; }
+
+.legenda[data-c-vitrine-modelos] { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.legenda[data-c-vitrine-modelos] strong[data-c-vitrine-modelos] { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.1; }
+.legenda[data-c-vitrine-modelos] span[data-c-vitrine-modelos] { color: var(--texto-suave); font-size: 0.9rem; text-align: right; transition: color 0.3s var(--ease); }
+.cartao[data-c-vitrine-modelos]:hover .legenda[data-c-vitrine-modelos] span[data-c-vitrine-modelos] { color: var(--destaque); }
+
+@media (max-width: 900px) { .cabeca[data-c-vitrine-modelos] { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .legenda[data-c-vitrine-modelos] { flex-direction: column; gap: 0.2rem; }
+  .legenda[data-c-vitrine-modelos] span[data-c-vitrine-modelos] { text-align: left; }
+}
+
+/* sem animação: as faixas ficam paradas e rolam para o lado com o dedo ou o trackpad */
+@media (prefers-reduced-motion: reduce) {
+  .trilho[data-c-vitrine-modelos] { animation: none; }
+  .trilho[data-c-vitrine-modelos] > li[aria-hidden][data-c-vitrine-modelos] { display: none; }
+  .faixa[data-c-vitrine-modelos] { overflow-x: auto; mask-image: none; -webkit-mask-image: none; padding-inline: var(--gutter); }
+}

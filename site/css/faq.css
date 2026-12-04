@@ -1,0 +1,24 @@
+/* faq: estilos desta parte do site. Valem só para os elementos com o atributo data-c-faq.
+   FAQ em duas colunas de cartões claros (padrão da referência), acordeão nativo. */
+
+.faq[data-c-faq] { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
+.coluna[data-c-faq] { display: grid; gap: 0.75rem; }
+details[data-c-faq] { background: var(--carta); color: var(--carta-texto); border-radius: 16px; transition: box-shadow 0.5s var(--ease); }
+details[open][data-c-faq] { box-shadow: 0 24px 50px -30px rgb(138 92 255 / 0.7); }
+summary[data-c-faq] {
+  display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; cursor: pointer; list-style: none;
+  padding: 1.3rem 1.4rem; font-weight: 600; font-size: 1.05rem; line-height: 1.35;
+}
+summary[data-c-faq]::-webkit-details-marker { display: none; }
+.abre[data-c-faq] { flex: none; width: 14px; height: 14px; position: relative; }
+.abre[data-c-faq]::before, .abre[data-c-faq]::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 0.75px); height: 1.5px; background: currentColor; border-radius: 2px; transition: transform 0.5s var(--ease); }
+.abre[data-c-faq]::after { transform: rotate(90deg); }
+details[open][data-c-faq] .abre[data-c-faq]::after { transform: rotate(0); }
+.resposta[data-c-faq] { padding: 0 1.4rem 1.4rem; color: var(--carta-suave); max-width: 60ch; }
+
+@supports (interpolate-size: allow-keywords) {
+  .faq[data-c-faq] { interpolate-size: allow-keywords; }
+  details[data-c-faq]::details-content { height: 0; overflow: hidden; transition: height 0.55s var(--ease), content-visibility 0.55s allow-discrete; }
+  details[open][data-c-faq]::details-content { height: auto; }
+}
+@media (max-width: 760px) { .faq[data-c-faq] { grid-template-columns: 1fr; } }

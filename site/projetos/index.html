@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projetos | Nexus</title>
+    <meta name="description" content="Projetos de identidade visual, criativos para anúncios e sites feitos pela Nexus.">
+    <link rel="canonical" href="https://nexusag.com.br/projetos/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#120d26">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projetos | Nexus">
+    <meta property="og:description" content="Projetos de identidade visual, criativos para anúncios e sites feitos pela Nexus.">
+    <meta property="og:locale" content="pt_BR">
+    <script>
+      // Tema antes da primeira pintura: escolha salva, senão a preferência do sistema
+      (function () {
+        var d = document.documentElement, t = null;
+        d.classList.add('js');
+        try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
+        if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+        d.dataset.tema = t;
+        if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/cabecalho.css">
+    <link rel="stylesheet" href="/css/rodape.css">
+    <link rel="stylesheet" href="/css/fundo-luz.css">
+    <link rel="stylesheet" href="/css/trilha-criativos.css">
+    <link rel="stylesheet" href="/css/topo-pagina.css">
+    <link rel="stylesheet" href="/css/identidade-visual.css">
+    <link rel="stylesheet" href="/css/tunel-criativos.css">
+    <link rel="stylesheet" href="/css/vitrine-modelos.css">
+    <link rel="stylesheet" href="/css/chamada.css">
+  </head>
+  <body id="topo">
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+    <header class="cabecalho" data-cabecalho data-c-cabecalho>
+  <div class="container barra" data-c-cabecalho>
+    <a href="/" class="logo" aria-label="Nexus, página inicial" data-c-cabecalho>
+      <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="150" height="54" data-c-cabecalho>
+      <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="nexusag" width="150" height="54" data-c-cabecalho>
+    </a>
+
+    <nav class="menu" id="menu-principal" aria-label="Principal" data-c-cabecalho>
+      <ul class="vidro" data-c-cabecalho>
+        <li data-c-cabecalho>
+            <a href="/" data-c-cabecalho>
+              <span class="rolar" data-texto="Início" data-c-cabecalho><span data-c-cabecalho>Início</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/sobre" data-c-cabecalho>
+              <span class="rolar" data-texto="Sobre nós" data-c-cabecalho><span data-c-cabecalho>Sobre nós</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/servicos" data-c-cabecalho>
+              <span class="rolar" data-texto="Serviços" data-c-cabecalho><span data-c-cabecalho>Serviços</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/projetos" aria-current="page" data-c-cabecalho>
+              <span class="rolar" data-texto="Projetos" data-c-cabecalho><span data-c-cabecalho>Projetos</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/contato" data-c-cabecalho>
+              <span class="rolar" data-texto="Contato" data-c-cabecalho><span data-c-cabecalho>Contato</span></span>
+            </a>
+          </li>
+      </ul>
+      <a href="/contato" class="botao botao-primario cta-menu" data-c-cabecalho>Diagnóstico gratuito <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+    </nav>
+
+    <button class="tema" type="button" data-trocar-tema aria-label="Mudar para o tema claro" data-c-cabecalho>
+      <svg viewBox="0 0 24 24" aria-hidden="true" data-c-cabecalho>
+        <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" data-c-cabecalho></circle>
+        <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" data-c-cabecalho></path>
+        <circle cx="12" cy="12" r="2.2" fill="var(--laranja)" data-c-cabecalho></circle>
+      </svg>
+    </button>
+
+    <button class="abrir" aria-expanded="false" aria-controls="menu-principal" data-abrir-menu data-c-cabecalho>
+      <span class="sr-only" data-c-cabecalho>Abrir menu</span>
+      <i data-c-cabecalho></i><i data-c-cabecalho></i>
+    </button>
+  </div>
+</header>
+    <main id="conteudo">
+      
+  <section class="topo" data-c-topo-pagina>
+  <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
+  <canvas data-luz="topo" data-c-fundo-luz></canvas>
+</div>
+  <div class="trilha" data-trilha-criativos data-imagens="[&quot;/criativos/provedores-card-1.jpg&quot;,&quot;/criativos/restaurantes-motion-1.jpg&quot;,&quot;/criativos/assessorias-carrossel-1.jpg&quot;,&quot;/criativos/assessorias-carrossel-2.jpg&quot;,&quot;/criativos/assessorias-carrossel-3.jpg&quot;,&quot;/criativos/assessorias-carrossel-4.jpg&quot;,&quot;/criativos/assessorias-carrossel-5.jpg&quot;,&quot;/criativos/provedores-carrossel-1.jpg&quot;,&quot;/criativos/provedores-carrossel-2.jpg&quot;,&quot;/criativos/provedores-carrossel-3.jpg&quot;,&quot;/criativos/restaurantes-card-1.jpg&quot;,&quot;/criativos/assessorias-motion-1.jpg&quot;,&quot;/criativos/provedores-motion-1.jpg&quot;,&quot;/criativos/restaurantes-carrossel-1.jpg&quot;,&quot;/criativos/restaurantes-carrossel-2.jpg&quot;,&quot;/criativos/restaurantes-carrossel-3.jpg&quot;,&quot;/criativos/restaurantes-carrossel-4.jpg&quot;,&quot;/criativos/restaurantes-carrossel-5.jpg&quot;,&quot;/criativos/assessorias-card-1.jpg&quot;]" aria-hidden="true" data-c-trilha-criativos></div>
+  <div class="container" data-c-topo-pagina>
+    <p class="apoio" data-revelar data-c-topo-pagina>Projetos</p>
+    <h1 data-palavras="true" style="--atraso:150ms" aria-label="Projetos criativos e casos reais." class="palavras titulo-xl">
+      <span class="p" aria-hidden="true"><span style="--i:0">Projetos</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:1">criativos</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:2">e</span></span> 
+    
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">casos</span></span> 
+    
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:4">reais.</span></span> 
+    </h1>
+    <p class="texto" data-revelar style="--atraso:450ms" data-c-topo-pagina>Uma seleção do que já construímos para marcas de diferentes segmentos.</p>
+    
+  </div>
+</section>
+
+  
+  <section class="secao identidade" id="identidade-visual" data-c-identidade-visual>
+  <div class="container cabeca" data-c-identidade-visual>
+    <div data-c-identidade-visual>
+      <p class="apoio" data-revelar data-c-identidade-visual>Identidade visual</p>
+      <h2 data-palavras="true" style="--atraso:0ms" aria-label="Marcas com kit completo de identidade." class="palavras titulo-lg">
+      <span class="p" aria-hidden="true"><span style="--i:0">Marcas</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:1">com</span></span> 
+    
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:2">kit</span></span> 
+    
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">completo</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:4">de</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:5">identidade.</span></span> 
+    </h2>
+    </div>
+    <p class="suave" data-revelar data-c-identidade-visual>
+      Cada marca sai com logo em cinco layouts e cinco versões de cor, paleta e tipografia definidas. As marcas abaixo são modelos de portfólio.
+    </p>
+  </div>
+
+  <div class="container" data-c-identidade-visual>
+    <div class="kits" data-c-identidade-visual>
+      <article class="kit" data-c-identidade-visual>
+            <div class="kit-lado" data-c-identidade-visual>
+              <span class="kit-segmento" data-c-identidade-visual>Energia solar</span>
+              <span class="kit-paleta" aria-label="Paleta: #F97316, #FACC15, #3B1D0A" data-c-identidade-visual>
+                <i style="background:#F97316" data-c-identidade-visual></i><i style="background:#FACC15" data-c-identidade-visual></i><i style="background:#3B1D0A" data-c-identidade-visual></i>
+              </span>
+            </div>
+
+            <div class="kit-corpo" data-c-identidade-visual>
+              <h3 data-c-identidade-visual>Aurora Solar</h3>
+              <ul class="kit-tags" aria-label="Layouts do logo incluídos" data-c-identidade-visual>
+                <li data-c-identidade-visual>Horizontal</li><li data-c-identidade-visual>Vertical</li><li data-c-identidade-visual>Só nome</li><li data-c-identidade-visual>Só símbolo</li><li data-c-identidade-visual>Avatar</li>
+              </ul>
+
+              <div class="kit-linha" data-c-identidade-visual>
+                <button type="button" class="recorte" style="--x:40;--y:130;--l:900" data-prancha="/identidade/aurora-solar.jpg" data-nome="Aurora Solar" aria-label="Ampliar a prancha de Aurora Solar: logo principal e fundos" data-c-identidade-visual>
+                    <img src="/identidade/aurora-solar.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:133;--l:500" data-prancha="/identidade/aurora-solar.jpg" data-nome="Aurora Solar" aria-label="Ampliar a prancha de Aurora Solar: paleta e tipografia" data-c-identidade-visual>
+                    <img src="/identidade/aurora-solar.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:622;--l:500" data-prancha="/identidade/aurora-solar.jpg" data-nome="Aurora Solar" aria-label="Ampliar a prancha de Aurora Solar: aplicações do logo" data-c-identidade-visual>
+                    <img src="/identidade/aurora-solar.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button>
+
+                <div class="kit-texto" data-c-identidade-visual>
+                  <p data-c-identidade-visual>Kit pensado para energia solar: logo, paleta, tipografia e as versões para fundo claro, escuro e da marca.</p>
+                  <button type="button" class="kit-abrir" data-prancha="/identidade/aurora-solar.jpg" data-nome="Aurora Solar" data-c-identidade-visual>
+                    Ver o kit completo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article><article class="kit" data-c-identidade-visual>
+            <div class="kit-lado" data-c-identidade-visual>
+              <span class="kit-segmento" data-c-identidade-visual>Cafeteria</span>
+              <span class="kit-paleta" aria-label="Paleta: #7C4A2D, #D9A066, #2B1810" data-c-identidade-visual>
+                <i style="background:#7C4A2D" data-c-identidade-visual></i><i style="background:#D9A066" data-c-identidade-visual></i><i style="background:#2B1810" data-c-identidade-visual></i>
+              </span>
+            </div>
+
+            <div class="kit-corpo" data-c-identidade-visual>
+              <h3 data-c-identidade-visual>Tupã Café</h3>
+              <ul class="kit-tags" aria-label="Layouts do logo incluídos" data-c-identidade-visual>
+                <li data-c-identidade-visual>Horizontal</li><li data-c-identidade-visual>Vertical</li><li data-c-identidade-visual>Só nome</li><li data-c-identidade-visual>Só símbolo</li><li data-c-identidade-visual>Avatar</li>
+              </ul>
+
+              <div class="kit-linha" data-c-identidade-visual>
+                <button type="button" class="recorte" style="--x:40;--y:130;--l:900" data-prancha="/identidade/tupa-cafe.jpg" data-nome="Tupã Café" aria-label="Ampliar a prancha de Tupã Café: logo principal e fundos" data-c-identidade-visual>
+                    <img src="/identidade/tupa-cafe.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:133;--l:500" data-prancha="/identidade/tupa-cafe.jpg" data-nome="Tupã Café" aria-label="Ampliar a prancha de Tupã Café: paleta e tipografia" data-c-identidade-visual>
+                    <img src="/identidade/tupa-cafe.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:622;--l:500" data-prancha="/identidade/tupa-cafe.jpg" data-nome="Tupã Café" aria-label="Ampliar a prancha de Tupã Café: aplicações do logo" data-c-identidade-visual>
+                    <img src="/identidade/tupa-cafe.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button>
+
+                <div class="kit-texto" data-c-identidade-visual>
+                  <p data-c-identidade-visual>Kit pensado para cafeteria: logo, paleta, tipografia e as versões para fundo claro, escuro e da marca.</p>
+                  <button type="button" class="kit-abrir" data-prancha="/identidade/tupa-cafe.jpg" data-nome="Tupã Café" data-c-identidade-visual>
+                    Ver o kit completo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article><article class="kit" data-c-identidade-visual>
+            <div class="kit-lado" data-c-identidade-visual>
+              <span class="kit-segmento" data-c-identidade-visual>Advocacia</span>
+              <span class="kit-paleta" aria-label="Paleta: #1E3A5F, #C8A25B, #0F1B2D" data-c-identidade-visual>
+                <i style="background:#1E3A5F" data-c-identidade-visual></i><i style="background:#C8A25B" data-c-identidade-visual></i><i style="background:#0F1B2D" data-c-identidade-visual></i>
+              </span>
+            </div>
+
+            <div class="kit-corpo" data-c-identidade-visual>
+              <h3 data-c-identidade-visual>Vértice Advocacia</h3>
+              <ul class="kit-tags" aria-label="Layouts do logo incluídos" data-c-identidade-visual>
+                <li data-c-identidade-visual>Horizontal</li><li data-c-identidade-visual>Vertical</li><li data-c-identidade-visual>Só nome</li><li data-c-identidade-visual>Só símbolo</li><li data-c-identidade-visual>Avatar</li>
+              </ul>
+
+              <div class="kit-linha" data-c-identidade-visual>
+                <button type="button" class="recorte" style="--x:40;--y:130;--l:900" data-prancha="/identidade/vertice-advocacia.jpg" data-nome="Vértice Advocacia" aria-label="Ampliar a prancha de Vértice Advocacia: logo principal e fundos" data-c-identidade-visual>
+                    <img src="/identidade/vertice-advocacia.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:133;--l:500" data-prancha="/identidade/vertice-advocacia.jpg" data-nome="Vértice Advocacia" aria-label="Ampliar a prancha de Vértice Advocacia: paleta e tipografia" data-c-identidade-visual>
+                    <img src="/identidade/vertice-advocacia.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:622;--l:500" data-prancha="/identidade/vertice-advocacia.jpg" data-nome="Vértice Advocacia" aria-label="Ampliar a prancha de Vértice Advocacia: aplicações do logo" data-c-identidade-visual>
+                    <img src="/identidade/vertice-advocacia.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button>
+
+                <div class="kit-texto" data-c-identidade-visual>
+                  <p data-c-identidade-visual>Kit pensado para advocacia: logo, paleta, tipografia e as versões para fundo claro, escuro e da marca.</p>
+                  <button type="button" class="kit-abrir" data-prancha="/identidade/vertice-advocacia.jpg" data-nome="Vértice Advocacia" data-c-identidade-visual>
+                    Ver o kit completo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article><article class="kit" data-c-identidade-visual>
+            <div class="kit-lado" data-c-identidade-visual>
+              <span class="kit-segmento" data-c-identidade-visual>Surf shop</span>
+              <span class="kit-paleta" aria-label="Paleta: #0284C7, #22D3EE, #082F49" data-c-identidade-visual>
+                <i style="background:#0284C7" data-c-identidade-visual></i><i style="background:#22D3EE" data-c-identidade-visual></i><i style="background:#082F49" data-c-identidade-visual></i>
+              </span>
+            </div>
+
+            <div class="kit-corpo" data-c-identidade-visual>
+              <h3 data-c-identidade-visual>Maré Alta Surf</h3>
+              <ul class="kit-tags" aria-label="Layouts do logo incluídos" data-c-identidade-visual>
+                <li data-c-identidade-visual>Horizontal</li><li data-c-identidade-visual>Vertical</li><li data-c-identidade-visual>Só nome</li><li data-c-identidade-visual>Só símbolo</li><li data-c-identidade-visual>Avatar</li>
+              </ul>
+
+              <div class="kit-linha" data-c-identidade-visual>
+                <button type="button" class="recorte" style="--x:40;--y:130;--l:900" data-prancha="/identidade/mare-alta.jpg" data-nome="Maré Alta Surf" aria-label="Ampliar a prancha de Maré Alta Surf: logo principal e fundos" data-c-identidade-visual>
+                    <img src="/identidade/mare-alta.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:133;--l:500" data-prancha="/identidade/mare-alta.jpg" data-nome="Maré Alta Surf" aria-label="Ampliar a prancha de Maré Alta Surf: paleta e tipografia" data-c-identidade-visual>
+                    <img src="/identidade/mare-alta.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:622;--l:500" data-prancha="/identidade/mare-alta.jpg" data-nome="Maré Alta Surf" aria-label="Ampliar a prancha de Maré Alta Surf: aplicações do logo" data-c-identidade-visual>
+                    <img src="/identidade/mare-alta.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button>
+
+                <div class="kit-texto" data-c-identidade-visual>
+                  <p data-c-identidade-visual>Kit pensado para surf shop: logo, paleta, tipografia e as versões para fundo claro, escuro e da marca.</p>
+                  <button type="button" class="kit-abrir" data-prancha="/identidade/mare-alta.jpg" data-nome="Maré Alta Surf" data-c-identidade-visual>
+                    Ver o kit completo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article><article class="kit" data-c-identidade-visual>
+            <div class="kit-lado" data-c-identidade-visual>
+              <span class="kit-segmento" data-c-identidade-visual>Clínica odontológica</span>
+              <span class="kit-paleta" aria-label="Paleta: #0F766E, #2DD4BF, #042F2E" data-c-identidade-visual>
+                <i style="background:#0F766E" data-c-identidade-visual></i><i style="background:#2DD4BF" data-c-identidade-visual></i><i style="background:#042F2E" data-c-identidade-visual></i>
+              </span>
+            </div>
+
+            <div class="kit-corpo" data-c-identidade-visual>
+              <h3 data-c-identidade-visual>Lumen Odonto</h3>
+              <ul class="kit-tags" aria-label="Layouts do logo incluídos" data-c-identidade-visual>
+                <li data-c-identidade-visual>Horizontal</li><li data-c-identidade-visual>Vertical</li><li data-c-identidade-visual>Só nome</li><li data-c-identidade-visual>Só símbolo</li><li data-c-identidade-visual>Avatar</li>
+              </ul>
+
+              <div class="kit-linha" data-c-identidade-visual>
+                <button type="button" class="recorte" style="--x:40;--y:130;--l:900" data-prancha="/identidade/lumen-odonto.jpg" data-nome="Lumen Odonto" aria-label="Ampliar a prancha de Lumen Odonto: logo principal e fundos" data-c-identidade-visual>
+                    <img src="/identidade/lumen-odonto.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:133;--l:500" data-prancha="/identidade/lumen-odonto.jpg" data-nome="Lumen Odonto" aria-label="Ampliar a prancha de Lumen Odonto: paleta e tipografia" data-c-identidade-visual>
+                    <img src="/identidade/lumen-odonto.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:622;--l:500" data-prancha="/identidade/lumen-odonto.jpg" data-nome="Lumen Odonto" aria-label="Ampliar a prancha de Lumen Odonto: aplicações do logo" data-c-identidade-visual>
+                    <img src="/identidade/lumen-odonto.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button>
+
+                <div class="kit-texto" data-c-identidade-visual>
+                  <p data-c-identidade-visual>Kit pensado para clínica odontológica: logo, paleta, tipografia e as versões para fundo claro, escuro e da marca.</p>
+                  <button type="button" class="kit-abrir" data-prancha="/identidade/lumen-odonto.jpg" data-nome="Lumen Odonto" data-c-identidade-visual>
+                    Ver o kit completo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article><article class="kit" data-c-identidade-visual>
+            <div class="kit-lado" data-c-identidade-visual>
+              <span class="kit-segmento" data-c-identidade-visual>Churrascaria</span>
+              <span class="kit-paleta" aria-label="Paleta: #B91C1C, #F59E0B, #1C0A0A" data-c-identidade-visual>
+                <i style="background:#B91C1C" data-c-identidade-visual></i><i style="background:#F59E0B" data-c-identidade-visual></i><i style="background:#1C0A0A" data-c-identidade-visual></i>
+              </span>
+            </div>
+
+            <div class="kit-corpo" data-c-identidade-visual>
+              <h3 data-c-identidade-visual>Brasa &amp; Lenha</h3>
+              <ul class="kit-tags" aria-label="Layouts do logo incluídos" data-c-identidade-visual>
+                <li data-c-identidade-visual>Horizontal</li><li data-c-identidade-visual>Vertical</li><li data-c-identidade-visual>Só nome</li><li data-c-identidade-visual>Só símbolo</li><li data-c-identidade-visual>Avatar</li>
+              </ul>
+
+              <div class="kit-linha" data-c-identidade-visual>
+                <button type="button" class="recorte" style="--x:40;--y:130;--l:900" data-prancha="/identidade/brasa-lenha.jpg" data-nome="Brasa &amp; Lenha" aria-label="Ampliar a prancha de Brasa &amp; Lenha: logo principal e fundos" data-c-identidade-visual>
+                    <img src="/identidade/brasa-lenha.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:133;--l:500" data-prancha="/identidade/brasa-lenha.jpg" data-nome="Brasa &amp; Lenha" aria-label="Ampliar a prancha de Brasa &amp; Lenha: paleta e tipografia" data-c-identidade-visual>
+                    <img src="/identidade/brasa-lenha.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button><button type="button" class="recorte" style="--x:960;--y:622;--l:500" data-prancha="/identidade/brasa-lenha.jpg" data-nome="Brasa &amp; Lenha" aria-label="Ampliar a prancha de Brasa &amp; Lenha: aplicações do logo" data-c-identidade-visual>
+                    <img src="/identidade/brasa-lenha.jpg" alt="" width="1500" height="1000" loading="lazy" decoding="async" draggable="false" data-c-identidade-visual>
+                  </button>
+
+                <div class="kit-texto" data-c-identidade-visual>
+                  <p data-c-identidade-visual>Kit pensado para churrascaria: logo, paleta, tipografia e as versões para fundo claro, escuro e da marca.</p>
+                  <button type="button" class="kit-abrir" data-prancha="/identidade/brasa-lenha.jpg" data-nome="Brasa &amp; Lenha" data-c-identidade-visual>
+                    Ver o kit completo <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+    </div>
+
+  </div>
+
+  <dialog class="kit-caixa" data-kit-caixa aria-label="Prancha de identidade visual" data-c-identidade-visual>
+    <div class="kit-caixa-corpo" data-c-identidade-visual>
+      <img data-kit-imagem alt="" width="1500" height="1000" data-c-identidade-visual>
+      <div class="kit-caixa-base" data-c-identidade-visual>
+        <strong data-kit-nome data-c-identidade-visual></strong>
+        <button type="button" class="botao botao-contorno" data-kit-fechar data-c-identidade-visual>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+  
+  <section class="pt-root" id="criativos" aria-label="Criativos" data-tunel data-duracao="14" data-c-tunel-criativos>
+  <!-- a grade de pontos e a luz no centro -->
+  <div class="pt-grid" data-c-tunel-criativos></div>
+  <div class="pt-glow" data-c-tunel-criativos></div>
+
+  <!-- os anéis de profundidade -->
+  <div class="pt-ring" data-c-tunel-criativos></div>
+  <div class="pt-ring pt-ring--outer" data-c-tunel-criativos></div>
+
+  <!-- o nome da seção no meio do túnel -->
+  <div class="pt-copy" data-tunel-copy data-c-tunel-criativos>
+    <h2 class="pt-title" data-c-tunel-criativos>Criativos</h2>
+    <p class="pt-description" data-c-tunel-criativos>Cards, carrosséis e motions feitos para cada nicho. Role para atravessar o túnel.</p>
+  </div>
+
+  <!-- o convite para rolar, que some no começo da viagem -->
+  <div class="pt-hint" data-tunel-hint data-c-tunel-criativos>
+      <span data-c-tunel-criativos>Role para explorar</span>
+      <div class="pt-hint__line" data-c-tunel-criativos></div>
+    </div>
+
+  <!-- o espaço 3D dos cartões -->
+  <div class="pt-space" data-c-tunel-criativos>
+    <div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/provedores-card-1.jpg" alt="Card de anúncio, Provedores de internet" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Provedores de internet</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/restaurantes-motion-1.jpg" alt="Motion para anúncio, Restaurantes" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Restaurantes</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/assessorias-carrossel-1.jpg" alt="Carrossel em 5 telas, Assessorias e consultorias" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Assessorias e consultorias</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/provedores-carrossel-1.jpg" alt="Carrossel em 3 telas, Provedores de internet" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Provedores de internet</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/restaurantes-card-1.jpg" alt="Card de anúncio, Restaurantes" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Restaurantes</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/assessorias-motion-1.jpg" alt="Motion para anúncio, Assessorias e consultorias" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Assessorias e consultorias</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/provedores-motion-1.jpg" alt="Motion para anúncio, Provedores de internet" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Provedores de internet</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/restaurantes-carrossel-1.jpg" alt="Carrossel em 5 telas, Restaurantes" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Restaurantes</span>
+          </div>
+        </div>
+      </div><div class="pt-card" data-tunel-card data-c-tunel-criativos>
+        <div class="pt-card__frame" data-c-tunel-criativos>
+          <img class="pt-card__img" src="/criativos/assessorias-card-1.jpg" alt="Card de anúncio, Assessorias e consultorias" loading="lazy" decoding="async" draggable="false" data-c-tunel-criativos>
+          <div class="pt-card__shade" data-c-tunel-criativos>
+            <span class="pt-card__title" data-c-tunel-criativos>Assessorias e consultorias</span>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+  
+  <section class="secao vitrine" id="modelos" data-c-vitrine-modelos>
+  <div class="container cabeca" data-c-vitrine-modelos>
+    <div data-c-vitrine-modelos>
+      <p class="apoio" data-revelar data-c-vitrine-modelos>Criação e desenvolvimento</p>
+      <h2 data-palavras="true" style="--atraso:0ms" aria-label="Um modelo pronto para cada segmento." class="palavras titulo-lg">
+      <span class="p" aria-hidden="true"><span style="--i:0">Um</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:1">modelo</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:2">pronto</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:3">para</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:4">cada</span></span> 
+    
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:5">segmento.</span></span> 
+    </h2>
+    </div>
+    <p class="suave" data-revelar data-c-vitrine-modelos>
+      Clique em um modelo para abrir o site e navegar nele. A partir dele, adaptamos cores, textos, fotos e seções à sua marca.
+    </p>
+  </div>
+
+  <div class="faixas" data-revelar data-c-vitrine-modelos>
+    <div class="faixa esquerda" data-c-vitrine-modelos>
+        <ul class="trilho" data-c-vitrine-modelos>
+          <li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/restaurantes/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/restaurantes.webp" alt="Site Siri na Lata, modelo para restaurantes e bares" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Siri na Lata</strong>
+                    <span data-c-vitrine-modelos>Restaurantes e bares</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/lanches/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/lanches.webp" alt="Site Fornalha, modelo para lanches e fast food" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Fornalha</strong>
+                    <span data-c-vitrine-modelos>Lanches e fast food</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/bebidas/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/bebidas.webp" alt="Site N3 Drinks, modelo para bebidas e conveniência" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>N3 Drinks</strong>
+                    <span data-c-vitrine-modelos>Bebidas e conveniência</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/saloes/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/saloes.webp" alt="Site Mecha, modelo para salões de beleza" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Mecha</strong>
+                    <span data-c-vitrine-modelos>Salões de beleza</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/barbearias/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/barbearias.webp" alt="Site Cobre, modelo para barbearias" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Cobre</strong>
+                    <span data-c-vitrine-modelos>Barbearias</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/estetica/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/estetica.webp" alt="Site Camélia, modelo para estética" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Camélia</strong>
+                    <span data-c-vitrine-modelos>Estética</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/clinicas/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/clinicas.webp" alt="Site Salvi, modelo para clínicas" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Salvi</strong>
+                    <span data-c-vitrine-modelos>Clínicas</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/restaurantes/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/restaurantes.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Siri na Lata</strong>
+                    <span data-c-vitrine-modelos>Restaurantes e bares</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/lanches/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/lanches.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Fornalha</strong>
+                    <span data-c-vitrine-modelos>Lanches e fast food</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/bebidas/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/bebidas.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>N3 Drinks</strong>
+                    <span data-c-vitrine-modelos>Bebidas e conveniência</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/saloes/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/saloes.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Mecha</strong>
+                    <span data-c-vitrine-modelos>Salões de beleza</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/barbearias/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/barbearias.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Cobre</strong>
+                    <span data-c-vitrine-modelos>Barbearias</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/estetica/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/estetica.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Camélia</strong>
+                    <span data-c-vitrine-modelos>Estética</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/clinicas/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/clinicas.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Salvi</strong>
+                    <span data-c-vitrine-modelos>Clínicas</span>
+                  </span>
+                </a>
+              </li>
+        </ul>
+      </div><div class="faixa direita" data-c-vitrine-modelos>
+        <ul class="trilho" data-c-vitrine-modelos>
+          <li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/academias/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/academias.webp" alt="Site Cerne, modelo para academias" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Cerne</strong>
+                    <span data-c-vitrine-modelos>Academias</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/escritorios/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/escritorios.webp" alt="Site Cotavia, modelo para escritórios" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Cotavia</strong>
+                    <span data-c-vitrine-modelos>Escritórios</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/automotivo/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/automotivo.webp" alt="Site Pistão, modelo para automotivo" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Pistão</strong>
+                    <span data-c-vitrine-modelos>Automotivo</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/provedores/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/provedores.webp" alt="Site Vyra, modelo para provedores de internet" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Vyra</strong>
+                    <span data-c-vitrine-modelos>Provedores de internet</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/marca-propria/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/marca-propria.webp" alt="Site Aura, modelo para marca própria" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Aura</strong>
+                    <span data-c-vitrine-modelos>Marca própria</span>
+                  </span>
+                </a>
+              </li><li data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/turismo/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/turismo.webp" alt="Site Peakalika, modelo para turismo" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Peakalika</strong>
+                    <span data-c-vitrine-modelos>Turismo</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/academias/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/academias.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Cerne</strong>
+                    <span data-c-vitrine-modelos>Academias</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/escritorios/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/escritorios.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Cotavia</strong>
+                    <span data-c-vitrine-modelos>Escritórios</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/automotivo/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/automotivo.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Pistão</strong>
+                    <span data-c-vitrine-modelos>Automotivo</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/provedores/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/provedores.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Vyra</strong>
+                    <span data-c-vitrine-modelos>Provedores de internet</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/marca-propria/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/marca-propria.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Aura</strong>
+                    <span data-c-vitrine-modelos>Marca própria</span>
+                  </span>
+                </a>
+              </li><li aria-hidden="true" data-c-vitrine-modelos>
+                <a href="https://portfolio-modelos.web.app/turismo/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                  <span class="capa" data-c-vitrine-modelos>
+                    <img src="/modelos/turismo.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
+                  </span>
+                  <span class="legenda" data-c-vitrine-modelos>
+                    <strong data-c-vitrine-modelos>Peakalika</strong>
+                    <span data-c-vitrine-modelos>Turismo</span>
+                  </span>
+                </a>
+              </li>
+        </ul>
+      </div>
+  </div>
+</section>
+
+  <section class="secao chamada" data-c-chamada>
+  <div class="container" data-c-chamada>
+    <div class="caixa" data-escala data-tema="escuro" data-c-chamada>
+      <div class="luz luz-chamada" aria-hidden="true" data-c-fundo-luz>
+  <canvas data-luz="chamada" data-c-fundo-luz></canvas>
+</div>
+      <h2 data-palavras="true" style="--atraso:0ms" aria-label="O próximo projeto pode ser o seu." class="palavras titulo-lg">
+      <span class="p" aria-hidden="true"><span style="--i:0">O</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:1">próximo</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:2">projeto</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:3">pode</span></span> 
+    
+      <span class="p" aria-hidden="true"><span style="--i:4">ser</span></span> 
+    
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:5">o</span></span> 
+    
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:6">seu.</span></span> 
+    </h2>
+      <p data-revelar data-c-chamada>Conte o que você precisa. A gente analisa a sua presença digital e mostra por onde começar.</p>
+      <div data-revelar style="--atraso:120ms" data-c-chamada>
+        <a href="/contato" class="botao botao-primario" data-magnetico data-c-chamada>Diagnóstico gratuito <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
+    <footer class="rodape" data-c-rodape>
+  <div class="container" data-c-rodape>
+    <div class="grade" data-c-rodape>
+      <div class="marca" data-c-rodape>
+        <h2 data-c-rodape>Vamos construir algo <em class="destaque" data-c-rodape>grande</em> juntos.</h2>
+        <p class="suave" data-c-rodape>Agência digital que conecta identidade, sites, tráfego e conteúdo para marcas que querem crescer com consistência.</p>
+        <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+      </div>
+      <nav aria-label="Rodapé" data-c-rodape>
+        <p class="rotulo" data-c-rodape>Navegação</p>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape>Início</a></li><li data-c-rodape><a href="/sobre" data-c-rodape>Sobre nós</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Serviços</a></li><li data-c-rodape><a href="/projetos" data-c-rodape>Projetos</a></li><li data-c-rodape><a href="/contato" data-c-rodape>Contato</a></li></ul>
+      </nav>
+      <div data-c-rodape>
+        <p class="rotulo" data-c-rodape>Serviços</p>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape>Tráfego pago</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Identidade visual</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criação de sites</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criativos</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Gestão de redes sociais</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Marketing digital</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Softwares e chatbots</a></li></ul>
+      </div>
+      <div data-c-rodape>
+        <p class="rotulo" data-c-rodape>Contato</p>
+        <ul data-c-rodape>
+          <li data-c-rodape>WhatsApp: [preencher]</li>
+          <li data-c-rodape>E-mail: [preencher]</li>
+          <li data-c-rodape>Instagram: [preencher]</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="base suave" data-c-rodape>
+      <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
+      <a href="#topo" data-c-rodape>Voltar ao topo</a>
+    </div>
+  </div>
+
+  <div class="gigante" aria-hidden="true" data-revelar data-c-rodape>
+    <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="" width="689" height="246" loading="lazy" data-c-rodape>
+    <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="" width="689" height="246" loading="lazy" data-c-rodape>
+  </div>
+</footer>
+    <script type="module" src="/js/motion.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+/* pagina-contato: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-contato. */
+
+.contato[data-c-pagina-contato] { padding-top: 0; }
+.grade[data-c-pagina-contato] { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.form-caixa[data-c-pagina-contato] { background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
+.info[data-c-pagina-contato] { position: sticky; top: 120px; display: grid; gap: 2.5rem; }
+.info[data-c-pagina-contato] .info-simbolo { width: min(200px, 55%); height: auto; }
+dl[data-c-pagina-contato] { margin: 0; display: grid; border-top: 1px solid var(--linha); }
+dl[data-c-pagina-contato] > div[data-c-pagina-contato] { padding-block: 1.1rem; border-bottom: 1px solid var(--linha); display: grid; gap: 0.2rem; }
+dt[data-c-pagina-contato] { color: var(--destaque); font-weight: 500; font-size: 0.95rem; }
+dd[data-c-pagina-contato] { margin: 0; font-family: var(--fonte-titulo); font-size: 1.5rem; letter-spacing: -0.02em; }
+@media (max-width: 900px) { .grade[data-c-pagina-contato] { grid-template-columns: 1fr; } .info[data-c-pagina-contato] { position: static; } }

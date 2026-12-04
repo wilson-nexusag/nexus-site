@@ -10,7 +10,7 @@ Marca: **nexusag** (Nexus Agência). O "x" do nome é substituído pelo símbolo
 | `brand/logo/logotipo-colorido-escuro.svg` | **Oficial.** Letras navy, para fundo claro |
 | `brand/logo/*.jpg` | Referência apenas (não usar no site) |
 
-Cópias usadas pelo site ficam em `public/brand/`. O símbolo isolado está desenhado em `src/components/Simbolo.astro` e o favicon em `public/favicon.svg`.
+Cópias usadas pelo site ficam em `site/brand/`. O símbolo isolado está desenhado em SVG direto no HTML das páginas (estilo em `site/css/simbolo.css`) e o favicon é `site/favicon.svg`.
 
 ### Anatomia do símbolo
 - Um "X" central com furo no meio, ligado por linhas a 4 nós nas pontas.
@@ -20,7 +20,7 @@ Cópias usadas pelo site ficam em `public/brand/`. O símbolo isolado está dese
 
 ## Cores
 
-Valores oficiais vindos dos SVGs (as variações de 1 ou 2 pontos em relação aos JPGs são compressão). Os tokens estão em `src/styles/global.css`.
+Valores oficiais vindos dos SVGs (as variações de 1 ou 2 pontos em relação aos JPGs são compressão). Os tokens estão em `site/css/base.css`.
 
 | SVG oficial | Hex |
 |---|---|
@@ -48,7 +48,7 @@ Tabela original, extraída dos JPGs:
 
 ## Temas claro e escuro
 
-O site tem dois temas. O visitante troca pelo botão do cabeçalho (disco meio cheio) e a escolha fica salva no navegador; na primeira visita vale a preferência do sistema. Os tokens dos dois temas estão em `src/styles/global.css`: componentes usam sempre os tokens semânticos (`--fundo`, `--texto`, `--destaque`, `--tinta-rgb`...), nunca branco ou preto fixos.
+O site tem dois temas. O visitante troca pelo botão do cabeçalho (disco meio cheio) e a escolha fica salva no navegador; na primeira visita vale a preferência do sistema. Os tokens dos dois temas estão em `site/css/base.css`: componentes usam sempre os tokens semânticos (`--fundo`, `--texto`, `--destaque`, `--tinta-rgb`...), nunca branco ou preto fixos.
 
 | Papel | Escuro "tinta" | Claro "papel" |
 |---|---|---|
@@ -77,9 +77,9 @@ Regras de uso:
 
 ## Estilo geral
 - Fundos animados próprios, sem o "orbe de luz" genérico:
-  - **Curvas de nível** (`src/scripts/luz.ts`, modo contornos) na capa e nos topos: um mapa de dados que se move devagar, tingido pelas quatro cores nas posições do símbolo. As curvas desviam do cursor.
+  - **Curvas de nível** (`site/js/luz.js`, modo contornos) na capa e nos topos: um mapa de dados que se move devagar, tingido pelas quatro cores nas posições do símbolo. As curvas desviam do cursor.
   - **Malha viva** (mesmo shader, modo malha) nas chamadas e na citação: degradê das quatro cores sobre navy.
-  - **Rede** (`src/components/FundoRede.astro`) nas seções de conteúdo: malha técnica fina com sinais coloridos correndo pelas linhas, que acende em volta do cursor.
+  - **Rede** (`site/css/fundo-rede.css`) nas seções de conteúdo: malha técnica fina com sinais coloridos correndo pelas linhas, que acende em volta do cursor.
 - Letreiro em faixa laranja inclinada.
 - Grão sutil sobre o site inteiro (multiplicado no tema claro), vidro fosco no menu.
 - O print de formulário enviado como referência usa **Poppins**, que está na lista proibida. Desse print aproveitamos só a estrutura dos campos.

@@ -1,0 +1,25 @@
+/* letreiro: estilos desta parte do site. Valem só para os elementos com o atributo data-c-letreiro.
+   Letreiro rolante numa faixa laranja levemente inclinada, a cor da direita do símbolo.
+   O separador é o "X" do símbolo, desenhado em SVG. A faixa é igual nos dois temas. */
+
+.letreiro[data-c-letreiro] { overflow: hidden; padding-block: clamp(2rem, 4vw, 3.5rem); }
+.faixa[data-c-letreiro] {
+  width: 110vw; margin-left: -5vw; padding-block: clamp(1rem, 1.8vw, 1.5rem);
+  background: var(--laranja); color: var(--navy);
+  transform: rotate(-2deg);
+  box-shadow: 0 30px 60px -40px rgb(255 138 61 / 0.9);
+}
+.reverso[data-c-letreiro] .faixa[data-c-letreiro] { transform: rotate(1.5deg); background: var(--navy); color: var(--papel); box-shadow: none; }
+[data-tema='escuro'] .reverso[data-c-letreiro] .faixa[data-c-letreiro] { background: var(--papel); color: var(--navy); }
+.trilho[data-c-letreiro] { display: flex; width: max-content; animation: rolar 40s linear infinite; }
+.reverso[data-c-letreiro] .trilho[data-c-letreiro] { animation-direction: reverse; }
+.letreiro[data-c-letreiro]:hover .trilho[data-c-letreiro] { animation-play-state: paused; }
+.grupo[data-c-letreiro] { display: flex; align-items: center; }
+.t[data-c-letreiro] { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(2rem, 1.3rem + 2.8vw, 4rem); letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; padding-inline: 0.55em; }
+.t[data-c-letreiro]:nth-child(4n + 3) { font-style: italic; }
+.sep[data-c-letreiro] { width: clamp(22px, 2.4vw, 34px); height: auto; fill: currentColor; flex: none; }
+.grupo[data-c-letreiro] > [data-c-letreiro]:nth-child(8n + 4) { fill: var(--roxo); }
+.grupo[data-c-letreiro] > [data-c-letreiro]:nth-child(8n + 8) { fill: var(--verde-escuro); }
+.reverso[data-c-letreiro] .grupo[data-c-letreiro] > [data-c-letreiro]:nth-child(8n + 4) { fill: var(--laranja); }
+@keyframes rolar { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .trilho[data-c-letreiro] { animation: none; } }

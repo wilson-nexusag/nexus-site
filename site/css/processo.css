@@ -1,0 +1,21 @@
+/* processo: estilos desta parte do site. Valem só para os elementos com o atributo data-c-processo.
+   Processo em cartões claros (padrão da referência). A ordem aparece pela linha de nós
+   no rodapé de cada cartão, que vai sendo preenchida, nunca por número. */
+
+.processo[data-c-processo] { overflow-x: auto; scrollbar-width: none; cursor: grab; padding-inline: max(var(--gutter), calc((100vw - var(--largura)) / 2)); }
+.processo[data-c-processo]::-webkit-scrollbar { display: none; }
+.processo[data-c-processo].arrastando { cursor: grabbing; }
+ol[data-c-processo] { list-style: none; margin: 0; padding: 0 0 0.5rem; display: flex; gap: 1rem; width: max-content; }
+.cartao[data-c-processo] {
+  width: clamp(270px, 24vw, 330px); min-height: 360px; padding: 1.75rem; border-radius: 22px;
+  background: var(--carta); color: var(--carta-texto); display: flex; flex-direction: column;
+  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+}
+.cartao[data-c-processo]:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -30px rgb(138 92 255 / 0.6); }
+.fase[data-c-processo] { color: var(--roxo); font-weight: 600; font-size: 0.95rem; }
+h3[data-c-processo] { font-size: clamp(1.45rem, 1.2rem + 0.7vw, 1.8rem); line-height: 1.15; margin-top: 0.9rem; }
+.trilha[data-c-processo] { margin-top: auto; display: flex; align-items: center; gap: 0; padding-top: 2rem; }
+.trilha[data-c-processo] i[data-c-processo] { flex: 1; height: 1.5px; background: rgb(30 18 64 / 0.15); position: relative; }
+.trilha[data-c-processo] i[data-c-processo]::after { content: ''; position: absolute; right: 0; top: 50%; width: 9px; height: 9px; transform: translate(50%, -50%); border-radius: 50%; border: 1.5px solid rgb(30 18 64 / 0.25); background: var(--carta); }
+.trilha[data-c-processo] i.feito[data-c-processo] { background: var(--roxo); }
+.trilha[data-c-processo] i.feito[data-c-processo]::after { background: var(--roxo); border-color: var(--roxo); }

@@ -1,6 +1,6 @@
 # Serviços da Nexus
 
-Fonte dos dados no código: `src/data/servicos.ts`. Os textos atuais são **provisórios**.
+No site, os serviços aparecem na lista da Início, na página Serviços, no rodapé e nas opções do formulário: ao mudar um, mude em todos (ver [deploy.md](deploy.md)). Os textos atuais são **provisórios**.
 
 | Serviço | Subtítulo (provisório) |
 |---|---|
@@ -19,4 +19,4 @@ Múltipla escolha com os 7 serviços acima, mais **Pacote completo**.
 Identidade visual, Sites, Tráfego pago, Marketing digital, Softwares e chatbots.
 
 ## Modelos de site (página Serviços)
-Os 13 segmentos do portfólio de modelos (https://portfolio-modelos.web.app), em `modelosSite` no `src/data/conteudo.ts`. As capas ficam em `public/modelos/<segmento>.webp`.
+Os 13 segmentos do portfólio de modelos (https://portfolio-modelos.web.app), na roda de `site/servicos/index.html` e na vitrine de `site/index.html` e `site/projetos/index.html`. As capas ficam em `site/modelos/<segmento>.webp`.

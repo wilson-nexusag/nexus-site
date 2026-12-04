@@ -1,0 +1,41 @@
+/* simbolo-vivo: estilos desta parte do site. Valem só para os elementos com o atributo data-c-simbolo-vivo.
+   Símbolo da Nexus interativo. Os quatro pontos coloridos flutuam como átomos presos por molas
+   aos nós do X. O cursor empurra os pontos quando passa perto, dá para arrastar um ponto e soltar
+   (ele volta balançando e puxa os nós junto), e um clique no vazio solta uma onda que espalha tudo.
+   O X é redesenhado a cada quadro a partir dos nós, então ele estica e inclina com o movimento.
+   Cores e traço seguem o tema (tokens --simbolo-traco e --ponto-*). Sem JS, aparece o símbolo parado.
+   Posições de repouso, tiradas do logo oficial (viewBox -100 a 100)
+   X estático (o mesmo desenho do logo), usado antes do JS assumir */
+
+.vivo[data-c-simbolo-vivo] { display: grid; gap: 1rem; justify-items: center; }
+svg[data-c-simbolo-vivo] { width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+
+.aneis[data-c-simbolo-vivo] circle[data-c-simbolo-vivo] { fill: none; stroke: var(--simbolo-traco); stroke-opacity: 0.22; stroke-width: 1.6; }
+.onda[data-c-simbolo-vivo] { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.onda[data-c-simbolo-vivo].vai { animation: onda 1.1s var(--ease) forwards; }
+@keyframes onda {
+  from { opacity: 0.7; transform: scale(1); stroke: var(--laranja); stroke-width: 3; }
+  to { opacity: 0; transform: scale(1.75); stroke-width: 0.5; }
+}
+
+.ligacoes[data-c-simbolo-vivo] { fill: none; stroke: var(--simbolo-traco); stroke-opacity: 0.85; stroke-width: 3.6; stroke-linecap: round; }
+.x[data-c-simbolo-vivo] { fill: var(--simbolo-traco); stroke: var(--simbolo-traco); stroke-width: 8; stroke-linejoin: round; }
+.nos[data-c-simbolo-vivo] circle[data-c-simbolo-vivo] { fill: var(--simbolo-traco); }
+
+.ponto[data-c-simbolo-vivo] { cursor: grab; touch-action: none; }
+.ponto[data-c-simbolo-vivo] .nucleo[data-c-simbolo-vivo] { fill: var(--cor); transition: r 0.5s var(--ease); }
+.ponto[data-c-simbolo-vivo] .aura[data-c-simbolo-vivo] { fill: var(--cor); opacity: 0; transition: opacity 0.5s var(--ease), r 0.5s var(--ease); }
+.ponto[data-c-simbolo-vivo] .alvo[data-c-simbolo-vivo] { fill: transparent; } /* área de toque maior que o ponto */
+.ponto[data-c-simbolo-vivo]:hover .nucleo[data-c-simbolo-vivo], .ponto[data-c-simbolo-vivo].pego .nucleo[data-c-simbolo-vivo] { r: 15px; }
+.ponto[data-c-simbolo-vivo]:hover .aura[data-c-simbolo-vivo] { opacity: 0.18; }
+.ponto[data-c-simbolo-vivo].pego .aura[data-c-simbolo-vivo] { opacity: 0.28; r: 30px; }
+.vivo[data-c-simbolo-vivo].arrastando, .vivo[data-c-simbolo-vivo].arrastando .ponto[data-c-simbolo-vivo] { cursor: grabbing; }
+
+/* Ainda sem JS: nada é interativo, então a dica não aparece */
+.dica[data-c-simbolo-vivo] { font-size: 0.85rem; text-align: center; opacity: 0; transition: opacity 0.6s; }
+.vivo[data-c-simbolo-vivo].ativo .dica[data-c-simbolo-vivo] { opacity: 0.8; }
+.vivo[data-c-simbolo-vivo].ativo svg[data-c-simbolo-vivo] { cursor: crosshair; }
+
+@media (prefers-reduced-motion: reduce) {
+  .onda[data-c-simbolo-vivo].vai { animation: none; }
+}
