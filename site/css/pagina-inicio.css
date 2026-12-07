@@ -1,6 +1,6 @@
 /* pagina-inicio: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-inicio. */
 
-/* Capa: logotipo com o anel de modelos (AnelModelos) e uma linha de texto na base */
+/* Capa: logotipo com o anel de modelos (css/anel-modelos.css) e uma linha de texto na base */
 .capa[data-c-pagina-inicio] { position: relative; isolation: isolate; height: 100svh; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: var(--fundo); }
 .capa-base[data-c-pagina-inicio] {
   position: relative; z-index: 1; width: 100%; padding: 0 clamp(1rem, 2.2vw, 2.5rem) clamp(1.25rem, 3.5vh, 2.25rem); pointer-events: none;

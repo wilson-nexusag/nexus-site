@@ -2,7 +2,7 @@
    Identidade visual na página de Projetos: um cartão claro por marca, empilhados ao rolar.
    Em cada cartão: o nome grande, os layouts do kit em etiquetas, três recortes da prancha (logo, paleta e variações),
    um texto curto e o botão que abre a prancha inteira. A paleta da marca ocupa a coluna da esquerda, no lugar
-   de um número. Só as primeiras marcas da lista aparecem (quantasMarcas, em src/data/identidade.ts). */
+   de um número. A página mostra 6 marcas, cada uma num <article class="kit"> de projetos/index.html. */
 
 .cabeca[data-c-identidade-visual] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .cabeca[data-c-identidade-visual] h2 { margin-top: 1rem; max-width: 14ch; }

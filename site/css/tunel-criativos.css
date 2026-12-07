@@ -2,7 +2,7 @@
    Criativos em túnel 3D (Perspective Tunnel Hero adaptado para HTML estático, sem React).
    A rolagem vira viagem: os criativos da Início nascem no fundo do túnel, passam em volta do nome da seção e saem
    pela frente da tela. O mouse mexe a câmera de leve. Nas pontas (começo subindo, fim descendo) a rolagem volta
-   para a página. Toda a animação mora em src/scripts/tunel.ts; sem JS, aparece só o nome da seção. */
+   para a página. Toda a animação mora em js/tunel.js; sem JS, aparece só o nome da seção. */
 
 .pt-root[data-c-tunel-criativos] {
   position: relative;

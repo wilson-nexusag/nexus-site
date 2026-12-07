@@ -1,5 +1,5 @@
 /* fundo-luz: estilos desta parte do site. Valem só para os elementos com o atributo data-c-fundo-luz.
-   Fundo animado em WebGL (src/scripts/luz.ts): curvas de nível tingidas pelas cores da marca
+   Fundo animado em WebGL (js/luz.js): curvas de nível tingidas pelas cores da marca
    na capa e nos topos, e um degradê vivo das quatro cores nas chamadas. Sem WebGL, cai num degradê CSS. */
 
 .luz[data-c-fundo-luz] { position: absolute; inset: 0; overflow: hidden; z-index: -1; background: var(--fundo); transition: background-color 0.6s var(--ease-suave); }

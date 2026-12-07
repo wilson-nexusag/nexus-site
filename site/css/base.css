@@ -302,7 +302,7 @@ p { margin: 0; text-wrap: pretty; }
   ::view-transition-new(root) { animation: none; }
 }
 
-/* Seções com o fundo animado de rede (FundoRede.astro) */
+/* Seções com o fundo animado de rede (css/fundo-rede.css) */
 .com-rede { isolation: isolate; overflow: hidden; }
 
 /* Link "Pular para o conteúdo", só aparece ao navegar pelo teclado */

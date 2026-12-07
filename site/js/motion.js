@@ -88,7 +88,7 @@ const aoRolar = () => {
 window.addEventListener("scroll", aoRolar, { passive: true });
 aoRolar();
 /* Tema claro e escuro. A troca abre num círculo a partir do botão quando o navegador tem View Transitions.
-Os fundos em WebGL (luz.ts) ouvem o evento "nexus:tema" para trocar as cores. */
+Os fundos em WebGL (luz.js) ouvem o evento "nexus:tema" para trocar as cores. */
 const botoesTema = document.querySelectorAll("[data-trocar-tema]");
 const rotularTema = () => {
   const claro = document.documentElement.dataset.tema === "claro";

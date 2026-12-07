@@ -1,4 +1,4 @@
-// Rastro de criativos que segue o mouse no topo da página de Projetos (ver TrilhaCriativos.astro).
+// Rastro de criativos que segue o mouse no topo da página de Projetos (estilo em css/trilha-criativos.css).
 const DISTANCIA = .5;
 const MAXIMO = 10;
 const PARADO_MS = 160;

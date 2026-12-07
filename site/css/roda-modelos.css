@@ -1,7 +1,7 @@
 /* roda-modelos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-roda-modelos.
    Roda de modelos: um índice que se gira. Parada, é um anel de capas em volta do rótulo; a rolagem da página abre o
    anel num tambor vertical e cada passo traz o próximo segmento para a frente. Cada capa leva ao segmento no portfólio
-   de modelos. Porte do "Works Wheel" (React) para Astro; o comportamento mora em src/scripts/roda.ts.
+   de modelos. Adaptado do "Works Wheel" (React); o comportamento mora em js/roda.js.
    
    A roda fica presa no centro da tela (sticky) enquanto a página rola pelo trilho, que tem um passo de rolagem por
    segmento; depois do último, a página segue. Sem JS, o trilho some e a lista vira uma lista de links comum. */

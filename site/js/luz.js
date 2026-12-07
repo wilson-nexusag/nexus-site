@@ -9,7 +9,7 @@
 // com as curvas de nível bem fracas por cima. Fica sempre escuro, nos dois temas.
 //
 // As cores de fundo e de traço vêm dos tokens do CSS (--fundo-rgb e --tinta-rgb), então o shader
-// acompanha o tema claro e o escuro. Sem WebGL, o FundoLuz.astro mostra um degradê em CSS.
+// acompanha o tema claro e o escuro. Sem WebGL, o css/fundo-luz.css mostra um degradê.
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
 const FRAG = `
 precision highp float;

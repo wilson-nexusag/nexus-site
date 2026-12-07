@@ -1,6 +1,6 @@
 /* impacto: estilos desta parte do site. Valem só para os elementos com o atributo data-c-impacto.
    Seção "Impacto": bloco de citação com a luz da marca + três gráficos que se montam ao entrar na tela.
-   Os números contam do zero (scripts/numeros.ts). Sem JS ou com movimento reduzido, tudo aparece pronto.
+   Os números contam do zero (js/numeros.js). Sem JS ou com movimento reduzido, tudo aparece pronto.
    Barras: altura relativa ao maior mês
    Linha de alcance: curva suave em viewBox 600 x 220 */
 
@@ -76,7 +76,7 @@
   opacity: 0; transform: scale(0.3); transition: opacity 0.5s 2.2s, transform 0.6s var(--ease) 2.2s;
 }
 
-/* Estado ativo (scripts/numeros.ts) e fallback sem JS */
+/* Estado ativo (js/numeros.js) e fallback sem JS */
 html:not(.js) .barras[data-c-impacto] span[data-c-impacto], .grafico[data-c-impacto].ativo .barras[data-c-impacto] span[data-c-impacto] { transform: none; opacity: 1; }
 html:not(.js) .anel-valor[data-c-impacto], .grafico[data-c-impacto].ativo .anel-valor[data-c-impacto] { stroke-dashoffset: calc(100 - var(--pct)); }
 html:not(.js) .curva-traco[data-c-impacto], .grafico[data-c-impacto].ativo .curva-traco[data-c-impacto] { stroke-dashoffset: 0; }

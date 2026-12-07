@@ -1,7 +1,7 @@
 /* fundo-rede: estilos desta parte do site. Valem só para os elementos com o atributo data-c-fundo-rede.
    Fundo animado das seções de conteúdo: uma malha técnica fina com sinais nas cores da marca
    correndo pelas linhas, como dados passando por uma rede. Perto do cursor a malha acende
-   (motion.ts escreve --mx/--my). Só CSS; com movimento reduzido, os sinais ficam parados.
+   (js/motion.js escreve --mx/--my). Só CSS; com movimento reduzido, os sinais ficam parados.
    Use dentro de uma seção com a classe "com-rede".
    Linha (ou coluna) da malha, cor, duração e atraso de cada sinal */
 
