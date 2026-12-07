@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criativos: Dentistas (Odonto Clara)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Epilogue:wght@400;600;700&family=Hanken+Grotesk:wght@400&family=Newsreader:opsz@6..72&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .clara {
+    --azul: #0D2B45;
+    --verde: #0E8C7F;
+    --menta: #DDF3EE;
+    --branco: #FFFFFF;
+    background: var(--azul);
+    color: var(--branco);
+    font-family: "Epilogue", sans-serif;
+  }
+  .clara .marca { position: absolute; top: 58px; left: 72px; z-index: 5; display: flex; align-items: center; gap: 14px; }
+  .clara .marca svg { width: 46px; height: 50px; }
+  .clara .marca strong { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 40px; line-height: 1; }
+  .clara .marca strong span { font-weight: 500; opacity: .8; }
+  .clara .titulo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; line-height: 1; letter-spacing: -2px; }
+  .clara .titulo em { font-style: normal; color: #7FE0D2; }
+  .clara .texto { font-size: 28px; line-height: 1.42; color: #D6E6EE; }
+  .clara .botao { display: inline-block; background: var(--branco); color: var(--azul); font-weight: 700; font-size: 28px; padding: 24px 40px; border-radius: 12px; white-space: nowrap; }
+
+  /* Post 1: clareamento */
+  #p1 .foto { left: 460px; width: 620px; object-position: 50% 20%; }
+  #p1 .veu { background: linear-gradient(to right, #0D2B45 0, #0D2B45 43%, rgba(13,43,69,0) 62%); }
+  #p1 .conteudo { position: absolute; left: 72px; top: 230px; width: 520px; }
+  #p1 .titulo { font-size: 100px; }
+  #p1 .escala { display: flex; gap: 8px; height: 84px; align-items: flex-end; margin: 40px 0 10px; width: 420px; }
+  #p1 .escala span { flex: 1; border-radius: 8px 8px 22px 22px; }
+  #p1 .escala-texto { display: flex; justify-content: space-between; width: 420px; font-size: 19px; font-weight: 600; color: #9DB8CF; margin-bottom: 30px; }
+  #p1 .texto { width: 440px; margin-bottom: 36px; font-size: 25px; }
+
+  /* Post 2: implante, faixa verde embaixo */
+  #p2 .foto { height: 620px; object-position: 50% 35%; }
+  #p2 .painel { position: absolute; left: 0; right: 0; bottom: 0; height: 460px; background: var(--verde); padding: 50px 72px 0; }
+  #p2 .veu { height: 260px; background: linear-gradient(to bottom, rgba(13,43,69,.75), rgba(13,43,69,0)); }
+  #p2 .titulo { font-size: 84px; }
+  #p2 .titulo em { color: var(--azul); }
+  #p2 .linha { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 30px; }
+  #p2 .texto { width: 520px; color: #E6F6F3; font-size: 26px; }
+  #p2 .selo-nexus { top: 64px; bottom: auto; }
+
+  /* Post 3: check-up */
+  #p3 .foto { object-position: 35% 50%; }
+  #p3 .veu { background: linear-gradient(to top, #0D2B45 0, rgba(13,43,69,.93) 36%, rgba(13,43,69,0) 64%), linear-gradient(to bottom, rgba(13,43,69,.75) 0, rgba(13,43,69,0) 24%); }
+  #p3 .conteudo { position: absolute; left: 72px; right: 72px; bottom: 64px; }
+  #p3 .titulo { font-size: 100px; }
+  #p3 .linha { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 26px; }
+  #p3 .texto { width: 540px; font-size: 26px; }
+  #p3 .selo-nexus { top: 64px; bottom: auto; }
+</style>
+</head>
+<body>
+
+<header class="galeria-topo">
+  <h1>Dentistas: Odonto Clara</h1>
+  <p>Marca fictícia criada pela Nexus para mostrar o estilo dos criativos. 3 posts, 1080x1080. <a href="index.html">Ver todos os nichos</a></p>
+</header>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="dente" viewBox="0 0 46 50">
+    <path d="M23 8 C 16 2, 4 2, 3 14 C 2 24, 8 30, 10 40 C 11 47, 16 48, 18 41 C 19 36, 21 33, 23 33 C 25 33, 27 36, 28 41 C 30 48, 35 47, 36 40 C 38 30, 44 24, 43 14 C 42 2, 30 2, 23 8Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<section class="post clara" id="p1">
+  <img class="foto" src="fotos/dentistas-1.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><svg><use href="#dente"/></svg><strong>Odonto <span>Clara</span></strong></div>
+  <div class="conteudo">
+    <h2 class="titulo">Alguns tons mais <em>claro.</em></h2>
+    <div class="escala">
+      <span style="background:#D8C38E;height:100%"></span>
+      <span style="background:#E2D1A2;height:92%"></span>
+      <span style="background:#EBDDB8;height:84%"></span>
+      <span style="background:#F2E8CD;height:76%"></span>
+      <span style="background:#F8F2E2;height:68%"></span>
+      <span style="background:#FFFFFF;height:60%"></span>
+    </div>
+    <div class="escala-texto"><span>antes</span><span>depois</span></div>
+    <p class="texto">Clareamento com acompanhamento do dentista, do início ao fim.</p>
+    <span class="botao">Agendar avaliação</span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de tratamento: clareamento.</p>
+
+<section class="post clara" id="p2">
+  <img class="foto" src="fotos/dentistas-2.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><svg><use href="#dente"/></svg><strong>Odonto <span>Clara</span></strong></div>
+  <div class="painel">
+    <h2 class="titulo">Volte a morder<br><em>sem pensar.</em></h2>
+    <div class="linha">
+      <p class="texto">Implante dentário com planejamento em consulta, prazos explicados e retorno marcado.</p>
+      <span class="botao">Falar com a clínica</span>
+    </div>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de tratamento: implante.</p>
+
+<section class="post clara" id="p3">
+  <img class="foto" src="fotos/dentistas-3.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><svg><use href="#dente"/></svg><strong>Odonto <span>Clara</span></strong></div>
+  <div class="conteudo">
+    <h2 class="titulo">Prevenir custa<br>menos <em>que tratar.</em></h2>
+    <div class="linha">
+      <p class="texto">Check-up a cada seis meses: limpeza, revisão e o problema pequeno resolvido antes de crescer.</p>
+      <span class="botao">Marcar check-up</span>
+    </div>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de prevenção: check-up semestral.</p>
+
+<script src="base.js"></script>
+</body>
+</html>

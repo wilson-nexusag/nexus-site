@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criativos: Salão (Maison Lírio)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400&family=Newsreader:opsz@6..72&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .lirio {
+    --creme: #F6EEE6;
+    --vinho: #6B1E2E;
+    --rosa: #E8B4B0;
+    --ouro: #B88A4A;
+    --tinta: #3A1219;
+    background: var(--creme);
+    color: var(--tinta);
+    font-family: "Figtree", sans-serif;
+  }
+  .lirio .marca { position: absolute; top: 56px; left: 72px; z-index: 5; line-height: 1; }
+  .lirio .marca strong { display: block; font-family: "Gloock", serif; font-weight: 400; font-size: 44px; color: var(--vinho); }
+  .lirio .marca small { display: block; font-size: 17px; letter-spacing: 7px; text-transform: uppercase; color: var(--ouro); margin-top: 8px; }
+  .lirio .titulo { font-family: "Gloock", serif; font-weight: 400; line-height: 1; color: var(--vinho); }
+  .lirio .titulo em { font-style: italic; color: var(--ouro); }
+  .lirio .texto { font-size: 28px; line-height: 1.4; }
+  .lirio .botao {
+    display: inline-block; background: var(--vinho); color: var(--creme);
+    font-weight: 700; font-size: 29px; padding: 24px 42px; border-radius: 6px;
+  }
+
+  /* Post 1: coloração */
+  #p1 .foto { left: 470px; width: 610px; object-position: 50% 50%; }
+  #p1 .veu { background: linear-gradient(to right, var(--creme) 0, var(--creme) 45%, rgba(246,238,230,0) 60%); }
+  #p1 .conteudo { position: absolute; left: 72px; top: 240px; width: 440px; }
+  #p1 .titulo { font-size: 92px; }
+  #p1 .texto { margin: 30px 0 22px; width: 420px; font-size: 26px; }
+  #p1 .tons { display: flex; gap: 24px; font-size: 21px; font-weight: 600; margin-bottom: 40px; }
+  #p1 .tons span { display: flex; align-items: center; gap: 10px; }
+  #p1 .tons i { width: 24px; height: 24px; border-radius: 50%; }
+
+  /* Post 2: noivas */
+  #p2 .foto { object-position: 50% 22%; }
+  #p2 .veu { background: linear-gradient(to bottom, rgba(58,18,25,.55) 0, rgba(58,18,25,0) 20%, rgba(58,18,25,0) 40%, rgba(107,30,46,.92) 66%, #6B1E2E 100%); }
+  #p2 .moldura { position: absolute; inset: 30px; border: 2px solid rgba(232,180,176,.7); z-index: 1; pointer-events: none; }
+  #p2 .marca strong { color: var(--creme); }
+  #p2 .marca small { color: var(--rosa); }
+  #p2 .conteudo { position: absolute; left: 80px; right: 80px; bottom: 120px; text-align: center; color: var(--creme); }
+  #p2 .sobre { font-size: 22px; letter-spacing: 8px; text-transform: uppercase; color: var(--rosa); }
+  #p2 .titulo { font-size: 92px; color: var(--creme); margin: 14px 0 22px; }
+  #p2 .titulo em { color: var(--rosa); }
+  #p2 .texto { font-size: 26px; color: #F6E1DE; }
+  #p2 .selo-nexus { bottom: 54px; right: 50%; transform: translateX(50%); }
+
+  /* Post 3: terça da escova */
+  #p3 { background: var(--rosa); }
+  #p3 .foto { left: 500px; width: 580px; object-position: 62% 40%; }
+  #p3 .conteudo { position: absolute; left: 72px; top: 240px; width: 400px; }
+  #p3 .dia { font-family: "Gloock", serif; font-size: 150px; line-height: .9; color: var(--vinho); }
+  #p3 .titulo { font-size: 74px; margin-top: 4px; }
+  #p3 .texto { margin: 30px 0 42px; font-size: 26px; }
+</style>
+</head>
+<body>
+
+<header class="galeria-topo">
+  <h1>Salão: Maison Lírio</h1>
+  <p>Marca fictícia criada pela Nexus para mostrar o estilo dos criativos. 3 posts, 1080x1080. <a href="index.html">Ver todos os nichos</a></p>
+</header>
+
+<section class="post lirio" id="p1">
+  <img class="foto" src="fotos/salao-1.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><strong>Maison Lírio</strong><small>Salão de beleza</small></div>
+  <div class="conteudo">
+    <h2 class="titulo">Cor que <em>conversa</em> com você.</h2>
+    <p class="texto">Mechas, coloração e correção de cor com diagnóstico do fio antes de qualquer química.</p>
+    <div class="tons">
+      <span><i style="background:#3B2218"></i>Castanho</span>
+      <span><i style="background:#A4532B"></i>Cobre</span>
+      <span><i style="background:#E7C99A"></i>Loiro</span>
+    </div>
+    <span class="botao">Agendar avaliação de cor</span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de serviço: coloração e mechas.</p>
+
+<section class="post lirio" id="p2">
+  <img class="foto" src="fotos/salao-2.jpg" alt="">
+  <div class="veu"></div>
+  <div class="moldura"></div>
+  <div class="marca"><strong>Maison Lírio</strong><small>Salão de beleza</small></div>
+  <div class="conteudo">
+    <p class="sobre">Noivas</p>
+    <h2 class="titulo">O sim <em>merece</em> durar a festa toda.</h2>
+    <p class="texto">Penteado e maquiagem com teste antes do grande dia. Aguentam o abraço, a pista e a última foto.</p>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de pacote: noivas.</p>
+
+<section class="post lirio" id="p3">
+  <img class="foto" src="fotos/salao-3.jpg" alt="">
+  <div class="marca"><strong>Maison Lírio</strong><small>Salão de beleza</small></div>
+  <div class="conteudo">
+    <p class="dia">Terça</p>
+    <h2 class="titulo">é dia de <em>escova.</em></h2>
+    <p class="texto">Escova com hidratação, horário marcado e você saindo pronta para a semana.</p>
+    <span class="botao">Reservar horário</span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de agenda: dia da escova.</p>
+
+<script src="base.js"></script>
+</body>
+</html>
