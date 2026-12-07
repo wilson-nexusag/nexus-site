@@ -2,6 +2,7 @@
    Capa da Início: o logotipo nexusag em tamanho de tela com um anel 3D de modelos de site em volta.
    Três camadas: metade de trás do anel (cinza), logotipo, metade da frente (colorida).
    O anel é montado e girado por src/scripts/anel.ts. Sem JS, aparece só o logotipo.
+   Arranjo novo do logotipo: símbolo à esquerda e "nexusag" inteiro, com o "x" desenhado como letra.
    As letras vêm de brand/logo/logotipo-colorido-claro.svg, separadas para subirem uma a uma. */
 
 .anel[data-c-anel-modelos] { --centro: 46%; position: absolute; inset: 0; z-index: 0; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
