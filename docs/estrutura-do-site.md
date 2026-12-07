@@ -24,6 +24,7 @@ Referência: Crevix `/about`. Textos e imagens: história, números reais, miss�
 
 ## Serviços
 Referência: Crevix `/service`.
+- **Capa:** hélice 3D de criativos do Instagram (posts quadrados 1:1 de `site/criativos/`, incluindo os posts de exemplo da Nexus `nexus-*.jpg`, exportados de `criativos/png/`), adaptada do "Vortex Helix" de rovellestudio.framer.website. Texto da capa (título da página e botão para a lista) à esquerda, espiral no meio, títulos dos posts à direita; no celular, texto em cima e títulos embaixo. Cada post se curva numa espiral presa na tela; a rolagem gira a espiral e o verso aparece borrado atrás. Na frente, os carrosséis passam as telas sozinhos; o clique abre o post em tela cheia. Só posts de imagem (cards, carrosséis e posts para o feed): os motions ficam fora da espiral, que precisa ser leve. Dá para arrastar e usar as setas. Sem JS, os posts viram uma grade. Estilo em `site/css/helice-criativos.css`, comportamento em `site/js/helice.js` (a espiral é desenhada em WebGL2 num único canvas, duas chamadas à GPU por quadro; se o navegador não tiver WebGL2, por exemplo com a aceleração de hardware desligada, ela é desenhada em Canvas 2D; o modo usado fica em `data-render` no trilho).
 - Os 6 serviços com título e subtítulo.
 - **Criação e desenvolvimento:** roda com os 13 segmentos do portfólio de modelos (portfolio-modelos.web.app), cada capa abre o segmento. A roda fica presa no centro da tela e a rolagem da página gira os modelos; depois do último, a página segue.
 - FAQ (acordeão).

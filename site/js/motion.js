@@ -8,6 +8,7 @@ import { iniciarCarrosselCriativos } from "./carrossel.js";
 import { iniciarTrilhaCriativos } from "./trilha.js";
 import { iniciarTunel } from "./tunel.js";
 import { iniciarIdentidade } from "./identidade.js";
+import { iniciarHelices } from "./helice.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -39,6 +40,8 @@ iniciarTrilhaCriativos(reduzido, podeHover);
 /* Projetos: túnel 3D de criativos e kits de identidade visual */
 iniciarTunel(lenis, reduzido);
 iniciarIdentidade(lenis);
+/* Serviços: hélice 3D de criativos do Instagram, girada pela rolagem */
+iniciarHelices(lenis, reduzido, podeHover);
 /* Seção Impacto: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */

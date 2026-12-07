@@ -1,6 +1,6 @@
 /* pagina-servicos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-servicos. */
 
-.lista[data-c-pagina-servicos] { padding-top: 0; }
+.lista[data-c-pagina-servicos] { padding-top: clamp(4rem, 2.5rem + 5vw, 7rem); }
 .cabeca[data-c-pagina-servicos] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .cabeca[data-c-pagina-servicos] h2 { margin-top: 1rem; max-width: 14ch; }
 .cabeca[data-c-pagina-servicos] > p[data-c-pagina-servicos] { max-width: 42ch; }
