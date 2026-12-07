@@ -2,8 +2,10 @@
    Os posts do Instagram sobem numa espiral 3D: cada post se curva no cilindro, o verso aparece borrado e apagado
    atrás, e a rolagem da página gira a espiral. A hélice fica presa na tela (sticky) enquanto a página rola pelo
    trilho, com um passo de rolagem por post; depois do último, a página segue.
-   Na frente: os carrosséis trocam de tela sozinhos e o clique abre o post em tela cheia.
-   Os posts vêm dos botões de [data-helice-fonte]; sem JS, eles aparecem numa grade comum.
+   Na espiral entram três serviços, três peças de cada: criativos (posts 1:1), criação de sites (capas 16:10) e
+   identidade visual (pranchas 3:2). Cada peça tem a proporção dela; a coluna à direita mostra o serviço da peça da
+   frente, com a descrição e o que inclui. Os carrosséis trocam de tela sozinhos e o clique abre a peça em tela
+   cheia (os sites com o link para o modelo). As peças vêm dos botões de [data-helice-fonte]; sem JS, viram grade.
 
    Desenho, do mais rápido para o mais simples (o escolhido fica em data-render no trilho):
    - WebGL2: um canvas, duas chamadas à GPU por quadro (verso e frente); o verso borrado vem do mipmap.
@@ -31,6 +33,7 @@ const OMEGA = 5.8 / DESLIZE;
 const ASSENTAR = 170;     // ms parado antes de encaixar no post mais perto
 const TROCA_TELA = 2100;  // ms por tela de carrossel na frente
 const VAO_TITULOS = 96;
+const ABRE_TITULOS = 118; // px que os vizinhos se afastam do título da frente
 
 function el(tag, classe, pai) {
   const e = document.createElement(tag);
@@ -78,16 +81,16 @@ const aplicar = (m, x, y, z) => [m[0] * x + m[3] * y + m[6] * z, m[1] * x + m[4]
 
 const VERT = `#version 300 es
 layout(location=0) in vec2 aUV;
-layout(location=1) in vec3 aVaga; // ângulo da vaga (rad), camada da textura, opacidade
+layout(location=1) in vec4 aVaga; // ângulo da vaga (rad), camada da textura, opacidade, altura (1 = quadrado)
 uniform float uR, uSpan, uCardH, uPasso, uP;
 uniform vec2 uCentro, uTela;
 uniform mat3 uInclina;
-uniform float uVerso;
-out vec2 vUV;
+uniform float uVerso, uCantoPx;
+out vec2 vUV, vCanto;
 out float vCamada, vOp, vFace;
 void main() {
   float a = aVaga.x + (aUV.x - .5) * uSpan;
-  vec3 p = uInclina * vec3(uR * sin(a), -uPasso * a / 6.2831853 + (.5 - aUV.y) * uCardH, uR * cos(a));
+  vec3 p = uInclina * vec3(uR * sin(a), -uPasso * a / 6.2831853 + (.5 - aUV.y) * uCardH * aVaga.w, uR * cos(a));
   vec3 nrm = uInclina * vec3(sin(a), 0., cos(a));
   vFace = dot(nrm, vec3(0., 0., uP) - p);
   float w = (uP - p.z) / uP;
@@ -95,6 +98,7 @@ void main() {
   vUV = vec2(uVerso > .5 ? 1. - aUV.x : aUV.x, aUV.y);
   vCamada = aVaga.y;
   vOp = aVaga.z;
+  vCanto = min(vec2(uCantoPx / (uR * uSpan), uCantoPx / (uCardH * aVaga.w)), .5);
 }`;
 
 const FRAG = `#version 300 es
@@ -103,13 +107,12 @@ precision highp sampler2DArray;
 uniform sampler2DArray uTex;
 uniform float uVerso, uBorrao, uOpVerso;
 uniform vec3 uSuperficie;
-uniform vec2 uCanto;
-in vec2 vUV;
+in vec2 vUV, vCanto;
 in float vCamada, vOp, vFace;
 out vec4 cor;
 void main() {
   if ((uVerso < .5) == (vFace < 0.)) discard;
-  vec2 q = max(abs(vUV - .5) - (.5 - uCanto), 0.) / uCanto;
+  vec2 q = max(abs(vUV - .5) - (.5 - vCanto), 0.) / vCanto;
   float d = length(q) - 1.;
   float aa = max(fwidth(d), 1e-4);
   float m = 1. - smoothstep(-aa, aa, d);
@@ -181,11 +184,11 @@ function renderizadorGL(canvas, fontes, pronto, compacto) {
   const bufVagas = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, bufVagas);
   gl.enableVertexAttribArray(1);
-  gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+  gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
   gl.vertexAttribDivisor(1, 1);
   gl.bindVertexArray(null);
   const U = {};
-  for (const nome of ["uR", "uSpan", "uCardH", "uPasso", "uP", "uCentro", "uTela", "uInclina", "uVerso", "uTex", "uBorrao", "uOpVerso", "uSuperficie", "uCanto"]) U[nome] = gl.getUniformLocation(prog, nome);
+  for (const nome of ["uR", "uSpan", "uCardH", "uPasso", "uP", "uCentro", "uTela", "uInclina", "uVerso", "uTex", "uBorrao", "uOpVerso", "uSuperficie", "uCantoPx"]) U[nome] = gl.getUniformLocation(prog, nome);
 
   canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
   canvas.addEventListener("webglcontextrestored", () => location.reload());
@@ -215,13 +218,13 @@ function renderizadorGL(canvas, fontes, pronto, compacto) {
       gl.uniform1f(U.uBorrao, 4);
       gl.uniform1f(U.uOpVerso, OPACIDADE_VERSO);
       gl.uniform3f(U.uSuperficie, sup[0], sup[1], sup[2]);
-      gl.uniform2f(U.uCanto, Math.min(CANTO / geo.cardW, .5), Math.min(CANTO / geo.cardH, .5));
+      gl.uniform1f(U.uCantoPx, CANTO);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);
       const vertices = (SEG + 1) * 2;
-      const qtd = vagas.length / 3;
+      const qtd = vagas.length / 4;
       // verso primeiro; depois a frente, sempre por cima
       gl.uniform1f(U.uVerso, 1);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, vertices, qtd);
@@ -300,15 +303,17 @@ function renderizador2D(canvas, fontes, pronto, compacto) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       tctx.setTransform(1, 0, 0, 1, 0, 0);
       tctx.clearRect(0, 0, tw, th);
+      let alt = cardH;
       const projetar = (a, v) => {
-        const p = aplicar(m, R * Math.sin(a), -passo * a / TAU + (.5 - v) * cardH, R * Math.cos(a));
+        const p = aplicar(m, R * Math.sin(a), -passo * a / TAU + (.5 - v) * alt, R * Math.cos(a));
         const w = (P - p[2]) / P;
         return [centroX + p[0] / w, centroY - p[1] / w, p[2]];
       };
       pedacos.length = 0;
-      const qtd = vagas.length / 3;
+      const qtd = vagas.length / 4;
       for (let r = 0; r < qtd; r++) {
-        const x = vagas[r * 3], camada = vagas[r * 3 + 1], op = vagas[r * 3 + 2];
+        const x = vagas[r * 4], camada = vagas[r * 4 + 1], op = vagas[r * 4 + 2];
+        alt = cardH * vagas[r * 4 + 3];
         if (op <= 0) continue;
         // corte rápido: vaga inteira fora da tela
         const yc = centroY + passo * x / TAU;
@@ -371,7 +376,10 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     imagens: JSON.parse(b.dataset.imagens || "[]"),
     nicho: b.dataset.nicho || "",
     tipo: b.dataset.tipo || "",
-    sub: b.dataset.sub || ""
+    sub: b.dataset.sub || "",
+    lista: JSON.parse(b.dataset.lista || "[]"),
+    link: b.dataset.link || "",
+    proporcao: Number(b.dataset.proporcao) || 1
   }));
   const n = itens.length;
   const tela = itens.map(() => 0);
@@ -408,7 +416,8 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     const meta = el("p", "hx-meta", t);
     const nome = el("p", "hx-nome", t);
     const sub = el("p", "hx-sub", t);
-    return { t, fundo, meta, nome, sub, v: NaN, ativo: false, curto: null, sumido: null };
+    const lista = el("ul", "hx-lista", t);
+    return { t, fundo, meta, nome, sub, lista, v: NaN, ativo: false, curto: null, sumido: null };
   });
 
   let geo = null;
@@ -437,7 +446,7 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     const lente = P / (P - R);
     const metade = clamp(Math.ceil((h / 2 + cardH * lente) / passo * cfg.porVolta), 2, 40);
     geo = { w, h, R, A, span, cardW, cardH, passo, P, metade, pool: metade * 2 + 1, centroX: compacto ? w / 2 : esq + livre / 2, centroY: h * (.5 + cfg.desceY) };
-    dadosVagas = new Float32Array(geo.pool * 3);
+    dadosVagas = new Float32Array(geo.pool * 4);
     const dpr = Math.min(window.devicePixelRatio || 1, rend.dprMax, w * h > 2.2e6 ? 1.5 : 2);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -455,9 +464,10 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
       const c = y0 + mod(r - y0, pool);
       const i = mod(c, n);
       const src = itens[i].imagens[tela[i]] || itens[i].imagens[0];
-      dadosVagas[r * 3] = (c - e) * A;
-      dadosVagas[r * 3 + 1] = camadaDe.get(src) ?? 0;
-      dadosVagas[r * 3 + 2] = clamp(metade - Math.abs(c - e), 0, 1);
+      dadosVagas[r * 4] = (c - e) * A;
+      dadosVagas[r * 4 + 1] = camadaDe.get(src) ?? 0;
+      dadosVagas[r * 4 + 2] = clamp(metade - Math.abs(c - e), 0, 1);
+      dadosVagas[r * 4 + 3] = 1 / itens[i].proporcao;
     }
     rend.desenhar(geo, dadosVagas, matrizInclinacao(inclX, inclZ), superficie, fundo);
     pintarTitulos(e);
@@ -478,7 +488,8 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
       if (nrm[0] * -p[0] + nrm[1] * -p[1] + nrm[2] * (P - p[2]) <= 0) continue;
       const w = (P - p[2]) / P;
       const sx = centroX + p[0] / w, sy = centroY - p[1] / w;
-      if (Math.abs(x - sx) < cardW / 2 / w && Math.abs(y - sy) < cardH / 2 / w * 1.15) {
+      const hc = cardH / itens[mod(c, n)].proporcao;
+      if (Math.abs(x - sx) < cardW / 2 / w && Math.abs(y - sy) < hc / 2 / w * 1.15) {
         if (!melhor || p[2] > melhor.z) melhor = { c, z: p[2] };
       }
     }
@@ -499,6 +510,8 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
         o.meta.textContent = it.nicho;
         o.nome.textContent = it.tipo;
         o.sub.textContent = it.sub;
+        o.lista.textContent = "";
+        for (const item of it.lista) el("li", "", o.lista).textContent = item;
       }
       const d = v - e;
       const ad = Math.abs(d);
@@ -511,14 +524,17 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
         o.t.style.transform = `translate3d(-50%,${(d * vao * .45).toFixed(1)}px,0)`;
         o.t.style.opacity = clamp(1 - ad * 1.6, 0, 1).toFixed(2);
       } else {
-        o.t.style.transform = `translate3d(0,${(d * vao).toFixed(1)}px,0) translateY(-50%) scale(${(1 - Math.min(ad, 1) * .28).toFixed(3)})`;
+        // o título da frente é mais alto (descrição e lista): os vizinhos abrem espaço para ele
+        const y = d * vao + Math.sign(d) * Math.min(ad, 1) * ABRE_TITULOS;
+        o.t.style.transform = `translate3d(0,${y.toFixed(1)}px,0) translateY(-50%) scale(${(1 - Math.min(ad, 1) * .28).toFixed(3)})`;
         o.t.style.opacity = clamp(1 - ad * .42, 0, 1).toFixed(2);
       }
       const perto = clamp(1 - ad * 1.6, 0, 1).toFixed(2);
       o.fundo.style.opacity = perto;
       o.sub.style.opacity = compacto ? "1" : perto;
       const sumido = !compacto && ad > .6;
-      if (o.sumido !== sumido) { o.sumido = sumido; o.sub.style.display = sumido ? "none" : ""; }
+      o.lista.style.opacity = perto;
+      if (o.sumido !== sumido) { o.sumido = sumido; o.sub.style.display = o.lista.style.display = sumido ? "none" : ""; }
       const curto = !compacto && ad > .5;
       if (o.curto !== curto) { o.curto = curto; o.nome.style.whiteSpace = curto ? "nowrap" : ""; }
     }
@@ -705,9 +721,10 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
   const mostrar = () => {
     const it = itens[ampItem];
     midia.textContent = "";
+    midia.style.setProperty("--prop", String(it.proporcao));
     const img = el("img", "", midia);
     img.src = it.imagens[ampTela];
-    img.alt = `${it.tipo} para ${it.nicho.toLowerCase()}`;
+    img.alt = `${it.tipo}: ${it.nicho}`;
     const varias = it.imagens.length > 1;
     anterior.hidden = proxima.hidden = !varias;
     anterior.disabled = ampTela === 0;
@@ -715,6 +732,13 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     legenda.textContent = "";
     el("strong", "", legenda).textContent = it.tipo;
     el("span", "", legenda).textContent = it.nicho;
+    if (it.link) {
+      const a = el("a", "botao botao-primario hx-amp-link", legenda);
+      a.href = it.link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = 'Abrir o site <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
   };
   const abrir = (i) => {
     ampItem = i;

@@ -1,6 +1,5 @@
 /* pagina-servicos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-servicos. */
 
-.lista[data-c-pagina-servicos] { padding-top: clamp(4rem, 2.5rem + 5vw, 7rem); }
 .cabeca[data-c-pagina-servicos] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .cabeca[data-c-pagina-servicos] h2 { margin-top: 1rem; max-width: 14ch; }
 .cabeca[data-c-pagina-servicos] > p[data-c-pagina-servicos] { max-width: 42ch; }
@@ -9,13 +8,6 @@
 .faq-cabeca[data-c-pagina-servicos] { text-align: center; display: grid; justify-items: center; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .faq-cabeca[data-c-pagina-servicos] h2 { max-width: 16ch; }
 
-.secao-form[data-c-pagina-servicos] { border-top: 1px solid var(--linha); }
-.form-grade[data-c-pagina-servicos] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.form-texto[data-c-pagina-servicos] { display: grid; gap: 1.5rem; position: sticky; top: 120px; }
-.form-texto[data-c-pagina-servicos] p[data-c-pagina-servicos] { max-width: 40ch; font-size: 1.1rem; }
-.form-caixa[data-c-pagina-servicos] { background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
-
 @media (max-width: 900px) {
-  .cabeca[data-c-pagina-servicos], .form-grade[data-c-pagina-servicos] { grid-template-columns: 1fr; }
-  .form-texto[data-c-pagina-servicos] { position: static; }
+  .cabeca[data-c-pagina-servicos] { grid-template-columns: 1fr; }
 }

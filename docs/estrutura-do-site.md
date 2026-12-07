@@ -23,12 +23,15 @@ Uma prévia de todas as páginas, mais objetiva:
 Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores e time (se houver).
 
 ## Serviços
-Referência: Crevix `/service`.
-- **Capa:** hélice 3D de criativos do Instagram (posts quadrados 1:1 de `site/criativos/`, incluindo os posts de exemplo da Nexus `nexus-*.jpg`, exportados de `criativos/png/`), adaptada do "Vortex Helix" de rovellestudio.framer.website. Texto da capa (título da página e botão para a lista) à esquerda, espiral no meio, títulos dos posts à direita; no celular, texto em cima e títulos embaixo. Cada post se curva numa espiral presa na tela; a rolagem gira a espiral e o verso aparece borrado atrás. Na frente, os carrosséis passam as telas sozinhos; o clique abre o post em tela cheia. Só posts de imagem (cards, carrosséis e posts para o feed): os motions ficam fora da espiral, que precisa ser leve. Dá para arrastar e usar as setas. Sem JS, os posts viram uma grade. Estilo em `site/css/helice-criativos.css`, comportamento em `site/js/helice.js` (a espiral é desenhada em WebGL2 num único canvas, duas chamadas à GPU por quadro; se o navegador não tiver WebGL2, por exemplo com a aceleração de hardware desligada, ela é desenhada em Canvas 2D; o modo usado fica em `data-render` no trilho).
-- Os 6 serviços com título e subtítulo.
-- **Criação e desenvolvimento:** roda com os 13 segmentos do portfólio de modelos (portfolio-modelos.web.app), cada capa abre o segmento. A roda fica presa no centro da tela e a rolagem da página gira os modelos; depois do último, a página segue.
+A página tem só três seções: a capa (espiral), "Como trabalhamos" e o FAQ. O formulário fica na página Contato.
+- **Capa:** hélice 3D adaptada do "Vortex Helix" de rovellestudio.framer.website. Na espiral entram três serviços, três peças de cada, nesta ordem:
+  - **Criativos:** posts 1:1 de `site/criativos/` (dois posts de exemplo da Nexus, `nexus-*.jpg`, exportados de `criativos/png/`, e um carrossel que passa as telas sozinho quando está na frente). Só imagens: motions ficam fora, para a espiral ser leve.
+  - **Criação de sites:** capas 16:10 de `site/modelos/`; na tela cheia, o botão "Abrir o site" leva ao modelo no portfolio-modelos.web.app.
+  - **Identidade visual:** pranchas 3:2 de `site/identidade/`.
+  
+  Cada peça mantém a proporção dela. Texto da capa à esquerda, espiral no meio e, à direita, o serviço da peça da frente (nome da peça, nome do serviço, descrição e o que inclui); no celular, texto em cima e serviço embaixo, sem a lista. A rolagem gira a espiral, o verso aparece borrado atrás, o clique abre a peça em tela cheia; dá para arrastar e usar as setas. Sem JS, as peças viram uma grade. Os textos de cada serviço ficam nos atributos `data-tipo`, `data-sub` e `data-lista` dos botões da lista `.hx-fonte`. Estilo em `site/css/helice-criativos.css`, comportamento em `site/js/helice.js` (a espiral é desenhada em WebGL2 num único canvas, duas chamadas à GPU por quadro; se o navegador não tiver WebGL2, por exemplo com a aceleração de hardware desligada, ela é desenhada em Canvas 2D; o modo usado fica em `data-render` no trilho).
+- **Como trabalhamos:** as etapas do processo.
 - FAQ (acordeão).
-- Formulário.
 
 ## Projetos
 Referência: Crevix `/project`.
@@ -45,7 +48,7 @@ Formulário com os campos:
 - Empresa ou projeto
 - Tipo de serviço
 
-## Formulário (comum a Início, Serviços e Contato)
+## Formulário (comum a Início e Contato)
 O destino fica vazio por enquanto: o backend será configurado depois (ver [deploy.md](deploy.md)).
 
 ## Animações e padrões adaptados das referências
@@ -68,7 +71,7 @@ O destino fica vazio por enquanto: o backend será configurado depois (ver [depl
 | Cartões empilhados ao rolar | Crevix `/project` | `site/css/identidade-visual.css` |
 | Mosaico com filtro por categoria | Crevix `/project` | fora do site atual |
 | FAQ em acordeão | Crevix e Kontra | `site/css/faq.css` (sem numeração) |
-| Roda de modelos (anel que vira tambor ao rolar) | Works Wheel (ProfitizeBuild), portado de React | `site/css/roda-modelos.css`, `site/js/roda.js` |
+| Roda de modelos (anel que vira tambor ao rolar) | Works Wheel (ProfitizeBuild), portado de React | `site/css/roda-modelos.css`, `site/js/roda.js` (fora do site atual: saiu da página Serviços) |
 | Símbolo que desenha as conexões ao aparecer | Novo, a partir do logo | `site/css/simbolo.css` |
 
 Todas as animações respeitam `prefers-reduced-motion`.

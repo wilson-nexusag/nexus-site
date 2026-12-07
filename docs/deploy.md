@@ -24,7 +24,7 @@ Repositório: [preencher]. Branch principal: `main`.
 - Variável de ambiente: `NODE_VERSION` = `22` (ou superior)
 
 ## Formulário
-O destino está vazio de propósito. Enquanto estiver vazio, o envio mostra "Formulário em configuração". O formulário aparece em três páginas: `site/index.html`, `site/servicos/index.html` e `site/contato/index.html`. Quando o backend existir, em cada uma delas, na tag `<form class="formulario" ...>`, coloque a URL em `data-endpoint="..."` e acrescente `action="..."` com a mesma URL. O script envia um `POST` com `FormData` (campos `nome`, `whatsapp`, `empresa`, `servicos`).
+O destino está vazio de propósito. Enquanto estiver vazio, o envio mostra "Formulário em configuração". O formulário aparece em duas páginas: `site/index.html` e `site/contato/index.html`. Quando o backend existir, em cada uma delas, na tag `<form class="formulario" ...>`, coloque a URL em `data-endpoint="..."` e acrescente `action="..."` com a mesma URL. O script envia um `POST` com `FormData` (campos `nome`, `whatsapp`, `empresa`, `servicos`).
 
 ## Onde editar cada coisa
 Os textos ficam direto no HTML das páginas. Alguns blocos se repetem em várias páginas: ao mudar um deles, mude em todas as cópias (a busca do editor em `site/` acha todas).
@@ -34,7 +34,7 @@ Os textos ficam direto no HTML das páginas. Alguns blocos se repetem em várias
 | Texto de uma página | O `index.html` da pasta dela em `site/` (Início: `site/index.html`) |
 | Menu, botão "Diagnóstico gratuito" | Cabeçalho (`<header class="cabecalho"`), copiado nas 6 páginas |
 | Contatos, lista de serviços e links do rodapé | Rodapé (`<footer class="rodape"`), copiado nas 6 páginas |
-| Serviços | Lista da Início, página Serviços, rodapé e opções do formulário |
+| Serviços | Lista da Início, espiral da página Serviços (criativos, sites e identidade visual), rodapé e opções do formulário |
 | Opções do formulário | Nas 3 páginas com formulário |
 | FAQ | `site/servicos/index.html` |
 | Marcas de identidade visual | `site/projetos/index.html` (cada marca é um `<article>`; imagens em `site/identidade/`) |
