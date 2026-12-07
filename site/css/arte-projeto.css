@@ -1,0 +1,55 @@
+/* arte-projeto: estilos desta parte do site. Valem só para os elementos com o atributo data-c-arte-projeto.
+   Arte de espaço reservado para projetos/serviços sem imagem real.
+   Cada categoria tem uma composição própria, desenhada com as cores da marca. */
+
+.arte[data-c-arte-projeto] {
+  position: relative; overflow: hidden; border-radius: var(--raio-grande);
+  background: var(--f); aspect-ratio: 4 / 3; isolation: isolate;
+}
+.arte[data-c-arte-projeto]::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--a) 45%, transparent), transparent 55%);
+}
+.arte[data-c-arte-projeto] img[data-c-arte-projeto] { width: 100%; height: 100%; object-fit: cover; }
+.comp[data-c-arte-projeto] { position: absolute; inset: 12%; display: grid; place-items: center; transition: transform 0.9s var(--ease); }
+a:hover .comp[data-c-arte-projeto], .ativo .comp[data-c-arte-projeto] { transform: scale(1.04) rotate(-1deg); }
+
+/* Sites */
+.janela[data-c-arte-projeto] { width: 100%; height: 100%; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.5); display: flex; flex-direction: column; }
+.barra[data-c-arte-projeto] { display: flex; gap: 5px; padding: 8px 10px; background: #ece9f5; }
+.barra[data-c-arte-projeto] i[data-c-arte-projeto] { width: 7px; height: 7px; border-radius: 50%; background: #c9c3dc; }
+.tela[data-c-arte-projeto] { flex: 1; padding: 8%; display: grid; gap: 8%; grid-template-rows: 1.2fr auto 1fr; }
+.hero-b[data-c-arte-projeto] { border-radius: 8px; background: linear-gradient(120deg, var(--a), var(--b)); }
+.linhas[data-c-arte-projeto] { display: grid; gap: 5px; }
+.linhas[data-c-arte-projeto] i[data-c-arte-projeto] { height: 6px; border-radius: 3px; background: #ddd8ea; }
+.linhas[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(2) { width: 70%; }
+.linhas[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(3) { width: 45%; }
+.blocos[data-c-arte-projeto] { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+.blocos[data-c-arte-projeto] i[data-c-arte-projeto] { border-radius: 6px; background: #ece9f5; }
+
+/* Identidade */
+.marca[data-c-arte-projeto] { width: 100%; height: 100%; display: grid; grid-template-rows: 1fr auto; gap: 8%; }
+.mono[data-c-arte-projeto] { display: grid; place-items: center; font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(4rem, 12vw, 9rem); line-height: 1; color: var(--a); letter-spacing: -0.06em; }
+.amostras[data-c-arte-projeto] { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; height: 18%; min-height: 28px; }
+.amostras[data-c-arte-projeto] i[data-c-arte-projeto] { border-radius: 6px; background: var(--a); }
+.amostras[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(2) { background: var(--b); }
+.amostras[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(3) { background: #fff; }
+.amostras[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(4) { background: #1e1240; outline: 1px solid rgb(255 255 255 / 0.2); }
+
+/* Tráfego */
+.grafico[data-c-arte-projeto] { width: 100%; height: 70%; overflow: visible; }
+
+/* Marketing */
+.feed[data-c-arte-projeto] { height: 100%; max-width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.feed[data-c-arte-projeto] i[data-c-arte-projeto] { border-radius: 6px; background: var(--a); opacity: 0.55; }
+.feed[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(odd) { opacity: 0.9; }
+.feed[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(3n + 2) { background: var(--b); }
+.feed[data-c-arte-projeto] i[data-c-arte-projeto]:nth-child(5) { background: #fff; opacity: 1; }
+
+/* Softwares e chatbots */
+.chat[data-c-arte-projeto] { width: 80%; display: flex; flex-direction: column; gap: 10px; }
+.chat[data-c-arte-projeto] i[data-c-arte-projeto] { height: 30px; border-radius: 14px; width: 62%; }
+.chat[data-c-arte-projeto] .r[data-c-arte-projeto] { background: rgb(255 255 255 / 0.9); border-bottom-left-radius: 4px; }
+.chat[data-c-arte-projeto] .e[data-c-arte-projeto] { background: var(--a); align-self: flex-end; border-bottom-right-radius: 4px; }
+.chat[data-c-arte-projeto] .curto[data-c-arte-projeto] { width: 38%; }
+.chat[data-c-arte-projeto] .longo[data-c-arte-projeto] { width: 74%; background: var(--b); }

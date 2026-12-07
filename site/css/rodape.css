@@ -1,0 +1,21 @@
+/* rodape: estilos desta parte do site. Valem só para os elementos com o atributo data-c-rodape. */
+
+.rodape[data-c-rodape] { padding-top: clamp(5rem, 9vw, 8rem); border-top: 1px solid var(--linha); overflow: hidden; position: relative; }
+.grade[data-c-rodape] { display: grid; grid-template-columns: 1.8fr 1fr 1.2fr 1.2fr; gap: 3rem; }
+.marca[data-c-rodape] { display: grid; gap: 1.25rem; justify-items: start; }
+.marca[data-c-rodape] h2[data-c-rodape] { font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); max-width: 14ch; }
+.marca[data-c-rodape] p[data-c-rodape] { max-width: 36ch; }
+.rotulo[data-c-rodape] { font-weight: 600; margin-bottom: 1.1rem; color: var(--texto); }
+ul[data-c-rodape] { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; color: var(--texto-suave); }
+ul[data-c-rodape] a[data-c-rodape] { transition: color 0.3s; }
+ul[data-c-rodape] a[data-c-rodape]:hover { color: var(--texto); }
+
+.base[data-c-rodape] { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 5rem); padding-block: 1.5rem; border-top: 1px solid var(--linha); font-size: 0.9rem; }
+.base[data-c-rodape] a[data-c-rodape]:hover { color: var(--texto); }
+
+/* Logo gigante saindo pela base, como na referência */
+.gigante[data-c-rodape] { margin-top: clamp(1rem, 3vw, 2rem); height: clamp(110px, 24vw, 360px); overflow: hidden; display: flex; justify-content: center; }
+.gigante[data-c-rodape] img[data-c-rodape] { width: min(108vw, 1600px); max-width: none; height: auto; flex: none; margin-top: -5%; opacity: 0.95; }
+
+@media (max-width: 960px) { .grade[data-c-rodape] { grid-template-columns: 1fr 1fr; } .marca[data-c-rodape] { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .grade[data-c-rodape] { grid-template-columns: 1fr; } }

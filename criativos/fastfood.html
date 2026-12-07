@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criativos: Fast food (Brasa Burger)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400&family=Newsreader:opsz@6..72&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .brasa {
+    --vermelho: #E2261C;
+    --amarelo: #FFC72C;
+    --creme: #FFF4DE;
+    --carvao: #1C0F0A;
+    background: var(--vermelho);
+    color: var(--creme);
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+  .brasa .marca {
+    position: absolute; top: 52px; left: 72px; z-index: 5;
+    font-family: "Anton", sans-serif; font-size: 50px; line-height: .9; text-transform: uppercase;
+    color: var(--amarelo); transform: rotate(-4deg);
+    background: var(--vermelho); padding: 14px 22px 12px;
+  }
+  .brasa .marca span { display: block; color: var(--creme); font-size: 30px; letter-spacing: 6px; }
+  .brasa .titulo { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .95; }
+  .brasa .amarelo { color: var(--amarelo); }
+  .brasa .texto { font-size: 28px; line-height: 1.35; font-weight: 500; }
+  .brasa .botao {
+    display: inline-block; background: var(--amarelo); color: var(--carvao);
+    font-weight: 800; font-size: 31px; padding: 22px 42px; border-radius: 16px;
+    box-shadow: 0 8px 0 var(--carvao); white-space: nowrap;
+  }
+
+  /* Post 1: smash duplo, mão segurando o burger */
+  #p1 .foto { left: 500px; width: 580px; object-position: 50% 55%; }
+  #p1 .conteudo { position: absolute; left: 72px; top: 230px; width: 390px; }
+  #p1 .titulo { font-size: 150px; color: var(--amarelo); }
+  #p1 .titulo span { color: var(--creme); }
+  #p1 .texto { margin: 30px 0 44px; }
+  #p1 .selo-nexus { right: 56px; }
+
+  /* Post 2: fome de noite */
+  #p2 .foto { object-position: 50% 40%; }
+  #p2 .veu { background: linear-gradient(to top, #1C0F0A 0, rgba(28,15,10,.92) 34%, rgba(28,15,10,0) 64%); }
+  #p2 .conteudo { position: absolute; left: 72px; right: 72px; bottom: 70px; }
+  #p2 .titulo { font-size: 128px; }
+  #p2 .titulo .contorno { color: var(--amarelo); }
+  #p2 .linha { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 26px; }
+  #p2 .texto { width: 520px; color: #F2DCC0; }
+  #p2 .selo-nexus { top: 64px; bottom: auto; }
+
+  /* Post 3: combo da galera */
+  #p3 { background: var(--amarelo); color: var(--carvao); }
+  #p3 .foto { height: 600px; object-position: 50% 50%; }
+  #p3 .painel { position: absolute; left: 0; right: 0; bottom: 0; height: 500px; background: var(--amarelo); padding: 50px 72px 0; }
+  #p3 .faixa { position: absolute; left: -10px; right: -10px; top: 556px; height: 56px; background: var(--vermelho); transform: rotate(-2deg); z-index: 1; }
+  #p3 .titulo { font-size: 120px; color: var(--vermelho); }
+  #p3 .itens { margin: 16px 0 34px; font-size: 32px; font-weight: 800; line-height: 1.35; width: 720px; }
+  #p3 .itens small { display: block; font-size: 25px; font-weight: 500; margin-top: 8px; }
+  #p3 .botao { background: var(--vermelho); color: var(--creme); }
+  #p3 .selo-nexus { top: 566px; bottom: auto; transform: rotate(-2deg); }
+</style>
+</head>
+<body>
+
+<header class="galeria-topo">
+  <h1>Fast food: Brasa Burger</h1>
+  <p>Marca fictícia criada pela Nexus para mostrar o estilo dos criativos. 3 posts, 1080x1080. <a href="index.html">Ver todos os nichos</a></p>
+</header>
+
+<section class="post brasa" id="p1">
+  <img class="foto" src="fotos/fastfood-1.jpg" alt="">
+  <div class="marca">Brasa<span>Burger</span></div>
+  <div class="conteudo">
+    <h2 class="titulo">Smash<br><span>duplo</span></h2>
+    <p class="texto">Duas carnes prensadas na chapa até a borda ficar crocante. Cheddar escorrendo de propósito.</p>
+    <span class="botao">Pedir agora</span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de produto: smash duplo.</p>
+
+<section class="post brasa" id="p2">
+  <img class="foto" src="fotos/fastfood-2.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca">Brasa<span>Burger</span></div>
+  <div class="conteudo">
+    <h2 class="titulo">Fome<br><span class="contorno">depois das 22h?</span></h2>
+    <div class="linha">
+      <p class="texto">A chapa ainda está quente. Peça pelo app ou pelo WhatsApp e receba em casa.</p>
+      <span class="botao">Pedir delivery</span>
+    </div>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de delivery: horário da noite.</p>
+
+<section class="post brasa" id="p3">
+  <img class="foto" src="fotos/fastfood-3.jpg" alt="">
+  <div class="marca">Brasa<span>Burger</span></div>
+  <div class="painel">
+    <h2 class="titulo">Combo da galera</h2>
+    <p class="itens">3 burgers, 2 fritas grandes e refri de 2 litros<small>Pra dividir no jogo, no aniversário ou na sexta sem motivo nenhum.</small></p>
+    <span class="botao">Montar meu combo</span>
+  </div>
+  <div class="faixa"></div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de combo: para dividir.</p>
+
+<script src="base.js"></script>
+</body>
+</html>

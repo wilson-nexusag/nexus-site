@@ -1,0 +1,37 @@
+/* anel-modelos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-anel-modelos.
+   Capa da Início: o logotipo nexusag em tamanho de tela com um anel 3D de modelos de site em volta.
+   Três camadas: metade de trás do anel (cinza), logotipo, metade da frente (colorida).
+   O anel é montado e girado por js/anel.js. Sem JS, aparece só o logotipo.
+   Arranjo novo do logotipo: símbolo à esquerda e "nexusag" inteiro, com o "x" desenhado como letra.
+   As letras vêm de brand/logo/logotipo-colorido-claro.svg, separadas para subirem uma a uma. */
+
+.anel[data-c-anel-modelos] { --centro: 46%; position: absolute; inset: 0; z-index: 0; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.camada[data-c-anel-modelos] { position: absolute; left: 50%; top: var(--centro); width: 0; height: 0; }
+.tras[data-c-anel-modelos] { filter: grayscale(1) brightness(0.5); pointer-events: none; }
+[data-tema='claro'] .tras[data-c-anel-modelos] { filter: grayscale(1) brightness(0.72); }
+.marca[data-c-anel-modelos] {
+  position: absolute; left: 50%; top: var(--centro); width: calc(100% - 2 * clamp(1rem, 2.2vw, 2.5rem)); max-width: none;
+  transform: translate(-50%, -50%); overflow: hidden; pointer-events: none; color: var(--texto); fill: currentColor;
+}
+.ag[data-c-anel-modelos] { fill: var(--lilas); }
+[data-tema='claro'] .ag[data-c-anel-modelos] { fill: var(--roxo); }
+.letra[data-c-anel-modelos] { animation: subir 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(80ms + var(--i) * 60ms) backwards; }
+@keyframes subir { from { transform: translateY(190px); } }
+
+.anel[data-c-anel-modelos] .aro { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.anel[data-c-anel-modelos] .fatia {
+  position: absolute; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  opacity: 0; transition: opacity 0.4s, filter 0.5s;
+}
+.anel[data-c-anel-modelos] .fatia.acesa { opacity: 1; }
+.frente[data-c-anel-modelos] .fatia { cursor: pointer; }
+.frente[data-c-anel-modelos] .fatia.apagada { filter: grayscale(1) brightness(0.45); }
+.anel[data-c-anel-modelos] .fatia img { position: absolute; top: 0; max-width: none; object-fit: cover; object-position: top; pointer-events: none; transition: transform 0.6s var(--ease); }
+.anel[data-c-anel-modelos] .fatia.sob img { transform: scale(1.08); }
+.anel[data-c-anel-modelos].arrastando, .anel[data-c-anel-modelos].arrastando .fatia { cursor: grabbing; }
+
+@media (max-width: 700px) { .anel[data-c-anel-modelos] { --centro: 43%; } }
+@media (prefers-reduced-motion: reduce) {
+  .letra[data-c-anel-modelos] { animation: none; }
+  .anel[data-c-anel-modelos] .fatia, .anel[data-c-anel-modelos] .fatia img { transition: none; }
+}

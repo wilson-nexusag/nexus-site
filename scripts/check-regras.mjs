@@ -1,11 +1,13 @@
 // Verifica as regras de docs/regras-de-conteudo.md no código do site.
-// Roda sozinho antes de todo build (npm run build). Para rodar à parte: npm run check:regras
+// Rode antes de publicar: npm run check:regras (o Cloudflare Pages também roda antes de cada deploy).
 import fs from 'node:fs';
 import path from 'node:path';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
-const PASTAS = ['src', 'public'];
-const EXTENSOES = new Set(['.astro', '.ts', '.js', '.mjs', '.css', '.html', '.md', '.mdx', '.json', '.svg']);
+const PASTAS = ['site'];
+// Código de terceiros, que não escrevemos (a biblioteca de rolagem Lenis)
+const IGNORAR = [path.join('site', 'js', 'vendor')];
+const EXTENSOES = new Set(['.js', '.mjs', '.css', '.html', '.md', '.json', '.svg']);
 
 const fontesProibidas = [
   'Inter', 'Manrope', 'Outfit', 'Plus Jakarta Sans', 'DM Sans', 'Space Grotesk', 'Satoshi', 'General Sans',
@@ -33,6 +35,7 @@ function arquivos(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
+    if (IGNORAR.includes(path.relative(RAIZ, p))) return [];
     if (e.isDirectory()) return arquivos(p);
     return EXTENSOES.has(path.extname(e.name)) ? [p] : [];
   });

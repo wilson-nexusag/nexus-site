@@ -1,0 +1,86 @@
+/* identidade-visual: estilos desta parte do site. Valem só para os elementos com o atributo data-c-identidade-visual.
+   Identidade visual na página de Projetos: um cartão claro por marca, empilhados ao rolar.
+   Em cada cartão: o nome grande, os layouts do kit em etiquetas, três recortes da prancha (logo, paleta e variações),
+   um texto curto e o botão que abre a prancha inteira. A paleta da marca ocupa a coluna da esquerda, no lugar
+   de um número. A página mostra 6 marcas, cada uma num <article class="kit"> de projetos/index.html. */
+
+.cabeca[data-c-identidade-visual] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.cabeca[data-c-identidade-visual] h2 { margin-top: 1rem; max-width: 14ch; }
+.cabeca[data-c-identidade-visual] > p[data-c-identidade-visual] { max-width: 42ch; }
+
+/* Pilha: cada cartão gruda no topo e o seguinte passa por cima */
+.kits[data-c-identidade-visual] { display: grid; gap: 1.25rem; }
+.kit[data-c-identidade-visual] {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.9fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.75rem);
+  border-radius: var(--raio-grande);
+  background: var(--carta);
+  color: var(--carta-texto);
+  box-shadow: 0 -24px 60px -30px rgb(0 0 0 / 0.85);
+}
+
+.kit-lado[data-c-identidade-visual] { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.kit-segmento[data-c-identidade-visual] { font-family: var(--fonte-titulo); font-style: italic; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.1; color: var(--roxo); }
+.kit-paleta[data-c-identidade-visual] { display: flex; gap: 0.4rem; }
+.kit-paleta[data-c-identidade-visual] i[data-c-identidade-visual] { width: clamp(30px, 3vw, 42px); aspect-ratio: 1; border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(30 18 64 / 0.1); }
+
+.kit-corpo[data-c-identidade-visual] { min-width: 0; }
+.kit[data-c-identidade-visual] h3[data-c-identidade-visual] { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); letter-spacing: -0.03em; }
+.kit-tags[data-c-identidade-visual] { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 clamp(1.5rem, 3vw, 2.25rem); padding: 0; list-style: none; }
+.kit-tags[data-c-identidade-visual] li[data-c-identidade-visual] { padding: 0.35em 0.9em; border: 1px solid rgb(30 18 64 / 0.18); border-radius: 8px; font-size: 0.88rem; color: var(--carta-suave); }
+
+.kit-linha[data-c-identidade-visual] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, 1.15fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); align-items: start; }
+
+/* Recorte de uma área da prancha: a imagem inteira é posicionada para mostrar só aquele pedaço */
+.recorte[data-c-identidade-visual] {
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; border: 0; border-radius: 12px;
+  background: #ece9f5; cursor: zoom-in;
+}
+.recorte[data-c-identidade-visual] img[data-c-identidade-visual] {
+  position: absolute; max-width: none; height: auto;
+  width: calc(1500 / var(--l) * 100%);
+  left: calc(var(--x) / var(--l) * -100%);
+  top: calc(var(--y) / (var(--l) * 0.75) * -100%);
+  transform-origin: calc(var(--x) / 15 * 1%) calc(var(--y) / 10 * 1%);
+  transition: transform 0.8s var(--ease);
+}
+.recorte[data-c-identidade-visual]:hover img[data-c-identidade-visual] { transform: scale(1.06); }
+.recorte[data-c-identidade-visual]:focus-visible, .kit-abrir[data-c-identidade-visual]:focus-visible { outline: 2px solid var(--roxo); outline-offset: 4px; }
+
+.kit-texto[data-c-identidade-visual] { display: grid; gap: 1.25rem; align-content: start; }
+.kit-texto[data-c-identidade-visual] p[data-c-identidade-visual] { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--carta-suave); }
+.kit-abrir[data-c-identidade-visual] {
+  display: inline-flex; align-items: center; gap: 0.55rem; justify-self: start; padding: 0; border: 0; background: none;
+  font-weight: 600; color: var(--carta-texto); cursor: pointer;
+}
+.kit-abrir[data-c-identidade-visual] svg { width: 1.1em; height: 1.1em; transform: rotate(-45deg); transition: transform 0.5s var(--ease); }
+.kit-abrir[data-c-identidade-visual]:hover svg { transform: rotate(0deg); }
+
+/* Prancha ampliada */
+.kit-caixa[data-c-identidade-visual] { width: min(1200px, 94vw); max-height: 94vh; padding: 0; border: 0; border-radius: var(--raio-grande); background: var(--superficie); color: var(--texto); overflow: auto; }
+.kit-caixa[data-c-identidade-visual]::backdrop { background: rgb(var(--fundo-rgb) / 0.82); backdrop-filter: blur(6px); }
+.kit-caixa-corpo[data-c-identidade-visual] { display: grid; gap: 1rem; padding: clamp(0.75rem, 2vw, 1.25rem); }
+.kit-caixa[data-c-identidade-visual] img[data-c-identidade-visual] { width: 100%; height: auto; border-radius: 16px; }
+.kit-caixa-base[data-c-identidade-visual] { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0 0.25rem 0.25rem; }
+.kit-caixa-base[data-c-identidade-visual] strong[data-c-identidade-visual] { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); }
+
+@media (max-width: 1100px) {
+  .kit-linha[data-c-identidade-visual] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kit-texto[data-c-identidade-visual] { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .cabeca[data-c-identidade-visual] { grid-template-columns: 1fr; }
+  .kit[data-c-identidade-visual] { grid-template-columns: 1fr; position: relative; top: auto; }
+  .kit-lado[data-c-identidade-visual] { flex-direction: row; align-items: center; }
+}
+@media (max-width: 560px) {
+  .kit-linha[data-c-identidade-visual] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kit-linha[data-c-identidade-visual] .recorte[data-c-identidade-visual]:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recorte[data-c-identidade-visual] img[data-c-identidade-visual], .kit-abrir[data-c-identidade-visual] svg { transition: none; }
+}

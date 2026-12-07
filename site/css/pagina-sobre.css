@@ -1,0 +1,29 @@
+/* pagina-sobre: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-sobre. */
+
+.imagem-topo[data-c-pagina-sobre] .arte { aspect-ratio: 21 / 9; }
+.legenda[data-c-pagina-sobre] { font-size: 0.85rem; color: var(--texto-suave); margin-top: 0.75rem; }
+
+.historia[data-c-pagina-sobre] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); }
+.historia[data-c-pagina-sobre] h2 { max-width: 13ch; }
+.historia-texto[data-c-pagina-sobre] { display: grid; gap: 1.25rem; font-size: 1.12rem; }
+
+.numeros[data-c-pagina-sobre] { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--linha); }
+.numeros[data-c-pagina-sobre] > div[data-c-pagina-sobre] { padding: 2rem 2rem 0 0; display: grid; gap: 0.5rem; }
+.numeros[data-c-pagina-sobre] > div[data-c-pagina-sobre] + div[data-c-pagina-sobre] { padding-left: 2rem; border-left: 1px solid var(--linha); }
+.numeros[data-c-pagina-sobre] strong[data-c-pagina-sobre] { font-family: var(--fonte-titulo); font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--destaque); }
+
+.mvv-topo[data-c-pagina-sobre] { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.mvv-topo[data-c-pagina-sobre] .mvv-simbolo { width: clamp(90px, 14vw, 170px); height: auto; flex: none; }
+.mvv-lista[data-c-pagina-sobre] { display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-top: 1.5px solid var(--texto); }
+.mvv-item[data-c-pagina-sobre] { padding: 2rem 2rem 0 0; }
+.mvv-item[data-c-pagina-sobre] + .mvv-item[data-c-pagina-sobre] { padding-left: 2rem; border-left: 1px solid var(--linha); }
+.mvv-item[data-c-pagina-sobre] h3[data-c-pagina-sobre] { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 1rem; color: var(--destaque); }
+.mvv-item[data-c-pagina-sobre]:first-child p[data-c-pagina-sobre] { font-size: 1.25rem; }
+
+.cabeca[data-c-pagina-sobre] { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.cabeca[data-c-pagina-sobre] h2 { margin-top: 1rem; }
+
+@media (max-width: 800px) {
+  .historia[data-c-pagina-sobre], .mvv-lista[data-c-pagina-sobre], .numeros[data-c-pagina-sobre] { grid-template-columns: 1fr; }
+  .mvv-item[data-c-pagina-sobre] + .mvv-item[data-c-pagina-sobre], .numeros[data-c-pagina-sobre] > div[data-c-pagina-sobre] + div[data-c-pagina-sobre] { padding-left: 0; border-left: 0; border-top: 1px solid var(--linha); margin-top: 2rem; }
+}

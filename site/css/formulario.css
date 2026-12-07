@@ -1,0 +1,34 @@
+/* formulario: estilos desta parte do site. Valem só para os elementos com o atributo data-c-formulario.
+   Formulário de contato. O destino (site.formularioEndpoint) está vazio de propósito:
+   o backend será configurado depois. Enquanto isso, o envio mostra um aviso e não sai da página. */
+
+.formulario[data-c-formulario] { display: grid; gap: 1.75rem; }
+.campo[data-c-formulario] { display: grid; gap: 0.4rem; }
+label[data-c-formulario], legend[data-c-formulario] { font-weight: 600; font-size: 0.95rem; }
+input[type='text'][data-c-formulario], input[type='tel'][data-c-formulario] {
+  background: transparent; border: 0; border-bottom: 1.5px solid var(--linha);
+  padding: 0.7rem 0; font-size: 1.1rem; outline: none; transition: border-color 0.3s; border-radius: 0;
+}
+input[data-c-formulario]::placeholder { color: var(--texto-suave); opacity: 0.7; }
+input[type='text'][data-c-formulario]:focus, input[type='tel'][data-c-formulario]:focus { border-color: var(--destaque); }
+
+fieldset[data-c-formulario] { border: 0; padding: 0; margin: 0; }
+legend[data-c-formulario] { margin-bottom: 0.9rem; }
+.opcoes[data-c-formulario] { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.opcao[data-c-formulario] {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; cursor: pointer;
+  border: 1.5px solid var(--linha); border-radius: var(--raio); font-weight: 500; transition: border-color 0.3s, background-color 0.3s;
+}
+.opcao[data-c-formulario]:hover { border-color: rgb(var(--destaque-rgb) / 0.5); }
+.opcao[data-c-formulario] input[data-c-formulario] { position: absolute; opacity: 0; pointer-events: none; }
+.marca[data-c-formulario] { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--texto-suave); position: relative; transition: background-color 0.3s, border-color 0.3s; }
+.marca[data-c-formulario]::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--fundo); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform 0.3s var(--ease); }
+.opcao[data-c-formulario]:has(input:checked) { border-color: var(--destaque); background: rgb(var(--destaque-rgb) / 0.08); }
+.opcao[data-c-formulario]:has(input:checked) .marca[data-c-formulario] { background: var(--destaque); border-color: var(--destaque); }
+.opcao[data-c-formulario]:has(input:checked) .marca[data-c-formulario]::after { transform: rotate(45deg) scale(1); }
+.opcao[data-c-formulario]:has(input:focus-visible) { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+.enviar[data-c-formulario] { justify-content: center; padding-block: 1.15rem; font-size: 1.05rem; }
+.aviso[data-c-formulario] { min-height: 1.5em; font-size: 0.95rem; color: var(--destaque); }
+
+@media (max-width: 520px) { .opcoes[data-c-formulario] { grid-template-columns: 1fr; } }

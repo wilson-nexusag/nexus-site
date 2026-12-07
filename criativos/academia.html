@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criativos: Academia (Forja)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Chivo:wght@400;600;800&family=Hanken+Grotesk:wght@400&family=Newsreader:opsz@6..72&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .forja {
+    --preto: #111214;
+    --lima: #C8F31D;
+    --osso: #EDEDE6;
+    background: var(--preto);
+    color: var(--osso);
+    font-family: "Chivo", sans-serif;
+  }
+  .forja .marca {
+    position: absolute; top: 56px; right: 64px; z-index: 5;
+    display: flex; align-items: center; gap: 14px;
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 900;
+    font-size: 46px; letter-spacing: 4px; color: var(--osso);
+  }
+  .forja .marca svg { width: 44px; height: 44px; color: var(--lima); }
+  .forja .titulo {
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 900;
+    text-transform: uppercase; line-height: .94; letter-spacing: -1px;
+  }
+  .forja .lima { color: var(--lima); }
+  .forja .texto { font-size: 28px; line-height: 1.35; color: #D6D7CF; }
+  .forja .texto b { color: var(--osso); font-weight: 800; }
+  .forja .botao {
+    display: inline-flex; align-items: center; gap: 18px;
+    background: var(--lima); color: var(--preto);
+    font-weight: 800; font-size: 30px;
+    padding: 24px 38px; border-radius: 10px; white-space: nowrap;
+  }
+  .forja .botao svg { width: 28px; height: 28px; }
+
+  /* Post 1: semana grátis, foto de professor e aluna */
+  #p1 .foto { object-position: 50% 30%; height: 760px; }
+  #p1 .veu { background: linear-gradient(to bottom, rgba(17,18,20,.55) 0, rgba(17,18,20,0) 22%, rgba(17,18,20,0) 46%, #111214 72%); }
+  #p1 .conteudo { position: absolute; left: 72px; right: 72px; bottom: 64px; }
+  #p1 .sobre { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--lima); margin-bottom: 18px; }
+  #p1 .titulo { font-size: 116px; }
+  #p1 .linha { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 30px; }
+  #p1 .texto { width: 470px; }
+  #p1 .selo-nexus { top: 62px; bottom: auto; right: auto; left: 72px; }
+
+  /* Post 2: horário, foto em cima e faixa lima embaixo */
+  #p2 .foto { height: 640px; object-position: 50% 45%; }
+  #p2 .painel { position: absolute; left: 0; right: 0; bottom: 0; height: 470px; background: var(--lima); color: var(--preto); padding: 46px 72px 0; }
+  #p2 .titulo { font-size: 104px; }
+  #p2 .titulo span { -webkit-text-stroke: 3px var(--preto); color: transparent; }
+  #p2 .regua { position: relative; height: 150px; margin-top: 30px; }
+  #p2 .faixa { position: absolute; left: 0; right: 0; top: 30px; height: 18px; background: var(--preto); border-radius: 4px; }
+  #p2 .ponto { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+  #p2 .ponto i { display: block; width: 4px; height: 30px; background: var(--preto); margin: 0 auto 26px; }
+  #p2 .ponto strong { display: block; font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 62px; line-height: 1; }
+  #p2 .ponto small { display: block; font-size: 22px; font-weight: 600; margin-top: 4px; white-space: nowrap; }
+  #p2 .selo-nexus { top: 62px; bottom: auto; right: auto; left: 72px; }
+
+  /* Post 3: desafio 30 dias */
+  #p3 .foto { object-position: 70% 40%; }
+  #p3 .veu { background: linear-gradient(to right, #111214 0, rgba(17,18,20,.92) 38%, rgba(17,18,20,.2) 70%, rgba(17,18,20,0) 100%); }
+  #p3 .conteudo { position: absolute; left: 72px; top: 170px; width: 540px; }
+  #p3 .titulo { font-size: 190px; }
+  #p3 .titulo small { display: block; font-size: 88px; color: var(--osso); }
+  #p3 .grade { display: grid; grid-template-columns: repeat(10, 36px); gap: 8px; margin: 34px 0 10px; }
+  #p3 .grade span { width: 36px; height: 36px; border-radius: 5px; background: rgba(237,237,230,.16); }
+  #p3 .grade span.feito { background: var(--lima); }
+  #p3 .grade span.hoje { background: transparent; border: 3px solid var(--lima); }
+  #p3 .grade-legenda { font-size: 20px; color: #9A9B94; margin-bottom: 30px; }
+  #p3 .texto { margin-bottom: 38px; }
+</style>
+</head>
+<body>
+
+<header class="galeria-topo">
+  <h1>Academia: Forja</h1>
+  <p>Marca fictícia criada pela Nexus para mostrar o estilo dos criativos. 3 posts, 1080x1080. <a href="index.html">Ver todos os nichos</a></p>
+</header>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="forja-simbolo" viewBox="0 0 44 44">
+    <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="6"/>
+    <rect x="8" y="19" width="28" height="6" fill="currentColor"/>
+  </symbol>
+  <symbol id="seta" viewBox="0 0 30 30">
+    <path d="M4 15h20M15 6l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/>
+  </symbol>
+</svg>
+
+<section class="post forja" id="p1">
+  <img class="foto" src="fotos/academia-1.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><svg><use href="#forja-simbolo"/></svg>FORJA</div>
+  <div class="conteudo">
+    <p class="sobre">Para quem vai começar agora</p>
+    <h2 class="titulo">A primeira semana<br><span class="lima">é por nossa conta.</span></h2>
+    <div class="linha">
+      <p class="texto">Sete dias de treino liberado, com <b>avaliação física</b> e professor do seu lado.</p>
+      <span class="botao">Quero minha semana grátis <svg><use href="#seta"/></svg></span>
+    </div>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de oferta: primeira semana grátis.</p>
+
+<section class="post forja" id="p2">
+  <img class="foto" src="fotos/academia-2.jpg" alt="">
+  <div class="marca"><svg><use href="#forja-simbolo"/></svg>FORJA</div>
+  <div class="painel">
+    <h2 class="titulo">Sem desculpa<br><span>de horário.</span></h2>
+    <div class="regua">
+      <div class="faixa"></div>
+      <div class="ponto" style="left:8%"><i></i><strong>5h</strong><small>antes do trabalho</small></div>
+      <div class="ponto" style="left:48%"><i></i><strong>12h</strong><small>no almoço</small></div>
+      <div class="ponto" style="left:88%"><i></i><strong>23h</strong><small>depois do expediente</small></div>
+    </div>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card institucional: horário estendido.</p>
+
+<section class="post forja" id="p3">
+  <img class="foto" src="fotos/academia-3.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><svg><use href="#forja-simbolo"/></svg>FORJA</div>
+  <div class="conteudo">
+    <h2 class="titulo lima">30 dias<small>de desafio</small></h2>
+    <div class="grade">
+      <span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span>
+      <span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="feito"></span><span class="hoje"></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="grade-legenda">Cada quadrado é um dia de treino.</p>
+    <p class="texto">Um mês com meta, professor acompanhando e <b>reavaliação no final</b> para ver a diferença.</p>
+    <span class="botao">Inscrições abertas <svg><use href="#seta"/></svg></span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de campanha: desafio 30 dias.</p>
+
+<script src="base.js"></script>
+</body>
+</html>

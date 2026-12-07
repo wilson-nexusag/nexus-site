@@ -4,8 +4,8 @@ Site da agência **Nexus**. Leia este arquivo e tudo em `docs/` antes de qualque
 
 ## Regras fixas do projeto
 
-1. **O site é 100% estático.** Nada de servidor, banco de dados, rotas de API ou renderização no servidor (SSR).
-   O resultado do build precisa ser só HTML, CSS, JS e assets, pronto para o Cloudflare Pages.
+1. **O site é 100% estático e escrito à mão em HTML, CSS e JS puros.** Nada de framework (Astro, React...), etapa de build,
+   servidor, banco de dados ou rotas de API. A pasta `site/` é publicada como está no Cloudflare Pages.
 2. **O código fica no GitHub** e o deploy é feito pelo Cloudflare Pages a partir do repositório.
 3. **Antes de criar ou editar conteúdo, confira [docs/regras-de-conteudo.md](docs/regras-de-conteudo.md)**: lá está o que o site NUNCA pode ter.
 4. **A identidade visual oficial está em [docs/identidade-visual.md](docs/identidade-visual.md)**. Não invente cores, fontes ou estilos fora dela.
@@ -14,9 +14,13 @@ Site da agência **Nexus**. Leia este arquivo e tudo em `docs/` antes de qualque
 
 ## Stack
 
-- **Astro** (saída estática, sem adapter), sem framework de UI. JS só em `src/scripts/motion.ts`.
-- Conteúdo editável fica em `src/data/*.ts`, não espalhado nas páginas.
-- `npm run build` roda `scripts/check-regras.mjs` antes. Nunca desative essa checagem para o build passar: corrija o conteúdo.
+- **HTML, CSS e JS puros**, sem dependências para instalar. Tudo o que vai ao ar está em `site/`:
+  - `site/index.html`, `site/sobre/index.html`, `site/servicos/index.html`, `site/projetos/index.html`, `site/contato/index.html`, `site/404.html`: as páginas.
+  - `site/css/base.css`: fontes, cores, temas e peças comuns. `site/css/<parte>.css`: estilo de cada parte (cabeçalho, FAQ, formulário...).
+  - `site/js/motion.js`: ponto de entrada do JS (carrega os outros módulos de `site/js/`). `site/js/vendor/lenis.mjs`: biblioteca de rolagem suave.
+- **Escopo do CSS:** cada parte marca os próprios elementos com um atributo `data-c-<parte>` (ex.: `data-c-faq`), e o `<parte>.css` só vale para eles. Ao criar um elemento numa parte, copie o atributo dela; ao criar uma regra, inclua o atributo no seletor. Página que usa uma parte precisa do `<link>` do CSS dela no `<head>`.
+- **Blocos repetidos:** cabeçalho, rodapé e o `<head>` estão copiados em todas as páginas; o formulário, em Início, Serviços e Contato. Ao mudar um deles, mude em todas as cópias.
+- Rode `npm run check:regras` antes de publicar (o Cloudflare também roda). Nunca desative essa checagem: corrija o conteúdo.
 - Textos atuais são **provisórios**. Fatos (números, clientes, contatos) ficam como `[preencher]`/`[00]`.
 
 ## Documentação

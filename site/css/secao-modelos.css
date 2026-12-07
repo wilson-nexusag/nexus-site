@@ -1,0 +1,9 @@
+/* secao-modelos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-secao-modelos.
+   Seção "Criação e desenvolvimento": título + roda de modelos presa na tela. Usada na Início e em Serviços. */
+
+/* a roda já respira dentro do próprio trilho: sem o espaço de baixo da seção */
+.modelos[data-c-secao-modelos] { padding-bottom: 0; }
+.cabeca[data-c-secao-modelos] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; }
+.cabeca[data-c-secao-modelos] h2 { margin-top: 1rem; max-width: 14ch; }
+.cabeca[data-c-secao-modelos] > p[data-c-secao-modelos] { max-width: 42ch; }
+@media (max-width: 900px) { .cabeca[data-c-secao-modelos] { grid-template-columns: 1fr; } }

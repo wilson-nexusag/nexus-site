@@ -1,0 +1,9 @@
+/* topo-pagina: estilos desta parte do site. Valem só para os elementos com o atributo data-c-topo-pagina.
+   Topo das páginas internas: luz animada mais discreta, título grande revelado por palavras. */
+
+.topo[data-c-topo-pagina] { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(10rem, 20vw, 15rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+.topo[data-c-topo-pagina]::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 50%, var(--fundo)), linear-gradient(90deg, rgb(var(--fundo-rgb) / 0.6), transparent 70%); }
+.topo[data-c-topo-pagina] > .container[data-c-topo-pagina] { position: relative; z-index: 1; }
+.apoio[data-c-topo-pagina] { margin-bottom: 1.5rem; }
+.topo[data-c-topo-pagina] h1 { max-width: 14ch; }
+.texto[data-c-topo-pagina] { max-width: 52ch; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); margin-top: 2rem; color: rgb(var(--tinta-rgb) / 0.78); }

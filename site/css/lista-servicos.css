@@ -1,0 +1,61 @@
+/* lista-servicos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-lista-servicos.
+   Lista de serviços em linhas de tipografia grande. No desktop, uma prévia visual
+   acompanha o cursor (padrão da referência Crevix). No modo "completo", cada linha abre detalhes. */
+
+.lista[data-c-lista-servicos] { border-top: 1px solid var(--linha); position: relative; }
+.linha[data-c-lista-servicos] { display: block; border-bottom: 1px solid var(--linha); position: relative; isolation: isolate; }
+.linha[data-c-lista-servicos] > summary[data-c-lista-servicos], a.linha[data-c-lista-servicos] {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; align-items: center; gap: 2rem;
+  padding-block: clamp(1.5rem, 3vw, 2.4rem); cursor: pointer; list-style: none;
+}
+summary[data-c-lista-servicos]::-webkit-details-marker { display: none; }
+h3[data-c-lista-servicos] {
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem); letter-spacing: -0.03em;
+  transition: transform 0.7s var(--ease), color 0.4s;
+}
+.linha[data-c-lista-servicos]:hover h3[data-c-lista-servicos], .linha[open][data-c-lista-servicos] h3[data-c-lista-servicos] { transform: translateX(16px); color: var(--destaque); font-style: italic; }
+.linha[data-c-lista-servicos]::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(138 92 255 / 0.12), transparent 70%);
+  opacity: 0; transition: opacity 0.6s;
+}
+.linha[data-c-lista-servicos]:hover::before { opacity: 1; }
+.sub[data-c-lista-servicos] { max-width: 36ch; }
+
+.ir[data-c-lista-servicos] { width: 56px; height: 56px; display: grid; place-items: center; border: 1.5px solid var(--linha); border-radius: 50%; transition: background-color 0.4s, border-color 0.4s, transform 0.6s var(--ease); }
+.ir[data-c-lista-servicos] svg { width: 22px; height: 22px; }
+.linha[data-c-lista-servicos]:hover .ir[data-c-lista-servicos] { background: var(--cor); border-color: var(--cor); color: var(--navy); transform: rotate(-45deg); }
+
+.abre[data-c-lista-servicos] { width: 40px; height: 40px; position: relative; }
+.abre[data-c-lista-servicos]::before, .abre[data-c-lista-servicos]::after { content: ''; position: absolute; inset: 50% 8px auto; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.5s var(--ease); }
+.abre[data-c-lista-servicos]::after { transform: rotate(90deg); }
+.linha[open][data-c-lista-servicos] .abre[data-c-lista-servicos]::after { transform: rotate(0); }
+
+.detalhe[data-c-lista-servicos] {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem;
+  padding-bottom: 2.5rem; color: var(--texto-suave);
+}
+.detalhe[data-c-lista-servicos] p[data-c-lista-servicos] { max-width: 46ch; font-size: 1.1rem; color: var(--texto); }
+.detalhe[data-c-lista-servicos] ul[data-c-lista-servicos] { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+.detalhe[data-c-lista-servicos] li[data-c-lista-servicos] { display: flex; gap: 0.75rem; align-items: baseline; }
+.detalhe[data-c-lista-servicos] li[data-c-lista-servicos]::before { content: ''; flex: none; width: 8px; height: 8px; transform: rotate(45deg) translateY(-1px); background: var(--cor); border-radius: 1px; }
+
+/* Prévia flutuante: posicionada pelo js/motion.js via --mx/--my */
+.previa[data-c-lista-servicos] {
+  position: fixed; left: 0; top: 0; width: 340px; pointer-events: none; z-index: 5;
+  transform: translate(calc(var(--mx, -999px) - 50%), calc(var(--my, -999px) - 50%)) scale(0.6) rotate(-6deg);
+  opacity: 0; transition: opacity 0.35s, transform 0.6s var(--ease);
+}
+/* A prévia mostra a imagem inteira, na proporção dela (site 16:10, prancha 3:2, criativo 1:1) */
+.previa[data-c-lista-servicos] .arte { aspect-ratio: auto; box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55); }
+.previa[data-c-lista-servicos] .arte img { display: block; height: auto; }
+.linha[data-c-lista-servicos].ativo .previa[data-c-lista-servicos] { opacity: 1; transform: translate(calc(var(--mx) - 50%), calc(var(--my) - 50%)) scale(1) rotate(-3deg); }
+.completo[data-c-lista-servicos] .linha[open][data-c-lista-servicos] .previa[data-c-lista-servicos] { opacity: 0; }
+
+@media (hover: none), (max-width: 900px) {
+  .previa[data-c-lista-servicos] { display: none; }
+  .linha[data-c-lista-servicos] > summary[data-c-lista-servicos], a.linha[data-c-lista-servicos] { grid-template-columns: 1fr auto; gap: 0.5rem 1rem; }
+  .sub[data-c-lista-servicos] { grid-column: 1; grid-row: 2; }
+  .ir[data-c-lista-servicos], .abre[data-c-lista-servicos] { grid-column: 2; grid-row: 1 / span 2; }
+  .detalhe[data-c-lista-servicos] { grid-template-columns: 1fr; }
+}

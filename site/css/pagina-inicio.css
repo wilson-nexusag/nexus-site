@@ -1,0 +1,48 @@
+/* pagina-inicio: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-inicio. */
+
+/* Capa: logotipo com o anel de modelos (css/anel-modelos.css) e uma linha de texto na base */
+.capa[data-c-pagina-inicio] { position: relative; isolation: isolate; height: 100svh; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: var(--fundo); }
+.capa-base[data-c-pagina-inicio] {
+  position: relative; z-index: 1; width: 100%; padding: 0 clamp(1rem, 2.2vw, 2.5rem) clamp(1.25rem, 3.5vh, 2.25rem); pointer-events: none;
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem;
+}
+.capa-base[data-c-pagina-inicio] a { pointer-events: auto; }
+.capa[data-c-pagina-inicio] h1 { max-width: 22ch; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em; }
+.capa-lado[data-c-pagina-inicio] { justify-self: end; max-width: 30ch; display: grid; justify-items: end; gap: 0.5rem; text-align: right; line-height: 1.35; color: rgb(var(--tinta-rgb) / 0.85); }
+
+/* rente à base da tela o data-revelar não dispara: entrada só em CSS */
+.capa-lado[data-c-pagina-inicio] { animation: surgir 1.1s var(--ease) var(--atraso) backwards; }
+@keyframes surgir { from { opacity: 0; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) { .capa-lado[data-c-pagina-inicio] { animation: none; } }
+
+/* Sobre */
+.sobre-topo[data-c-pagina-inicio] { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.sobre-lado[data-c-pagina-inicio] { display: grid; gap: 1.5rem; align-content: start; }
+.sobre-simbolo[data-c-pagina-inicio] { width: min(100%, 420px); margin-inline: auto; }
+.sobre-topo[data-c-pagina-inicio] h2 { max-width: 18ch; }
+.sobre-texto[data-c-pagina-inicio] { max-width: 52ch; font-size: 1.12rem; margin: 1.75rem 0 1.5rem; }
+
+/* Cabeça de seção */
+.cabeca[data-c-pagina-inicio] { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.cabeca[data-c-pagina-inicio] h2 { max-width: 15ch; margin-top: 1rem; }
+.cabeca-texto[data-c-pagina-inicio] { max-width: 38ch; }
+.projetos-lado[data-c-pagina-inicio] { display: grid; justify-items: start; gap: 1.25rem; max-width: 36ch; }
+.projetos[data-c-pagina-inicio] { overflow: hidden; }
+
+
+/* Contato */
+.contato-grade[data-c-pagina-inicio] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.contato-texto[data-c-pagina-inicio] { position: sticky; top: 130px; display: grid; gap: 1.5rem; }
+.contato-texto[data-c-pagina-inicio] p.suave[data-c-pagina-inicio] { max-width: 42ch; font-size: 1.1rem; }
+.contato-form[data-c-pagina-inicio] {
+  background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha);
+  border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); backdrop-filter: blur(10px);
+}
+
+@media (max-width: 900px) {
+  .sobre-topo[data-c-pagina-inicio], .contato-grade[data-c-pagina-inicio] { grid-template-columns: 1fr; }
+  .sobre-simbolo[data-c-pagina-inicio] { width: min(100%, 300px); }
+  .contato-texto[data-c-pagina-inicio] { position: static; }
+  .capa-base[data-c-pagina-inicio] { grid-template-columns: 1fr; gap: 1.1rem; }
+  .capa-lado[data-c-pagina-inicio] { display: none; }
+}

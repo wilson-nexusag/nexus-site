@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criativos: Barbearia (Corte Fino)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;600;800&family=Hanken+Grotesk:wght@400&family=Newsreader:opsz@6..72&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .fino {
+    --preto: #0E0D0C;
+    --latao: #C9A15B;
+    --creme: #EFE6D2;
+    --vermelho: #A3322A;
+    --azul: #24395C;
+    background: var(--preto);
+    color: var(--creme);
+    font-family: "Archivo", sans-serif;
+  }
+  .fino .marca {
+    position: absolute; top: 56px; left: 72px; z-index: 5;
+    text-align: center; line-height: 1;
+    border: 3px solid var(--latao); padding: 14px 22px 12px;
+    background: rgba(14,13,12,.55);
+  }
+  .fino .marca strong { display: block; font-family: "Alfa Slab One", serif; font-weight: 400; font-size: 34px; color: var(--creme); letter-spacing: 1px; }
+  .fino .marca small { display: block; font-size: 14px; font-weight: 600; letter-spacing: 6px; text-transform: uppercase; color: var(--latao); margin-top: 6px; }
+  .fino .titulo { font-family: "Alfa Slab One", serif; font-weight: 400; line-height: 1.02; text-transform: uppercase; }
+  .fino .latao { color: var(--latao); }
+  .fino .texto { font-size: 28px; line-height: 1.4; color: #D8CFBB; }
+  .fino .botao {
+    display: inline-block; background: var(--latao); color: var(--preto);
+    font-weight: 800; font-size: 28px; padding: 24px 40px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  /* faixa de poste de barbeiro na borda direita */
+  .fino .poste {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 34px; z-index: 2;
+    background: repeating-linear-gradient(-35deg, var(--creme) 0 22px, var(--vermelho) 22px 44px, var(--creme) 44px 66px, var(--azul) 66px 88px);
+    border-left: 5px solid var(--latao);
+  }
+  .fino .selo-nexus { right: 72px; }
+
+  /* Post 1: combo corte e barba */
+  #p1 .foto { object-position: 62% 30%; }
+  #p1 .veu { background: linear-gradient(to right, rgba(14,13,12,.96) 0, rgba(14,13,12,.85) 34%, rgba(14,13,12,0) 66%); }
+  #p1 .conteudo { position: absolute; left: 72px; top: 250px; width: 560px; }
+  #p1 .titulo { font-size: 96px; }
+  #p1 .texto { margin: 30px 0 42px; width: 470px; }
+
+  /* Post 2: horário marcado */
+  #p2 .foto { height: 620px; object-position: 50% 35%; }
+  #p2 .painel { position: absolute; left: 0; right: 34px; bottom: 0; height: 460px; background: var(--creme); color: var(--preto); padding: 60px 72px 0; }
+  #p2 .titulo { font-size: 72px; }
+  #p2 .titulo span { color: var(--vermelho); }
+  #p2 .painel .texto { color: #4A443A; margin-top: 22px; width: 740px; }
+  #p2 .selo-nexus { top: 62px; bottom: auto; }
+
+  /* Post 3: barba */
+  #p3 .foto { object-position: 72% 30%; }
+  #p3 .veu { background: linear-gradient(to right, rgba(14,13,12,.97) 0, rgba(14,13,12,.88) 36%, rgba(14,13,12,0) 68%); }
+  #p3 .conteudo { position: absolute; left: 72px; top: 260px; width: 560px; }
+  #p3 .titulo { font-size: 108px; }
+  #p3 .lista { margin: 34px 0 44px; font-size: 27px; line-height: 1.75; color: #D8CFBB; }
+  #p3 .lista span { color: var(--latao); font-weight: 800; }
+</style>
+</head>
+<body>
+
+<header class="galeria-topo">
+  <h1>Barbearia: Corte Fino</h1>
+  <p>Marca fictícia criada pela Nexus para mostrar o estilo dos criativos. 3 posts, 1080x1080. <a href="index.html">Ver todos os nichos</a></p>
+</header>
+
+<section class="post fino" id="p1">
+  <img class="foto" src="fotos/barbearia-1.jpg" alt="">
+  <div class="veu"></div>
+  <div class="poste"></div>
+  <div class="marca"><strong>CORTE FINO</strong><small>Barbearia</small></div>
+  <div class="conteudo">
+    <h2 class="titulo">Corte<br><span class="latao">+ barba</span><br>no mesmo<br>horário.</h2>
+    <p class="texto">Entra com pressa, sai alinhado. Uma cadeira só, do pezinho ao bigode.</p>
+    <span class="botao">Agendar pelo WhatsApp</span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de combo: corte e barba.</p>
+
+<section class="post fino" id="p2">
+  <img class="foto" src="fotos/barbearia-2.jpg" alt="">
+  <div class="poste"></div>
+  <div class="marca"><strong>CORTE FINO</strong><small>Barbearia</small></div>
+  <div class="painel">
+    <h2 class="titulo">Horário marcado<br><span>é horário cumprido.</span></h2>
+    <p class="texto">Sem fila e sem chá de cadeira. Você escolhe a hora no WhatsApp e a cadeira já está te esperando.</p>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card institucional: atendimento com hora marcada.</p>
+
+<section class="post fino" id="p3">
+  <img class="foto" src="fotos/barbearia-3.jpg" alt="">
+  <div class="veu"></div>
+  <div class="poste"></div>
+  <div class="marca"><strong>CORTE FINO</strong><small>Barbearia</small></div>
+  <div class="conteudo">
+    <h2 class="titulo">Barba<br>de <span class="latao">respeito.</span></h2>
+    <p class="lista"><span>Toalha quente</span> para abrir os poros<br><span>Navalha</span> para acabamento limpo<br><span>Balm</span> para não arder depois</p>
+    <span class="botao">Quero agendar</span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de serviço: barba com toalha quente.</p>
+
+<script src="base.js"></script>
+</body>
+</html>

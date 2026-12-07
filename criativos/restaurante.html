@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criativos: Restaurante (Casa Ipê)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&family=Red+Hat+Display:wght@400;500;700&family=Hanken+Grotesk:wght@400&family=Newsreader:opsz@6..72&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  .ipe {
+    --verde: #1F3B2D;
+    --terra: #C4622D;
+    --creme: #F3E9D7;
+    --ipe: #F2B705;
+    background: var(--verde);
+    color: var(--creme);
+    font-family: "Red Hat Display", sans-serif;
+  }
+  .ipe .marca { position: absolute; top: 56px; left: 72px; z-index: 5; display: flex; align-items: center; gap: 16px; }
+  .ipe .marca svg { width: 52px; height: 52px; color: var(--ipe); }
+  .ipe .marca strong { display: block; font-family: "Literata", serif; font-weight: 700; font-size: 40px; line-height: 1; }
+  .ipe .marca small { display: block; font-size: 16px; letter-spacing: 5px; text-transform: uppercase; color: var(--ipe); margin-top: 6px; }
+  .ipe .titulo { font-family: "Literata", serif; font-weight: 500; line-height: 1.02; letter-spacing: -1px; }
+  .ipe .titulo em { color: var(--ipe); }
+  .ipe .texto { font-size: 28px; line-height: 1.4; color: #E8DECB; }
+  .ipe .botao { display: inline-block; background: var(--terra); color: var(--creme); font-weight: 700; font-size: 29px; padding: 24px 40px; border-radius: 8px; white-space: nowrap; }
+  .ipe .hora { font-size: 25px; font-weight: 700; color: var(--ipe); letter-spacing: 1px; margin-bottom: 16px; }
+
+  /* Post 1: almoço executivo */
+  #p1 .foto { object-position: 50% 40%; }
+  #p1 .veu { background: linear-gradient(to top, #1F3B2D 0, rgba(31,59,45,.94) 38%, rgba(31,59,45,0) 66%), linear-gradient(to bottom, rgba(31,59,45,.6) 0, rgba(31,59,45,0) 20%); }
+  #p1 .conteudo { position: absolute; left: 72px; right: 72px; bottom: 64px; }
+  #p1 .titulo { font-size: 104px; }
+  #p1 .linha { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 22px; }
+  #p1 .etapas { font-size: 28px; line-height: 1.55; }
+  #p1 .etapas span { color: var(--ipe); font-family: "Literata", serif; font-style: italic; }
+  #p1 .selo-nexus { top: 64px; bottom: auto; }
+
+  /* Post 2: sábado em família */
+  #p2 { background: var(--terra); }
+  #p2 .foto { top: 480px; height: 600px; object-position: 50% 50%; }
+  #p2 .marca small { color: var(--creme); }
+  #p2 .conteudo { position: absolute; left: 72px; right: 72px; top: 150px; }
+  #p2 .dia { font-size: 26px; font-weight: 700; letter-spacing: 8px; text-transform: uppercase; color: var(--verde); }
+  #p2 .titulo { font-size: 96px; margin-top: 8px; }
+  #p2 .titulo em { color: var(--verde); }
+  #p2 .texto { color: #FCEBD8; margin-top: 14px; width: 820px; font-size: 26px; }
+  #p2 .selo-nexus { top: 64px; bottom: auto; }
+
+  /* Post 3: jantar a dois */
+  #p3 .foto { object-position: 60% 50%; }
+  #p3 .veu { background: linear-gradient(to right, rgba(20,38,29,.96) 0, rgba(20,38,29,.86) 36%, rgba(20,38,29,0) 70%); }
+  #p3 .conteudo { position: absolute; left: 72px; top: 260px; width: 560px; }
+  #p3 .titulo { font-size: 104px; }
+  #p3 .texto { margin: 30px 0 44px; width: 480px; }
+</style>
+</head>
+<body>
+
+<header class="galeria-topo">
+  <h1>Restaurante: Casa Ipê</h1>
+  <p>Marca fictícia criada pela Nexus para mostrar o estilo dos criativos. 3 posts, 1080x1080. <a href="index.html">Ver todos os nichos</a></p>
+</header>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="flor-ipe" viewBox="0 0 52 52">
+    <g fill="currentColor">
+      <ellipse cx="26" cy="13" rx="8" ry="12"/>
+      <ellipse cx="26" cy="13" rx="8" ry="12" transform="rotate(72 26 26)"/>
+      <ellipse cx="26" cy="13" rx="8" ry="12" transform="rotate(144 26 26)"/>
+      <ellipse cx="26" cy="13" rx="8" ry="12" transform="rotate(216 26 26)"/>
+      <ellipse cx="26" cy="13" rx="8" ry="12" transform="rotate(288 26 26)"/>
+    </g>
+    <circle cx="26" cy="26" r="5" fill="#1F3B2D"/>
+  </symbol>
+</svg>
+
+<section class="post ipe" id="p1">
+  <img class="foto" src="fotos/restaurante-1.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><svg><use href="#flor-ipe"/></svg><div><strong>Casa Ipê</strong><small>Cozinha brasileira</small></div></div>
+  <div class="conteudo">
+    <p class="hora">De segunda a sexta, das 11h30 às 15h</p>
+    <h2 class="titulo">Almoço <em>executivo</em></h2>
+    <div class="linha">
+      <p class="etapas"><span>entrada,</span> prato do dia<br><span>e</span> sobremesa da casa</p>
+      <span class="botao">Ver o cardápio</span>
+    </div>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de rotina: almoço executivo.</p>
+
+<section class="post ipe" id="p2">
+  <img class="foto" src="fotos/restaurante-2.jpg" alt="">
+  <div class="marca"><svg><use href="#flor-ipe"/></svg><div><strong>Casa Ipê</strong><small>Cozinha brasileira</small></div></div>
+  <div class="conteudo">
+    <p class="dia">Todo sábado</p>
+    <h2 class="titulo">Mesa cheia,<br><em>sem pressa.</em></h2>
+    <p class="texto">Feijoada completa, mesa grande para a família e a turma. Chegue cedo.</p>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de evento: sábado de feijoada.</p>
+
+<section class="post ipe" id="p3">
+  <img class="foto" src="fotos/restaurante-3.jpg" alt="">
+  <div class="veu"></div>
+  <div class="marca"><svg><use href="#flor-ipe"/></svg><div><strong>Casa Ipê</strong><small>Cozinha brasileira</small></div></div>
+  <div class="conteudo">
+    <h2 class="titulo">Uma mesa a dois, <em>à luz de vela.</em></h2>
+    <p class="texto">Jantar na varanda de quinta a sábado. As mesas são poucas: reserve antes.</p>
+    <span class="botao">Reservar mesa</span>
+  </div>
+  <span class="selo-nexus"><img src="../brand/logo/logotipo-colorido-claro.svg" alt="nexusag"></span>
+</section>
+<p class="legenda">Card de reserva: jantar a dois.</p>
+
+<script src="base.js"></script>
+</body>
+</html>

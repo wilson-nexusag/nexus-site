@@ -1,0 +1,51 @@
+/* linha-do-tempo: estilos desta parte do site. Valem só para os elementos com o atributo data-c-linha-do-tempo.
+   Processo como linha do tempo que serpenteia de um lado ao outro. A curva é desenhada em SVG
+   ligando os nós das etapas (que alternam de lado), se preenche com a rolagem e acende cada
+   etapa quando o brilho passa por ela. Sem JS ou com movimento reduzido, tudo aparece aceso. */
+
+.linha-grade[data-c-linha-do-tempo] { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.linha-cabeca[data-c-linha-do-tempo] { position: sticky; top: 130px; display: grid; gap: 1.5rem; }
+.linha-cabeca[data-c-linha-do-tempo] h2 { max-width: 12ch; }
+.linha-cabeca[data-c-linha-do-tempo] p.suave[data-c-linha-do-tempo] { max-width: 36ch; font-size: 1.1rem; }
+
+.linha[data-c-linha-do-tempo] { --no: 22px; --desvio: clamp(3rem, 16vw, 15rem); position: relative; padding-block: 2.5rem; }
+
+/* Curva */
+.trilho[data-c-linha-do-tempo] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trilho[data-c-linha-do-tempo] path[data-c-linha-do-tempo] { fill: none; stroke-linecap: round; }
+.base[data-c-linha-do-tempo] { stroke: rgb(var(--tinta-rgb) / 0.1); stroke-width: 2; stroke-dasharray: 2 7; }
+.cheio[data-c-linha-do-tempo] { stroke-width: 2.5; }
+.brilho[data-c-linha-do-tempo] { stroke-width: 10; opacity: 0.35; filter: blur(6px); }
+.linha[data-c-linha-do-tempo]:not(.animada):not(.completa) .trilho[data-c-linha-do-tempo] { display: none; } /* sem JS não há curva */
+.cometa[data-c-linha-do-tempo] {
+  position: absolute; left: 0; top: 0; z-index: 2; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--laranja); opacity: 0; pointer-events: none; transition: opacity 0.4s;
+  box-shadow: 0 0 0 5px rgb(255 138 61 / 0.25), 0 0 26px 8px rgb(255 138 61 / 0.7);
+}
+
+/* Etapas alternando de lado */
+ol[data-c-linha-do-tempo] { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(4rem, 10vh, 7rem); }
+.etapa[data-c-linha-do-tempo] { position: relative; display: grid; grid-template-columns: var(--no) minmax(0, 1fr); gap: clamp(1.1rem, 2.5vw, 2rem); align-items: start; max-width: 32rem; }
+.etapa[data-c-linha-do-tempo]:nth-child(even) { margin-left: var(--desvio); }
+.no[data-c-linha-do-tempo] {
+  width: var(--no); height: var(--no); margin-top: 0.55em; border-radius: 50%; position: relative; z-index: 1;
+  border: 1.5px solid rgb(var(--tinta-rgb) / 0.22); background: var(--fundo);
+  transition: border-color 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.no[data-c-linha-do-tempo]::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--destaque); transform: scale(0); transition: transform 0.6s var(--ease); }
+
+h3[data-c-linha-do-tempo] { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.4rem); color: rgb(var(--tinta-rgb) / 0.28); transition: color 0.7s var(--ease); }
+.etapa-corpo[data-c-linha-do-tempo] p[data-c-linha-do-tempo] { max-width: 36ch; margin-top: 0.85rem; font-size: 1.08rem; color: var(--texto-suave); opacity: 0.35; transform: translateY(10px); transition: opacity 0.7s var(--ease), transform 0.8s var(--ease); }
+
+/* Acesa pelo brilho (ou tudo acesa sem JS / movimento reduzido) */
+.linha[data-c-linha-do-tempo]:not(.animada) .no[data-c-linha-do-tempo], .etapa[data-c-linha-do-tempo].acesa .no[data-c-linha-do-tempo] { border-color: var(--destaque); box-shadow: 0 0 0 6px rgb(var(--destaque-rgb) / 0.14), 0 0 24px rgb(var(--destaque-rgb) / 0.5); }
+.linha[data-c-linha-do-tempo]:not(.animada) .no[data-c-linha-do-tempo]::after, .etapa[data-c-linha-do-tempo].acesa .no[data-c-linha-do-tempo]::after { transform: scale(1); }
+.linha[data-c-linha-do-tempo]:not(.animada) h3[data-c-linha-do-tempo] { color: var(--texto); }
+.etapa[data-c-linha-do-tempo].acesa h3[data-c-linha-do-tempo] { font-style: italic; color: var(--destaque); }
+.linha[data-c-linha-do-tempo]:not(.animada) .etapa-corpo[data-c-linha-do-tempo] p[data-c-linha-do-tempo], .etapa[data-c-linha-do-tempo].acesa .etapa-corpo[data-c-linha-do-tempo] p[data-c-linha-do-tempo] { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .linha-grade[data-c-linha-do-tempo] { grid-template-columns: 1fr; }
+  .linha-cabeca[data-c-linha-do-tempo] { position: static; }
+  .linha[data-c-linha-do-tempo] { --desvio: clamp(2rem, 14vw, 6rem); }
+}
