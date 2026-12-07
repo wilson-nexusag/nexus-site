@@ -1,6 +1,6 @@
 /* vitrine-modelos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-vitrine-modelos.
    Vitrine de modelos da Início: duas faixas de capas que passam devagar, a de cima para a esquerda e a de baixo para
-   a direita. Cada capa abre o segmento no portfólio de modelos, com o nome do modelo e o nicho embaixo.
+   a direita. Cada capa abre a página do projeto (/projetos/<nicho>/), com o nome do modelo e o nicho embaixo.
    Só CSS: cada faixa repete a lista duas vezes e anda metade da própria largura, então o laço não tem emenda.
    Com o mouse em cima, a faixa para. Com "reduzir movimento", as faixas ficam paradas e rolam para o lado. */
 

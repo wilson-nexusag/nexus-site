@@ -38,8 +38,19 @@ Referência: Crevix `/project`.
 - **Capa** com o rastro de criativos que segue o mouse (`site/js/trilha.js`, `site/css/trilha-criativos.css`).
 - **Identidade visual:** um cartão claro por marca, empilhados ao rolar, com nome, layouts do kit, três recortes da prancha e o botão que amplia a prancha inteira (`site/css/identidade-visual.css`, pranchas em `site/identidade/`). As marcas são fictícias, modelos de portfólio; a página mostra 6, cada uma num `<article class="kit">` de `site/projetos/index.html`.
 - **Criativos:** túnel 3D em tela cheia; a rolagem atravessa o túnel e os criativos da Início passam em volta do nome da seção (`site/css/tunel-criativos.css`, `site/js/tunel.js`). O túnel só segura a rolagem quando ocupa a maior parte da tela e se encaixa nela; nas pontas a página segue.
-- **Criação e desenvolvimento:** a mesma vitrine de sites da Início (`site/css/vitrine-modelos.css`).
+- **Criação e desenvolvimento:** a mesma vitrine de sites da Início (`site/css/vitrine-modelos.css`). Cada capa abre a página do projeto.
 - Exibição criativa: nada de grade genérica de cards.
+
+### Página de cada site (`/projetos/<nicho>/`)
+Uma página por site da vitrine (13), no molde de estudo de caso de rovellestudio.framer.website/work/holla-brand-design. Estilo em `site/css/pagina-projeto.css`.
+- **Topo:** link "Todos os projetos", nicho, nome do site grande, resumo e a ficha (Segmento, Projeto, Destaques e o link do modelo).
+- **Capa:** a tela de abertura do site, que cresce até a largura toda ao rolar (`data-escala`).
+- **Visão geral:** título e dois parágrafos sobre o que o site faz.
+- **Galeria:** uma tela do computador grande, duas lado a lado, três telas de celular num painel e mais uma tela grande. Parallax leve (`data-parallax-y`).
+- **O que o site tem:** as seções do site em lista corrida, com os botões "Abrir o site" (o modelo no portfolio-modelos.web.app) e "Quero um site assim".
+- **Mais projetos:** os dois próximos sites da lista (o último volta para o primeiro).
+
+As imagens ficam na pasta de cada página (`capa.webp`, `tela-1..4.webp`, `celular-1..3.webp`) e são capturas do modelo premium de cada nicho. Os textos são provisórios e descrevem só o que o modelo realmente tem. Ao mudar o cabeçalho ou o rodapé, mude também nessas 13 páginas.
 
 ## Contato
 Formulário com os campos:
@@ -69,6 +80,7 @@ O destino fica vazio por enquanto: o backend será configurado depois (ver [depl
 | Letreiro rolante | Kontra (logos) | `site/css/letreiro.css`, com o "X" do símbolo como separador |
 | Faixa horizontal arrastável | Kontra (processo) | `site/css/processo.css` |
 | Cartões empilhados ao rolar | Crevix `/project` | `site/css/identidade-visual.css` |
+| Estudo de caso de cada site (ficha, capa que cresce, galeria, próximos projetos) | Rovelle `/work/holla-brand-design` | `site/css/pagina-projeto.css` |
 | Mosaico com filtro por categoria | Crevix `/project` | fora do site atual |
 | FAQ em acordeão | Crevix e Kontra | `site/css/faq.css` (sem numeração) |
 | Roda de modelos (anel que vira tambor ao rolar) | Works Wheel (ProfitizeBuild), portado de React | `site/css/roda-modelos.css`, `site/js/roda.js` (fora do site atual: saiu da página Serviços) |
