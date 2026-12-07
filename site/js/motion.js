@@ -9,6 +9,7 @@ import { iniciarTrilhaCriativos } from "./trilha.js";
 import { iniciarTunel } from "./tunel.js";
 import { iniciarIdentidade } from "./identidade.js";
 import { iniciarHelices } from "./helice.js";
+import { iniciarEtapas } from "./etapas.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -42,6 +43,8 @@ iniciarTunel(lenis, reduzido);
 iniciarIdentidade(lenis);
 /* Serviços: hélice 3D de criativos do Instagram, girada pela rolagem */
 iniciarHelices(lenis, reduzido, podeHover);
+/* Serviços: "Como trabalhamos" monta o símbolo da Nexus com a rolagem */
+iniciarEtapas(lenis, reduzido);
 /* Seção Impacto: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */

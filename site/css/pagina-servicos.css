@@ -3,7 +3,7 @@
 .cabeca[data-c-pagina-servicos] { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .cabeca[data-c-pagina-servicos] h2 { margin-top: 1rem; max-width: 14ch; }
 .cabeca[data-c-pagina-servicos] > p[data-c-pagina-servicos] { max-width: 42ch; }
-.secao-processo[data-c-pagina-servicos] { background: linear-gradient(180deg, transparent, rgb(109 61 242 / 0.07) 50%, transparent); }
+.secao-processo[data-c-pagina-servicos] { padding-block: 0; background: linear-gradient(180deg, transparent, rgb(109 61 242 / 0.07) 50%, transparent); }
 
 .faq-cabeca[data-c-pagina-servicos] { text-align: center; display: grid; justify-items: center; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .faq-cabeca[data-c-pagina-servicos] h2 { max-width: 16ch; }

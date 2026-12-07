@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
     <link rel="stylesheet" href="/css/rodape.css">
-    <link rel="stylesheet" href="/css/processo.css">
+    <link rel="stylesheet" href="/css/etapas.css">
     <link rel="stylesheet" href="/css/faq.css">
     <link rel="stylesheet" href="/css/pagina-servicos.css">
     <link rel="stylesheet" href="/css/helice-criativos.css">
@@ -123,10 +123,65 @@
     </div>
   </section>
   <section class="secao secao-processo" id="processo" data-c-pagina-servicos>
-    <div class="container cabeca" data-c-pagina-servicos>
-      <div data-c-pagina-servicos>
-        <p class="apoio" data-revelar data-c-pagina-servicos>Como trabalhamos</p>
-        <h2 data-palavras="true" style="--atraso:0ms" aria-label="Cada etapa conectada à próxima." class="palavras titulo-lg">
+    <div class="et-trilho" data-etapas data-c-etapas>
+      <div class="et-fixa" data-c-etapas>
+        <div class="container et-palco" data-c-etapas>
+          <div class="et-figura" data-c-etapas>
+            <svg class="et-simbolo" viewBox="-110 -110 220 220" aria-hidden="true" data-c-etapas>
+              <g class="et-aneis" fill="none" stroke-width="2.4" data-c-etapas>
+                <circle r="60" data-c-etapas></circle>
+                <circle r="90" data-c-etapas></circle>
+              </g>
+              <g class="et-trechos" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" data-c-etapas>
+                <path class="et-trecho" pathLength="1" d="M0 -84L43.8 -43.8L62 0" data-c-etapas></path>
+                <path class="et-trecho" pathLength="1" d="M62 0L43.8 43.8L0 72" data-c-etapas></path>
+                <path class="et-trecho" pathLength="1" d="M0 72L-43.8 43.8L-46 0" data-c-etapas></path>
+                <path class="et-trecho" pathLength="1" d="M-46 0L-43.8 -43.8L0 -84" data-c-etapas></path>
+              </g>
+              <g class="et-nos" data-c-etapas>
+                <circle class="et-no" cx="43.8" cy="-43.8" r="6" data-c-etapas></circle>
+                <circle class="et-no" cx="43.8" cy="43.8" r="6" data-c-etapas></circle>
+                <circle class="et-no" cx="-43.8" cy="43.8" r="6" data-c-etapas></circle>
+                <circle class="et-no" cx="-43.8" cy="-43.8" r="6" data-c-etapas></circle>
+              </g>
+              <mask id="et-mascara" maskUnits="userSpaceOnUse" x="-110" y="-110" width="220" height="220" data-c-etapas>
+                <rect x="-110" y="-110" width="220" height="220" fill="#fff" data-c-etapas></rect>
+                <circle r="7" fill="#000" data-c-etapas></circle>
+              </mask>
+              <g mask="url(#et-mascara)" data-c-etapas>
+                <g class="et-x" data-c-etapas>
+                  <path d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" stroke-width="8" stroke-linejoin="round" data-c-etapas></path>
+                </g>
+              </g>
+              <g class="et-orbita" data-c-etapas>
+                <circle r="3.6" style="fill: var(--ponto-topo)" data-c-etapas><animateMotion dur="7s" begin="0s" repeatCount="indefinite" path="M0 -84L43.8 -43.8L62 0L43.8 43.8L0 72L-43.8 43.8L-46 0L-43.8 -43.8Z"></animateMotion></circle>
+                <circle r="3.6" style="fill: var(--laranja)" data-c-etapas><animateMotion dur="7s" begin="-2.3333333333333335s" repeatCount="indefinite" path="M0 -84L43.8 -43.8L62 0L43.8 43.8L0 72L-43.8 43.8L-46 0L-43.8 -43.8Z"></animateMotion></circle>
+                <circle r="3.6" style="fill: var(--ponto-base)" data-c-etapas><animateMotion dur="7s" begin="-4.666666666666667s" repeatCount="indefinite" path="M0 -84L43.8 -43.8L62 0L43.8 43.8L0 72L-43.8 43.8L-46 0L-43.8 -43.8Z"></animateMotion></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--ponto-topo)" data-c-etapas>
+                <circle class="et-halo" cx="0" cy="-84" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="0" cy="-84" r="12" data-c-etapas></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--laranja)" data-c-etapas>
+                <circle class="et-halo" cx="62" cy="0" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="62" cy="0" r="12" data-c-etapas></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--ponto-base)" data-c-etapas>
+                <circle class="et-halo" cx="0" cy="72" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="0" cy="72" r="12" data-c-etapas></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--ponto-esq)" data-c-etapas>
+                <circle class="et-halo" cx="-46" cy="0" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="-46" cy="0" r="12" data-c-etapas></circle>
+              </g>
+              <circle class="et-sinal" r="5" data-c-etapas></circle>
+            </svg>
+            <p class="et-legenda suave" data-c-etapas>Cinco etapas, uma marca conectada.</p>
+          </div>
+          <div class="et-texto" data-c-etapas>
+            <div class="et-cabeca" data-c-etapas>
+              <p class="apoio" data-revelar data-c-etapas>Como trabalhamos</p>
+              <h2 data-palavras="true" style="--atraso:0ms" aria-label="Cada etapa conectada à próxima." class="palavras titulo-lg">
       <span class="p" aria-hidden="true"><span style="--i:0">Cada</span></span> 
     
       <span class="p" aria-hidden="true"><span style="--i:1">etapa</span></span> 
@@ -137,43 +192,33 @@
     
       <span class="p" aria-hidden="true"><span style="--i:4">próxima.</span></span> 
     </h2>
+            </div>
+            <ol class="et-lista" data-c-etapas>
+            <li class="et-etapa" style="--cor: var(--ponto-topo)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Diagnóstico</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Entendemos o negócio, o público e onde a sua marca está hoje.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--laranja)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Estratégia</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Definimos objetivo, canais e o que vai ser feito primeiro.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--ponto-base)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Criação</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--ponto-esq)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Lançamento</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Colocamos tudo no ar com campanhas e medição configuradas.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--destaque)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Otimização</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Acompanhamos os números e ajustamos o que pode render mais. E o ciclo recomeça.</p></div>
+            </li>
+          </ol>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="processo" data-arrastar tabindex="0" aria-label="Etapas do processo, role para os lados" data-c-processo>
-  <ol data-c-processo>
-    <li class="cartao" data-revelar style="--atraso:0ms" data-c-processo>
-        <p class="fase" data-c-processo>Diagnóstico</p>
-        <h3 data-c-processo>Entendemos o negócio, o público e onde a sua marca está hoje.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:110ms" data-c-processo>
-        <p class="fase" data-c-processo>Estratégia</p>
-        <h3 data-c-processo>Definimos objetivo, canais e o que vai ser feito primeiro.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:220ms" data-c-processo>
-        <p class="fase" data-c-processo>Criação</p>
-        <h3 data-c-processo>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:330ms" data-c-processo>
-        <p class="fase" data-c-processo>Lançamento</p>
-        <h3 data-c-processo>Colocamos tudo no ar com campanhas e medição configuradas.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:440ms" data-c-processo>
-        <p class="fase" data-c-processo>Otimização</p>
-        <h3 data-c-processo>Acompanhamos os números e ajustamos o que pode render mais.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i>
-        </div>
-      </li>
-  </ol>
-</div>
   </section>
 
   
