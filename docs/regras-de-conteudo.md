@@ -44,6 +44,8 @@ Proibidas como fonte principal (título ou corpo):
 
 > Inter, Manrope, Outfit, Plus Jakarta Sans, DM Sans, Space Grotesk, Satoshi, General Sans, Poppins, Montserrat, Roboto, Open Sans, Lato, Nunito, Raleway, Geist, IBM Plex Sans, Work Sans, Sora, Instrument Serif, Fraunces, Playfair Display.
 
+Exceção na Nexus: a **Plus Jakarta Sans** é fonte oficial da marca (subtítulos e parágrafos, veja [identidade-visual.md](identidade-visual.md)) e por isso está liberada no `npm run check:regras`.
+
 - Proibido depender só de `system-ui`, `sans-serif` ou da pilha padrão do navegador.
 
 Escolha da fonte:
