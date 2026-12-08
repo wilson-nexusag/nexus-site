@@ -20,7 +20,8 @@ Uma prévia de todas as páginas, mais objetiva:
 - **Contato:** o formulário.
 
 ## Sobre nós
-Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores e time (se houver).
+Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores, sócios e processo.
+- **Sócios ("Quem conduz a Nexus"):** entre "O que nos move" e "Como trabalhamos". Texto preso à esquerda e dois retratos desencontrados à direita, com nome, especialidade e cargo: Wallace Neander (Engenheiro de Dados, CEO) e Bianca Lima (Especialista em Marketing de Performance, CEO). Fotos em `site/sobre/` (`wallace-neander.jpg`, `bianca-lima.jpg`); o ponto de foco do recorte fica na variável `--foco` de cada `<img>`. Estilo em `site/css/pagina-sobre.css`.
 
 ## Serviços
 A página tem só três seções: a capa (espiral), "Como trabalhamos" e o FAQ. O formulário fica na página Contato.
@@ -90,4 +91,4 @@ Todas as animações respeitam `prefers-reduced-motion`.
 
 ## Fora por enquanto
 - **Depoimentos e logos de clientes:** só com dados reais (a regra proíbe inventar).
-- **Time:** só com pessoas e fotos reais.
+- **Time além dos sócios:** só com pessoas e fotos reais.
