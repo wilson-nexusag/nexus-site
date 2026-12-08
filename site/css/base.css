@@ -332,6 +332,9 @@ p { margin: 0; text-wrap: pretty; }
   transition-delay: calc(var(--i) * 55ms + var(--atraso, 0ms));
 }
 .js .palavras.visivel .p > span { opacity: 1; transform: none; filter: none; }
+/* Com a tela de carregamento no ar (html.carregando, ver carregando.js), as entradas esperam ela começar a abrir */
+html.js.carregando [data-revelar].visivel { opacity: 0; transform: translateY(30px); filter: blur(6px); }
+html.js.carregando .palavras.visivel .p > span { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-revelar], .js .palavras .p > span { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
