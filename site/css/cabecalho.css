@@ -25,13 +25,31 @@
 }
 
 .menu[data-c-cabecalho] { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-end; }
+/* Vidro: tinta branca bem fina sobre o que passa por trás, desfocado e com a cor realçada.
+   Um reflexo claro no alto, a luz na borda de cima por dentro e uma sombra suave por fora dão a espessura. */
 .vidro[data-c-cabecalho] {
+  --vidro-tinta: rgb(255 255 255 / 0.07);
+  --vidro-reflexo: rgb(255 255 255 / 0.14);
+  --vidro-sombra: rgb(0 0 0 / 0.28);
   display: flex; gap: 0.25rem; list-style: none; margin: 0 auto; padding: 0.35rem;
-  background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.1); border-radius: 16px;
-  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background:
+    linear-gradient(180deg, var(--vidro-reflexo) 0%, transparent 55%),
+    var(--vidro-tinta);
+  border: 1px solid var(--branco); border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    0 10px 30px -12px var(--vidro-sombra);
+  backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
   transition: background-color 0.5s;
 }
-.cabecalho[data-c-cabecalho].rolou .vidro[data-c-cabecalho] { background: rgb(var(--fundo-rgb) / 0.85); }
+/* Vidro sobre fundo claro: no tema claro, ou no escuro quando a barra passa por uma seção clara (.invertido) */
+[data-tema="claro"] .cabecalho[data-c-cabecalho]:not(.invertido) .vidro[data-c-cabecalho],
+[data-tema="escuro"] .cabecalho[data-c-cabecalho].invertido .vidro[data-c-cabecalho] {
+  --vidro-tinta: rgb(255 255 255 / 0.32);
+  --vidro-reflexo: rgb(255 255 255 / 0.45);
+  --vidro-sombra: rgb(30 18 64 / 0.18);
+}
 .vidro[data-c-cabecalho] a[data-c-cabecalho] {
   display: block; padding: 0.6rem 1rem; border-radius: 11px; font-weight: 500; font-size: 0.95rem;
   color: rgb(var(--tinta-rgb) / 0.78); transition: background-color 0.4s, color 0.4s;
@@ -76,7 +94,7 @@ a[data-c-cabecalho]:hover .rolar[data-c-cabecalho] > span[data-c-cabecalho], a[d
     clip-path: inset(0 0 100% 0); transition: clip-path 0.9s var(--ease);
   }
   .menu[data-c-cabecalho].aberto { clip-path: inset(0); }
-  .vidro[data-c-cabecalho] { flex-direction: column; background: none; border: 0; padding: 0; margin: 0; backdrop-filter: none; }
+  .vidro[data-c-cabecalho] { flex-direction: column; background: none; border: 0; box-shadow: none; padding: 0; margin: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .vidro[data-c-cabecalho] a[data-c-cabecalho] { padding: 0.2rem 0; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(2.4rem, 10vw, 3.75rem); letter-spacing: -0.03em; color: var(--texto); background: none !important; }
   .vidro[data-c-cabecalho] a[aria-current][data-c-cabecalho] { color: var(--destaque); }
   .rolar[data-c-cabecalho] { height: 1.2em; line-height: 1.2em; }

@@ -111,10 +111,12 @@
 /* Tema escuro "grafite": preto a 90% sobre o papel (#000000e6 sobre #f4f0e8 = #181817), quente e neutro,
    para as quatro cores do símbolo brilharem sem o site inteiro ficar roxo.
    Texto cor de papel, destaque laranja, apoio verde. Cada seção pode puxar um tom do símbolo (data-tom, abaixo).
-   Vale também para blocos marcados com data-tema="escuro" e para a seção invertida do tema claro. */
+   Vale também para blocos marcados com data-tema="escuro", para a seção invertida do tema claro
+   e para o cabeçalho quando passa por cima de um fundo escuro no tema claro (.cabecalho.invertido, ver motion.js). */
 :root,
 [data-tema='escuro'],
-[data-tema='claro'] .secao-clara {
+[data-tema='claro'] .secao-clara,
+[data-tema='claro'] .cabecalho.invertido {
   --grafite: #181817;
   --fundo: #181817;
   --fundo-rgb: 24 24 23;
@@ -142,7 +144,8 @@
 
 /* Tema claro "papel": papel quente, texto navy, destaque roxo, apoio verde escuro */
 [data-tema='claro'],
-[data-tema='escuro'] .secao-clara {
+[data-tema='escuro'] .secao-clara,
+[data-tema='escuro'] .cabecalho.invertido {
   --fundo: #f3eee4;
   --fundo-rgb: 243 238 228;
   --superficie: #ebe4d6;
@@ -167,7 +170,7 @@
   color-scheme: light;
 }
 
-[data-tema], .secao-clara { color: var(--texto); }
+[data-tema], .secao-clara, .cabecalho.invertido { color: var(--texto); }
 /* A seção invertida vira uma folha: cantos arredondados e uma margem fina, para o contraste ficar intencional */
 .secao-clara { background: var(--fundo); border-radius: clamp(24px, 3.2vw, 48px); margin-inline: clamp(0.5rem, 1.2vw, 1rem); }
 
@@ -280,8 +283,10 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Peças que só aparecem num dos temas (logo para fundo escuro ou para fundo claro) */
 [data-tema='claro'] .so-escuro, [data-tema='escuro'] .so-claro,
-[data-tema='claro'] .secao-clara .so-claro, [data-tema='escuro'] .secao-clara .so-escuro { display: none; }
-[data-tema='claro'] .secao-clara .so-escuro, [data-tema='escuro'] .secao-clara .so-claro { display: revert; }
+[data-tema='claro'] .secao-clara .so-claro, [data-tema='escuro'] .secao-clara .so-escuro,
+[data-tema='claro'] .cabecalho.invertido .so-claro, [data-tema='escuro'] .cabecalho.invertido .so-escuro { display: none; }
+[data-tema='claro'] .secao-clara .so-escuro, [data-tema='escuro'] .secao-clara .so-claro,
+[data-tema='claro'] .cabecalho.invertido .so-escuro, [data-tema='escuro'] .cabecalho.invertido .so-claro { display: revert; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

@@ -83,12 +83,33 @@ const parallax = [...document.querySelectorAll("[data-parallax-y]")];
 const cabecalho = document.querySelector("[data-cabecalho]");
 // Início: o logotipo da barra só aparece quando a capa (com o logotipo grande) já saiu quase toda da tela
 const capaComLogo = cabecalho?.hasAttribute("data-logo-capa") ? document.querySelector(".capa") : null;
-// A barra fica sempre presa no topo (não some ao rolar)
+// A barra fica sempre presa no topo (não some ao rolar) e troca de cores conforme o que passa por baixo dela:
+// sobre uma seção invertida (.secao-clara) ou um bloco com tema próprio (data-tema="escuro"), ela ganha a
+// classe "invertido" e usa as cores do outro tema (regras em base.css), para nunca sumir no fundo.
+const inversores = [...document.querySelectorAll(".secao-clara, body [data-tema]")].filter((el) => !cabecalho?.contains(el));
+const ajustarContraste = () => {
+  if (!cabecalho) return;
+  const raiz = document.documentElement.dataset.tema === "claro" ? "claro" : "escuro";
+  const b = cabecalho.querySelector(".barra")?.getBoundingClientRect() ?? cabecalho.getBoundingClientRect();
+  const px = window.innerWidth / 2, py = b.top + b.height / 2;
+  let tema = raiz;
+  // O último que cobre o meio da barra é o mais interno (blocos dentro de seções vêm depois delas no HTML)
+  for (const el of inversores) {
+    const r = el.getBoundingClientRect();
+    if (r.top <= py && r.bottom >= py && r.left <= px && r.right >= px) {
+      tema = el.dataset.tema || (raiz === "claro" ? "escuro" : "claro");
+    }
+  }
+  cabecalho.classList.toggle("invertido", tema !== raiz);
+};
+window.addEventListener("nexus:tema", ajustarContraste);
+window.addEventListener("resize", ajustarContraste, { passive: true });
 const aoRolar = () => {
   const y = window.scrollY;
   const vh = window.innerHeight;
   cabecalho?.classList.toggle("rolou", y > 20);
   if (capaComLogo) cabecalho.classList.toggle("logo-na-barra", capaComLogo.getBoundingClientRect().bottom < vh * 0.35);
+  ajustarContraste();
   if (reduzido) return;
   for (const el of escalas) {
     const r = el.getBoundingClientRect();
