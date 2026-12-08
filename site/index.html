@@ -238,8 +238,8 @@
 
   
   <section class="secao impacto" data-tom="roxo" id="impacto" data-c-impacto>
-  <div class="container impacto-grade" data-c-impacto>
-    <div class="impacto-texto" data-c-impacto>
+  <div class="container" data-c-impacto>
+    <div class="impacto-topo" data-c-impacto>
     <div class="impacto-cabeca" data-c-impacto>
       <p class="apoio" data-revelar data-c-impacto>Impacto</p>
       <h2 data-palavras="true" style="--atraso:0ms" aria-label="Resultados que se somam mês a mês." class="palavras titulo-lg">
@@ -292,58 +292,46 @@
       </figure>
     </div>
 
-    <!-- Três lâminas de vidro empilhadas: os resultados se somam -->
-    <div class="pilha" data-c-impacto>
-      <div class="orbes" aria-hidden="true" data-c-impacto>
-        <span class="orbe orbe-roxo" data-c-impacto></span>
-        <span class="orbe orbe-verde" data-c-impacto></span>
-        <span class="orbe orbe-laranja" data-c-impacto></span>
-        <span class="orbe orbe-lilas" data-c-impacto></span>
-      </div>
-      <div class="lamina grafico barras-bloco" data-grafico data-revelar style="--n:0;--atraso:0ms" data-c-impacto>
-        <p class="numero" data-c-impacto><span data-contar="120" data-c-impacto>120</span>+</p>
-        <p class="rotulo" data-c-impacto>projetos entregues</p>
-        <div class="barras" role="img" aria-label="Projetos entregues por mês nos últimos 12 meses, em alta" data-c-impacto>
-          <span style="--h:15.8%;--i:0" data-c-impacto></span><span style="--h:26.3%;--i:1" data-c-impacto></span><span style="--h:21.1%;--i:2" data-c-impacto></span><span style="--h:36.8%;--i:3" data-c-impacto></span><span style="--h:42.1%;--i:4" data-c-impacto></span><span style="--h:36.8%;--i:5" data-c-impacto></span><span style="--h:52.6%;--i:6" data-c-impacto></span><span style="--h:63.2%;--i:7" data-c-impacto></span><span style="--h:57.9%;--i:8" data-c-impacto></span><span style="--h:73.7%;--i:9" data-c-impacto></span><span style="--h:84.2%;--i:10" data-c-impacto></span><span style="--h:100.0%;--i:11" data-c-impacto></span>
+    <!-- Três dados em linhas, sem cartão; os gráficos ficam sempre em movimento (js/numeros.js) -->
+    <div class="dados" data-c-impacto>
+      <div class="dado grafico dado-barras" data-grafico data-revelar data-c-impacto>
+        <div class="dado-texto" data-c-impacto>
+          <p class="numero" data-c-impacto><span data-contar="120" data-c-impacto>120</span>+</p>
+          <p class="rotulo" data-c-impacto>projetos entregues</p>
+        </div>
+        <div class="barras" data-barras role="img" aria-label="Projetos entregues por mês, em alta" data-c-impacto>
+          <span style="--h:0.180;--i:0" data-c-impacto></span><span style="--h:0.162;--i:1" data-c-impacto></span><span style="--h:0.264;--i:2" data-c-impacto></span><span style="--h:0.306;--i:3" data-c-impacto></span><span style="--h:0.288;--i:4" data-c-impacto></span><span style="--h:0.390;--i:5" data-c-impacto></span><span style="--h:0.432;--i:6" data-c-impacto></span><span style="--h:0.414;--i:7" data-c-impacto></span><span style="--h:0.516;--i:8" data-c-impacto></span><span style="--h:0.558;--i:9" data-c-impacto></span><span style="--h:0.540;--i:10" data-c-impacto></span><span style="--h:0.642;--i:11" data-c-impacto></span><span style="--h:0.684;--i:12" data-c-impacto></span><span style="--h:0.666;--i:13" data-c-impacto></span><span style="--h:0.768;--i:14" data-c-impacto></span><span style="--h:0.810;--i:15" data-c-impacto></span><span style="--h:0.792;--i:16" data-c-impacto></span><span style="--h:0.894;--i:17" data-c-impacto></span>
         </div>
       </div>
 
-      <div class="lamina grafico anel-bloco" data-grafico data-revelar style="--n:1;--atraso:140ms" data-c-impacto>
-        <div class="anel" style="--pct:87" data-c-impacto>
-          <svg viewBox="0 0 120 120" aria-hidden="true" data-c-impacto>
-            <defs data-c-impacto>
-              <linearGradient id="anel-grad" x1="0" y1="0" x2="1" y2="1" data-c-impacto>
-                <stop offset="0" stop-color="#3fbf7f" data-c-impacto></stop><stop offset="1" stop-color="#15803d" data-c-impacto></stop>
-              </linearGradient>
-            </defs>
-            <circle class="anel-fundo" cx="60" cy="60" r="50" pathLength="100" data-c-impacto></circle>
-            <circle class="anel-valor" cx="60" cy="60" r="50" pathLength="100" data-c-impacto></circle>
-          </svg>
+      <div class="dado grafico dado-grade" data-grafico data-revelar style="--atraso:120ms" data-c-impacto>
+        <div class="dado-texto" data-c-impacto>
           <p class="numero" data-c-impacto><span data-contar="87" data-c-impacto>87</span>%</p>
+          <p class="rotulo" data-c-impacto>dos clientes seguem com a gente depois do primeiro projeto</p>
         </div>
-        <p class="rotulo" data-c-impacto>dos clientes seguem com a gente depois do primeiro projeto</p>
+        <div class="grade" role="img" aria-label="87 de cada 100 clientes seguem com a Nexus depois do primeiro projeto" data-c-impacto><span class="on" style="--c:0;--r:0;--k:0" data-c-impacto></span><span class="on" style="--c:0;--r:1;--k:1" data-c-impacto></span><span class="on" style="--c:0;--r:2;--k:2" data-c-impacto></span><span class="on" style="--c:0;--r:3;--k:3" data-c-impacto></span><span class="on" style="--c:1;--r:0;--k:4" data-c-impacto></span><span class="on" style="--c:1;--r:1;--k:5" data-c-impacto></span><span class="on" style="--c:1;--r:2;--k:6" data-c-impacto></span><span class="on" style="--c:1;--r:3;--k:7" data-c-impacto></span><span class="on" style="--c:2;--r:0;--k:8" data-c-impacto></span><span class="on" style="--c:2;--r:1;--k:9" data-c-impacto></span><span class="on" style="--c:2;--r:2;--k:10" data-c-impacto></span><span class="on" style="--c:2;--r:3;--k:11" data-c-impacto></span><span class="on" style="--c:3;--r:0;--k:12" data-c-impacto></span><span class="on" style="--c:3;--r:1;--k:13" data-c-impacto></span><span class="on" style="--c:3;--r:2;--k:14" data-c-impacto></span><span class="on" style="--c:3;--r:3;--k:15" data-c-impacto></span><span class="on" style="--c:4;--r:0;--k:16" data-c-impacto></span><span class="on" style="--c:4;--r:1;--k:17" data-c-impacto></span><span class="on" style="--c:4;--r:2;--k:18" data-c-impacto></span><span class="on" style="--c:4;--r:3;--k:19" data-c-impacto></span><span class="on" style="--c:5;--r:0;--k:20" data-c-impacto></span><span class="on" style="--c:5;--r:1;--k:21" data-c-impacto></span><span class="on" style="--c:5;--r:2;--k:22" data-c-impacto></span><span class="on" style="--c:5;--r:3;--k:23" data-c-impacto></span><span class="on" style="--c:6;--r:0;--k:24" data-c-impacto></span><span class="on" style="--c:6;--r:1;--k:25" data-c-impacto></span><span class="on" style="--c:6;--r:2;--k:26" data-c-impacto></span><span class="on" style="--c:6;--r:3;--k:27" data-c-impacto></span><span class="on" style="--c:7;--r:0;--k:28" data-c-impacto></span><span class="on" style="--c:7;--r:1;--k:29" data-c-impacto></span><span class="on" style="--c:7;--r:2;--k:30" data-c-impacto></span><span class="on" style="--c:7;--r:3;--k:31" data-c-impacto></span><span class="on" style="--c:8;--r:0;--k:32" data-c-impacto></span><span class="on" style="--c:8;--r:1;--k:33" data-c-impacto></span><span class="on" style="--c:8;--r:2;--k:34" data-c-impacto></span><span class="on" style="--c:8;--r:3;--k:35" data-c-impacto></span><span class="on" style="--c:9;--r:0;--k:36" data-c-impacto></span><span class="on" style="--c:9;--r:1;--k:37" data-c-impacto></span><span class="on" style="--c:9;--r:2;--k:38" data-c-impacto></span><span class="on" style="--c:9;--r:3;--k:39" data-c-impacto></span><span class="on" style="--c:10;--r:0;--k:40" data-c-impacto></span><span class="on" style="--c:10;--r:1;--k:41" data-c-impacto></span><span class="on" style="--c:10;--r:2;--k:42" data-c-impacto></span><span class="on" style="--c:10;--r:3;--k:43" data-c-impacto></span><span class="on" style="--c:11;--r:0;--k:44" data-c-impacto></span><span class="on" style="--c:11;--r:1;--k:45" data-c-impacto></span><span class="on" style="--c:11;--r:2;--k:46" data-c-impacto></span><span class="on" style="--c:11;--r:3;--k:47" data-c-impacto></span><span class="on" style="--c:12;--r:0;--k:48" data-c-impacto></span><span class="on" style="--c:12;--r:1;--k:49" data-c-impacto></span><span class="on" style="--c:12;--r:2;--k:50" data-c-impacto></span><span class="on" style="--c:12;--r:3;--k:51" data-c-impacto></span><span class="on" style="--c:13;--r:0;--k:52" data-c-impacto></span><span class="on" style="--c:13;--r:1;--k:53" data-c-impacto></span><span class="on" style="--c:13;--r:2;--k:54" data-c-impacto></span><span class="on" style="--c:13;--r:3;--k:55" data-c-impacto></span><span class="on" style="--c:14;--r:0;--k:56" data-c-impacto></span><span class="on" style="--c:14;--r:1;--k:57" data-c-impacto></span><span class="on" style="--c:14;--r:2;--k:58" data-c-impacto></span><span class="on" style="--c:14;--r:3;--k:59" data-c-impacto></span><span class="on" style="--c:15;--r:0;--k:60" data-c-impacto></span><span class="on" style="--c:15;--r:1;--k:61" data-c-impacto></span><span class="on" style="--c:15;--r:2;--k:62" data-c-impacto></span><span class="on" style="--c:15;--r:3;--k:63" data-c-impacto></span><span class="on" style="--c:16;--r:0;--k:64" data-c-impacto></span><span class="on" style="--c:16;--r:1;--k:65" data-c-impacto></span><span class="on" style="--c:16;--r:2;--k:66" data-c-impacto></span><span class="on" style="--c:16;--r:3;--k:67" data-c-impacto></span><span class="on" style="--c:17;--r:0;--k:68" data-c-impacto></span><span class="on" style="--c:17;--r:1;--k:69" data-c-impacto></span><span class="on" style="--c:17;--r:2;--k:70" data-c-impacto></span><span class="on" style="--c:17;--r:3;--k:71" data-c-impacto></span><span class="on" style="--c:18;--r:0;--k:72" data-c-impacto></span><span class="on" style="--c:18;--r:1;--k:73" data-c-impacto></span><span class="on" style="--c:18;--r:2;--k:74" data-c-impacto></span><span class="on" style="--c:18;--r:3;--k:75" data-c-impacto></span><span class="on" style="--c:19;--r:0;--k:76" data-c-impacto></span><span class="on" style="--c:19;--r:1;--k:77" data-c-impacto></span><span class="on" style="--c:19;--r:2;--k:78" data-c-impacto></span><span class="on" style="--c:19;--r:3;--k:79" data-c-impacto></span><span class="on" style="--c:20;--r:0;--k:80" data-c-impacto></span><span class="on" style="--c:20;--r:1;--k:81" data-c-impacto></span><span class="on" style="--c:20;--r:2;--k:82" data-c-impacto></span><span class="on" style="--c:20;--r:3;--k:83" data-c-impacto></span><span class="on" style="--c:21;--r:0;--k:84" data-c-impacto></span><span class="on" style="--c:21;--r:1;--k:85" data-c-impacto></span><span class="on" style="--c:21;--r:2;--k:86" data-c-impacto></span><span style="--c:21;--r:3;--k:87" data-c-impacto></span><span style="--c:22;--r:0;--k:88" data-c-impacto></span><span style="--c:22;--r:1;--k:89" data-c-impacto></span><span style="--c:22;--r:2;--k:90" data-c-impacto></span><span style="--c:22;--r:3;--k:91" data-c-impacto></span><span style="--c:23;--r:0;--k:92" data-c-impacto></span><span style="--c:23;--r:1;--k:93" data-c-impacto></span><span style="--c:23;--r:2;--k:94" data-c-impacto></span><span style="--c:23;--r:3;--k:95" data-c-impacto></span><span style="--c:24;--r:0;--k:96" data-c-impacto></span><span style="--c:24;--r:1;--k:97" data-c-impacto></span><span style="--c:24;--r:2;--k:98" data-c-impacto></span><span style="--c:24;--r:3;--k:99" data-c-impacto></span></div>
       </div>
 
-      <div class="lamina grafico linha-bloco" data-grafico data-revelar style="--n:2;--atraso:280ms" data-c-impacto>
-        <div class="linha-texto" data-c-impacto>
+      <div class="dado grafico dado-curva" data-grafico data-revelar style="--atraso:240ms" data-c-impacto>
+        <div class="dado-texto" data-c-impacto>
           <p class="numero" data-c-impacto><span data-contar="3.2" data-casas="1" data-c-impacto>3,2</span>x</p>
           <p class="rotulo" data-c-impacto>crescimento médio de alcance dos clientes nos seis primeiros meses</p>
         </div>
         <div class="curva-caixa" data-c-impacto>
-        <svg class="curva" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Curva de alcance subindo ao longo de 12 meses" data-c-impacto>
-          <defs data-c-impacto>
-            <linearGradient id="curva-area" x1="0" y1="0" x2="0" y2="1" data-c-impacto>
-              <stop offset="0" stop-color="#8a5cff" stop-opacity="0.45" data-c-impacto></stop><stop offset="1" stop-color="#8a5cff" stop-opacity="0" data-c-impacto></stop>
-            </linearGradient>
-            <linearGradient id="curva-traco" x1="0" y1="0" x2="1" y2="0" data-c-impacto>
-              <stop offset="0" stop-color="#6d3df2" data-c-impacto></stop><stop offset="0.7" stop-color="#b79cff" data-c-impacto></stop><stop offset="1" stop-color="#ff8a3d" data-c-impacto></stop>
-            </linearGradient>
-          </defs>
-          <line class="guia" x1="0" x2="600" y1="55" y2="55" data-c-impacto></line><line class="guia" x1="0" x2="600" y1="110" y2="110" data-c-impacto></line><line class="guia" x1="0" x2="600" y1="165" y2="165" data-c-impacto></line>
-          <path class="curva-area" d="M0,206.0 C27.3,206.0 27.3,199.0 54.5,199.0 C81.8,199.0 81.8,188.5 109.1,188.5 C136.4,188.5 136.4,192.9 163.6,192.9 C190.9,192.9 190.9,169.3 218.2,169.3 C245.5,169.3 245.5,153.6 272.7,153.6 C300.0,153.6 300.0,137.9 327.3,137.9 C354.5,137.9 354.5,127.5 381.8,127.5 C409.1,127.5 409.1,92.5 436.4,92.5 C463.6,92.5 463.6,70.7 490.9,70.7 C518.2,70.7 518.2,40.2 545.5,40.2 C572.7,40.2 572.7,14.0 600.0,14.0 L600,220 L0,220 Z" fill="url(#curva-area)" data-c-impacto></path>
+          <svg class="curva" data-curva viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Curva de alcance subindo" data-c-impacto>
+            <defs data-c-impacto>
+              <linearGradient id="curva-area" x1="0" y1="0" x2="0" y2="1" data-c-impacto>
+                <stop offset="0" stop-color="#8a5cff" stop-opacity="0.4" data-c-impacto></stop><stop offset="1" stop-color="#8a5cff" stop-opacity="0" data-c-impacto></stop>
+              </linearGradient>
+              <linearGradient id="curva-traco" x1="0" y1="0" x2="1" y2="0" data-c-impacto>
+                <stop offset="0" stop-color="#6d3df2" data-c-impacto></stop><stop offset="0.7" stop-color="#b79cff" data-c-impacto></stop><stop offset="1" stop-color="#ff8a3d" data-c-impacto></stop>
+              </linearGradient>
+            </defs>
+            <line class="guia" x1="0" x2="600" y1="55" y2="55" data-c-impacto></line><line class="guia" x1="0" x2="600" y1="110" y2="110" data-c-impacto></line><line class="guia" x1="0" x2="600" y1="165" y2="165" data-c-impacto></line>
+            <path class="curva-area" d="M0,206.0 C27.3,206.0 27.3,199.0 54.5,199.0 C81.8,199.0 81.8,188.5 109.1,188.5 C136.4,188.5 136.4,192.9 163.6,192.9 C190.9,192.9 190.9,169.3 218.2,169.3 C245.5,169.3 245.5,153.6 272.7,153.6 C300.0,153.6 300.0,137.9 327.3,137.9 C354.5,137.9 354.5,127.5 381.8,127.5 C409.1,127.5 409.1,92.5 436.4,92.5 C463.6,92.5 463.6,70.7 490.9,70.7 C518.2,70.7 518.2,40.2 545.5,40.2 C572.7,40.2 572.7,14.0 600.0,14.0 L600,220 L0,220 Z" fill="url(#curva-area)" data-c-impacto></path>
           <path class="curva-traco" d="M0,206.0 C27.3,206.0 27.3,199.0 54.5,199.0 C81.8,199.0 81.8,188.5 109.1,188.5 C136.4,188.5 136.4,192.9 163.6,192.9 C190.9,192.9 190.9,169.3 218.2,169.3 C245.5,169.3 245.5,153.6 272.7,153.6 C300.0,153.6 300.0,137.9 327.3,137.9 C354.5,137.9 354.5,127.5 381.8,127.5 C409.1,127.5 409.1,92.5 436.4,92.5 C463.6,92.5 463.6,70.7 490.9,70.7 C518.2,70.7 518.2,40.2 545.5,40.2 C572.7,40.2 572.7,14.0 600.0,14.0" pathLength="1" stroke="url(#curva-traco)" vector-effect="non-scaling-stroke" data-c-impacto></path>
-        </svg>
-        <span class="curva-ponto" style="--x:1.0000;--y:6.363636363636363%" aria-hidden="true" data-c-impacto></span>
+          </svg>
+          <span class="curva-ponto" style="--y:6.4%" aria-hidden="true" data-c-impacto></span>
         </div>
       </div>
     </div>
