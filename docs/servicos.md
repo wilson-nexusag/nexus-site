@@ -19,4 +19,4 @@ Múltipla escolha com os 7 serviços acima, mais **Pacote completo**.
 Identidade visual, Sites, Tráfego pago, Marketing digital, Softwares e chatbots.
 
 ## Modelos de site
-Os 13 segmentos do portfólio de modelos (https://portfolio-modelos.web.app), na vitrine de `site/index.html` e `site/projetos/index.html`; três deles (restaurantes, academias e bebidas) entram na espiral de `site/servicos/index.html`. As capas ficam em `site/modelos/<segmento>.webp`.
+Os 13 segmentos do portfólio de modelos (cada um no seu link em https://templates.nexusag.co/<id>/), na vitrine de `site/index.html` e `site/projetos/index.html`; três deles (restaurantes, academias e bebidas) entram na espiral de `site/servicos/index.html`. As capas ficam em `site/modelos/<segmento>.webp`.
