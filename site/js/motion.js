@@ -5,7 +5,6 @@ import { iniciarAnel } from "./anel.js";
 import { iniciarRodas } from "./roda.js";
 import { iniciarNumeros } from "./numeros.js";
 import { iniciarCarrosselCriativos } from "./carrossel.js";
-import { iniciarTrilhaCriativos } from "./trilha.js";
 import { iniciarTunel } from "./tunel.js";
 import { iniciarIdentidade } from "./identidade.js";
 import { iniciarHelices } from "./helice.js";
@@ -37,8 +36,6 @@ iniciarAnel(reduzido);
 iniciarRodas(lenis);
 /* Carrossel de criativos da Início */
 iniciarCarrosselCriativos(lenis, reduzido, podeHover);
-/* Rastro de criativos no topo de Projetos */
-iniciarTrilhaCriativos(reduzido, podeHover);
 /* Projetos: túnel 3D de criativos e kits de identidade visual */
 iniciarTunel(lenis, reduzido);
 iniciarIdentidade(lenis);

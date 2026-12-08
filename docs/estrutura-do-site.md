@@ -36,7 +36,7 @@ A página tem só três seções: a capa (espiral), "Como trabalhamos" e o FAQ. 
 
 ## Projetos
 Referência: Crevix `/project`.
-- **Capa** com o rastro de criativos que segue o mouse (`site/js/trilha.js`, `site/css/trilha-criativos.css`).
+- **Capa** com céu estrelado em CSS puro (`site/css/ceu-estrelado.css`, sem JS): três camadas de estrelas pequenas caindo devagar em velocidades diferentes, estrelas nas quatro cores do símbolo piscando, uma estrela cadente rara e uma luz suave das cores da marca ao fundo. Usa os tokens do tema, então funciona no claro e no escuro. Substituiu o rastro de criativos que seguia o mouse (2026-12).
 - **Identidade visual:** um cartão claro por marca, empilhados ao rolar, com nome, layouts do kit, três recortes da prancha e o botão que amplia a prancha inteira (`site/css/identidade-visual.css`, pranchas em `site/identidade/`). As marcas são fictícias, modelos de portfólio; a página mostra 6, cada uma num `<article class="kit">` de `site/projetos/index.html`.
 - **Criativos:** túnel 3D em tela cheia; a rolagem atravessa o túnel e os criativos da Início passam em volta do nome da seção (`site/css/tunel-criativos.css`, `site/js/tunel.js`). O túnel só segura a rolagem quando ocupa a maior parte da tela e se encaixa nela; nas pontas a página segue.
 - **Criação e desenvolvimento:** a mesma vitrine de sites da Início (`site/css/vitrine-modelos.css`). Cada capa abre a página do projeto.
