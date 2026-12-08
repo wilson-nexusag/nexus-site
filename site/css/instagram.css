@@ -1,0 +1,84 @@
+/* instagram: estilos desta parte do site. Valem só para os elementos com o atributo data-c-instagram.
+   Seção "Instagram" da Início, antes do formulário: texto à esquerda e, à direita, dois celulares lado a lado.
+   O da esquerda é uma foto do perfil (a imagem já traz o aparelho); o da direita é um aparelho desenhado em CSS,
+   nas mesmas proporções da foto, com um Shorts do YouTube rodando mudo na tela. O botão de som fica fora da tela
+   (js/instagram.js). Os dois celulares flutuam em alturas diferentes com a rolagem ([data-parallax-y]). */
+
+.instagram-grade[data-c-instagram] {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
+}
+.instagram-texto[data-c-instagram] { display: grid; justify-items: start; gap: 1.25rem; }
+.instagram-texto[data-c-instagram] h2 { max-width: 12ch; }
+.instagram-texto[data-c-instagram] p.suave[data-c-instagram] { max-width: 40ch; font-size: 1.1rem; }
+.instagram-texto[data-c-instagram] .botao[data-c-instagram] { margin-top: 0.75rem; }
+
+/* Os dois celulares: o do vídeo desce um pouco, para o par não ficar alinhado como numa grade */
+.instagram-celulares[data-c-instagram] {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.5rem, 2.5vw, 2rem);
+  align-items: start; max-width: 640px; justify-self: center; width: 100%;
+}
+.instagram-item[data-c-instagram] { position: relative; }
+.instagram-item[data-c-instagram]:last-child { margin-top: clamp(2.5rem, 9vw, 6.5rem); }
+
+.celular[data-c-instagram] {
+  position: relative; display: block; margin: 0; aspect-ratio: 941 / 1671;
+  transform: translateY(var(--py, 0px)) rotate(var(--giro, 0deg));
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35));
+}
+.celular-foto[data-c-instagram] { --giro: -3deg; }
+.celular-video[data-c-instagram] { --giro: 2.5deg; }
+.celular[data-c-instagram] img { width: 100%; height: 100%; object-fit: contain; }
+a.celular[data-c-instagram] { transition: filter 0.5s var(--ease); }
+a.celular[data-c-instagram]:hover { filter: drop-shadow(0 36px 48px rgb(var(--destaque-rgb) / 0.3)); }
+
+/* Aparelho em CSS: aro metálico, borda preta e tela, nas medidas do aparelho da foto */
+.celular-aro[data-c-instagram] {
+  position: absolute; left: 7.2%; right: 7.2%; top: 2.3%; bottom: 2.6%;
+  border-radius: 13.6% / 6.9%; padding: 1.9%;
+  background: linear-gradient(135deg, #8d8b93 0%, #3a3940 18%, #6e6c74 50%, #2c2b31 82%, #8d8b93 100%);
+}
+.celular-corpo[data-c-instagram] {
+  position: relative; height: 100%; border-radius: 12.5% / 6.2%; padding: 2.4%; background: #050506;
+}
+.celular-tela[data-c-instagram] {
+  position: relative; height: 100%; overflow: hidden; border-radius: 10.6% / 5.2%; background: #000;
+}
+/* O Shorts é 9:16 e a tela é mais estreita: o vídeo ocupa a altura toda e as laterais ficam de fora.
+   A capa usa o mesmo recorte, para a troca capa/vídeo não pular. */
+.celular-tela[data-c-instagram] iframe,
+.celular-tela[data-c-instagram] .tela-capa[data-c-instagram] {
+  position: absolute; top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 9 / 16;
+  transform: translateX(-50%); border: 0; pointer-events: none;
+}
+/* Capa: cobre a tela enquanto o player carrega e mostra os próprios controles por alguns segundos.
+   O JS tira a capa depois que o vídeo começa (.pronto). Sem JS a capa nem aparece. */
+.celular-tela[data-c-instagram] .tela-capa[data-c-instagram] { display: none; object-fit: cover; transition: opacity 0.8s var(--ease); }
+.js .celular-tela[data-c-instagram] .tela-capa[data-c-instagram] { display: block; }
+.celular-tela[data-c-instagram].pronto .tela-capa[data-c-instagram] { opacity: 0; }
+.celular-ilha[data-c-instagram] {
+  position: absolute; z-index: 1; top: 1.6%; left: 50%; width: 31%; height: 3.6%;
+  transform: translateX(-50%); border-radius: 100px; background: #000;
+}
+
+/* Botão de som, embaixo do aparelho */
+.instagram-som[data-c-instagram] {
+  position: absolute; left: 50%; bottom: -3.25rem; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
+  padding: 0.6rem 0.95rem; border-radius: var(--raio); border: 1px solid var(--linha);
+  background: var(--vidro); color: var(--texto); font: 600 0.9rem/1 var(--fonte-texto); cursor: pointer;
+  transition: border-color 0.4s, color 0.4s;
+}
+.instagram-som[data-c-instagram]:hover { border-color: rgb(var(--destaque-rgb) / 0.6); color: var(--destaque); }
+.instagram-som[data-c-instagram] svg { width: 1.15em; height: 1.15em; }
+.instagram-som[data-c-instagram] .onda[data-c-instagram] { transition: opacity 0.3s; }
+.instagram-som[data-c-instagram][aria-pressed='false'] .onda[data-c-instagram] { opacity: 0; }
+.instagram-som[data-c-instagram][aria-pressed='true'] .corte[data-c-instagram] { opacity: 0; }
+
+@media (max-width: 900px) {
+  .instagram-grade[data-c-instagram] { grid-template-columns: 1fr; }
+  .instagram-celulares[data-c-instagram] { max-width: 520px; padding-bottom: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celular[data-c-instagram] { transform: rotate(var(--giro, 0deg)); }
+}

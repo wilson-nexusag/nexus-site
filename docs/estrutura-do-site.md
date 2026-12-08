@@ -17,6 +17,7 @@ Uma prévia de todas as páginas, mais objetiva:
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
 - **Criação e desenvolvimento:** vitrine de modelos em duas faixas que passam devagar, a de cima para a esquerda e a de baixo para a direita, com o nome do modelo e o nicho (`site/css/vitrine-modelos.css`).
 - **Projetos (resumo):** vitrine criativa dos sites criados, com link para `/projetos`.
+- **Instagram:** logo antes do formulário, mostra a conta @nexusag_co. Texto com o botão "Seguir" à esquerda e dois celulares desencontrados à direita: uma foto do perfil (`site/criativos/instagram-perfil.webp`, a imagem já traz o aparelho) e um aparelho desenhado em CSS, nas mesmas medidas, com um Shorts do YouTube (`I1OXkVvRvm8`) rodando mudo e em loop. O vídeo ocupa a altura toda da tela, sem zoom (com zoom ele perdia informação). Uma capa (`site/criativos/instagram-video-capa.webp`) cobre a tela nos primeiros segundos, quando o player mostra nome do canal e controles. Um botão abaixo liga o som. Estilo em `site/css/instagram.css`, som em `site/js/instagram.js`. Substituiu a seção "Impacto" (2026-12-08).
 - **Contato:** o formulário.
 
 ## Sobre nós

@@ -12,6 +12,7 @@ import { iniciarEtapas } from "./etapas.js";
 import { iniciarAlcance } from "./alcance.js";
 import { iniciarPercurso } from "./percurso.js";
 import { iniciarVideos } from "./video.js";
+import { iniciarInstagram } from "./instagram.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -49,9 +50,11 @@ iniciarEtapas(lenis, reduzido);
 iniciarPercurso(reduzido);
 /* Sobre: vídeo institucional, o player do YouTube só entra ao clicar na capa */
 iniciarVideos();
+/* Início: Shorts no celular da seção Instagram, com botão de som */
+iniciarInstagram();
 /* Fundo de alcance das seções de conteúdo */
 iniciarAlcance(reduzido);
-/* Seção Impacto: gráficos e números que contam ao entrar na tela */
+/* Sobre: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll("[data-revelar], [data-palavras], [data-revelar-simbolo]");

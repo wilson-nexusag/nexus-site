@@ -1,4 +1,4 @@
-// Seção Impacto. Ao entrar na tela, cada dado ganha .ativo (barras sobem, anel enche, curva se desenha, por CSS)
+// Números da Sobre. Ao entrar na tela, cada dado ganha .ativo (barras sobem, anel enche, curva se desenha, por CSS)
 // e os números [data-contar] contam do zero até o valor. Depois da entrada os gráficos não param:
 // as barras ondulam mantendo a alta e a curva de alcance desliza para a esquerda, como um gráfico ao vivo.
 // O laço só roda com a seção na tela. Com movimento reduzido, tudo fica pronto e parado.
