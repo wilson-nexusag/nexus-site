@@ -1,5 +1,5 @@
 /* ceu-estrelado: estilos desta parte do site. Valem só para os elementos com o atributo data-c-ceu-estrelado.
-   Céu do topo de Projetos, todo em CSS: três camadas de estrelas pequenas caindo devagar de cima para baixo,
+   Céu do topo de Projetos e de Sobre nós, todo em CSS: três camadas de estrelas pequenas caindo devagar de cima para baixo,
    cada uma numa velocidade (as de perto passam mais rápido, dando profundidade), algumas estrelas nas quatro
    cores do símbolo piscando, uma estrela cadente de vez em quando e uma luz suave das cores da marca lá atrás.
    As estrelas usam --tinta-rgb e as cores do símbolo, então trocam sozinhas com o tema.
