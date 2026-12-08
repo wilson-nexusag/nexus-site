@@ -26,7 +26,6 @@
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
     <link rel="stylesheet" href="/css/rodape.css">
-    <link rel="stylesheet" href="/css/fundo-luz.css">
     <link rel="stylesheet" href="/css/fundo-rede.css">
     <link rel="stylesheet" href="/css/anel-modelos.css">
     <link rel="stylesheet" href="/css/simbolo-vivo.css">
@@ -243,7 +242,8 @@
 
   
   <section class="secao impacto" id="impacto" data-c-impacto>
-  <div class="container" data-c-impacto>
+  <div class="container impacto-grade" data-c-impacto>
+    <div class="impacto-texto" data-c-impacto>
     <div class="impacto-cabeca" data-c-impacto>
       <p class="apoio" data-revelar data-c-impacto>Impacto</p>
       <h2 data-palavras="true" style="--atraso:0ms" aria-label="Resultados que se somam mês a mês." class="palavras titulo-lg">
@@ -263,13 +263,7 @@
     </h2>
       <p class="suave" data-revelar data-c-impacto>Marca, site e anúncios no mesmo plano mudam os números do cliente. Aqui está o que esse trabalho conjunto já entregou.</p>
     </div>
-
-    <div class="bento" data-c-impacto>
-      <!-- Citação -->
-      <figure class="bloco citacao" data-revelar data-tema="escuro" data-c-impacto>
-        <div class="luz luz-chamada" aria-hidden="true" data-c-fundo-luz>
-  <canvas data-luz="chamada" data-c-fundo-luz></canvas>
-</div>
+      <figure class="citacao" data-revelar style="--atraso:200ms" data-c-impacto>
         <svg class="aspas" viewBox="0 0 48 36" aria-hidden="true" data-c-impacto><path d="M0 36V21C0 9 6 2 18 0l2 5c-6 2-9 6-9 12h8v19H0Zm28 0V21C28 9 34 2 46 0l2 5c-6 2-9 6-9 12h8v19H28Z" fill="currentColor" data-c-impacto></path></svg>
         <blockquote data-c-impacto>Não entregamos peças soltas. Cada projeto é uma parceria em que marca, site e anúncios trabalham pela mesma meta.</blockquote>
         <figcaption data-c-impacto>
@@ -300,9 +294,17 @@
           <span data-c-impacto><strong data-c-impacto>Equipe Nexus</strong><span data-c-impacto>Estratégia, design e tecnologia</span></span>
         </figcaption>
       </figure>
+    </div>
 
-      <!-- Projetos: barras -->
-      <div class="bloco grafico barras-bloco" data-grafico data-revelar style="--atraso:120ms" data-c-impacto>
+    <!-- Três lâminas de vidro empilhadas: os resultados se somam -->
+    <div class="pilha" data-c-impacto>
+      <div class="orbes" aria-hidden="true" data-c-impacto>
+        <span class="orbe orbe-roxo" data-c-impacto></span>
+        <span class="orbe orbe-verde" data-c-impacto></span>
+        <span class="orbe orbe-laranja" data-c-impacto></span>
+        <span class="orbe orbe-lilas" data-c-impacto></span>
+      </div>
+      <div class="lamina grafico barras-bloco" data-grafico data-revelar style="--n:0;--atraso:0ms" data-c-impacto>
         <p class="numero" data-c-impacto><span data-contar="120" data-c-impacto>120</span>+</p>
         <p class="rotulo" data-c-impacto>projetos entregues</p>
         <div class="barras" role="img" aria-label="Projetos entregues por mês nos últimos 12 meses, em alta" data-c-impacto>
@@ -310,8 +312,7 @@
         </div>
       </div>
 
-      <!-- Renovação: anel -->
-      <div class="bloco grafico anel-bloco" data-grafico data-revelar style="--atraso:240ms" data-c-impacto>
+      <div class="lamina grafico anel-bloco" data-grafico data-revelar style="--n:1;--atraso:140ms" data-c-impacto>
         <div class="anel" style="--pct:87" data-c-impacto>
           <svg viewBox="0 0 120 120" aria-hidden="true" data-c-impacto>
             <defs data-c-impacto>
@@ -327,8 +328,7 @@
         <p class="rotulo" data-c-impacto>dos clientes seguem com a gente depois do primeiro projeto</p>
       </div>
 
-      <!-- Alcance: linha -->
-      <div class="bloco grafico linha-bloco" data-grafico data-revelar style="--atraso:360ms" data-c-impacto>
+      <div class="lamina grafico linha-bloco" data-grafico data-revelar style="--n:2;--atraso:280ms" data-c-impacto>
         <div class="linha-texto" data-c-impacto>
           <p class="numero" data-c-impacto><span data-contar="3.2" data-casas="1" data-c-impacto>3,2</span>x</p>
           <p class="rotulo" data-c-impacto>crescimento médio de alcance dos clientes nos seis primeiros meses</p>

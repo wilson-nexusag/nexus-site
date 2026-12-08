@@ -3,6 +3,13 @@
 export function iniciarNumeros(reduzido) {
   const blocos = document.querySelectorAll("[data-grafico]");
   if (!blocos.length) return;
+  // Vidro dos cartões: o reflexo segue o mouse (--mx/--my, lidos em impacto.css)
+  blocos.forEach((b) => b.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    b.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
   const formatar = (n, casas) => n.toLocaleString("pt-BR", {
     minimumFractionDigits: casas,
     maximumFractionDigits: casas
