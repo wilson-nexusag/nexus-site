@@ -30,10 +30,24 @@ document.querySelectorAll("[data-linha-tempo]").forEach((linha) => {
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     grad.setAttribute("y2", String(h));
     const primeiro = pts[0], ultimo = pts[pts.length - 1];
+    /* A curva não passa por cima dos textos: desce reta pela coluna dos nós (ao lado do texto)
+       e cruza de um lado ao outro só onde não há texto no caminho. */
+    const caixas = etapas.map((e) => {
+      const r = e.getBoundingClientRect();
+      return { topo: r.top - base.top, fim: r.bottom - base.top };
+    });
+    const folga = 10;
     let d = `M ${primeiro.x} 0 L ${primeiro.x} ${primeiro.y}`;
     for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1], b = pts[i], meio = (b.y - a.y) / 2;
-      d += ` C ${a.x} ${a.y + meio} ${b.x} ${b.y - meio} ${b.x} ${b.y}`;
+      const a = pts[i - 1], b = pts[i];
+      // O texto fica à direita de cada nó. Indo para a direita, a curva espera o texto de cima quase acabar (no início ela mal sai da coluna)
+      // e pode chegar ao nó de baixo pela esquerda dele; indo para a esquerda, sai do nó na hora e
+      // só precisa chegar antes do texto de baixo começar. Assim a curva usa quase toda a altura e fica suave.
+      const praDireita = b.x > a.x;
+      const y1 = praDireita ? Math.max(a.y, caixas[i - 1].fim - 3 * folga) : a.y;
+      const y2 = Math.max(y1 + 1, praDireita ? b.y : Math.min(b.y, caixas[i].topo - folga));
+      const meio = (y2 - y1) / 2;
+      d += ` L ${a.x} ${y1} C ${a.x} ${y1 + meio} ${b.x} ${y2 - meio} ${b.x} ${y2} L ${b.x} ${b.y}`;
     }
     d += ` L ${ultimo.x} ${h}`;
     caminhos.forEach((c) => c.setAttribute("d", d));

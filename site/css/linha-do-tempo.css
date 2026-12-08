@@ -24,7 +24,7 @@
 }
 
 /* Etapas alternando de lado */
-ol[data-c-linha-do-tempo] { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(4rem, 10vh, 7rem); }
+ol[data-c-linha-do-tempo] { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(5rem, 13vh, 8.5rem); } /* o vão é onde a curva cruza de lado */
 .etapa[data-c-linha-do-tempo] { position: relative; display: grid; grid-template-columns: var(--no) minmax(0, 1fr); gap: clamp(1.1rem, 2.5vw, 2rem); align-items: start; max-width: 32rem; }
 .etapa[data-c-linha-do-tempo]:nth-child(even) { margin-left: var(--desvio); }
 .no[data-c-linha-do-tempo] {
