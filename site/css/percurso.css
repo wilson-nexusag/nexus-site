@@ -103,14 +103,20 @@
 /* ===== Desenhos de cada etapa. O estado sem animação é o desenho pronto; as animações partem do começo. ===== */
 .arte[data-c-percurso] * { animation-fill-mode: backwards; }
 
-/* Diagnóstico: a varredura passa pelo público e acha um grupo */
-.arte-diagnostico[data-c-percurso] .achados circle { fill: var(--cor); transform-box: fill-box; transform-origin: center; animation: pc-acender 0.6s var(--ease) var(--d); }
-.arte-diagnostico[data-c-percurso] .achados .solto { opacity: 0.5; }
-.arte-diagnostico[data-c-percurso] .foco { fill: none; stroke: var(--cor); stroke-width: 2; stroke-dasharray: 1; animation: pc-desenhar 0.9s var(--ease) 2.9s; }
-.arte-diagnostico[data-c-percurso] .varredura { opacity: 0; animation: pc-varrer 3s var(--ease-suave) 0.1s; }
+/* Diagnóstico: um radar de cinco eixos se desenha, a medição corre do centro até a ponta de cada eixo,
+   a forma da marca hoje se preenche e um anel marca o ponto mais fraco (por onde começar) */
+.arte-diagnostico[data-c-percurso] .rede path { fill: none; stroke: currentColor; stroke-opacity: 0.2; stroke-width: 1.5; stroke-linejoin: round; stroke-dasharray: 1; animation: pc-desenhar 0.9s var(--ease) var(--d); }
+.arte-diagnostico[data-c-percurso] .eixos line { stroke: currentColor; stroke-opacity: 0.2; stroke-width: 1.5; stroke-dasharray: 1; animation: pc-desenhar 0.7s var(--ease) 0.6s; }
+.arte-diagnostico[data-c-percurso] .medidas circle { fill: var(--cor); animation: pc-medir 0.8s var(--ease) var(--d); }
+.arte-diagnostico[data-c-percurso] .area { fill: var(--cor); fill-opacity: 0.16; transform-box: view-box; transform-origin: 160px 110px; animation: pc-crescer 1s var(--ease) 3s; }
+.arte-diagnostico[data-c-percurso] .contorno { fill: none; stroke: var(--cor); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; animation: pc-desenhar 1s var(--ease-suave) 3s; }
+.arte-diagnostico[data-c-percurso] .aqui { fill: none; stroke: var(--cor); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pc-acender 0.6s var(--ease) 4.1s; }
+.arte-diagnostico[data-c-percurso] .aqui-pulso { fill: none; stroke: var(--cor); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: pc-aqui 1.8s var(--ease-suave) 4.7s infinite; }
+@keyframes pc-aqui { from { opacity: 0.7; scale: 1; } to { opacity: 0; scale: 2.2; } }
 @keyframes pc-acender { from { scale: 0; opacity: 0; } }
 @keyframes pc-desenhar { from { stroke-dashoffset: 1; } }
-@keyframes pc-varrer { from { opacity: 1; transform: translateX(0); } 92% { opacity: 1; } to { opacity: 0; transform: translateX(380px); } }
+@keyframes pc-medir { from { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes pc-crescer { from { opacity: 0; transform: scale(0.15); } }
 
 /* Estratégia: entre vários caminhos possíveis, uma rota se desenha */
 .arte-estrategia[data-c-percurso] .opcoes { fill: none; stroke: currentColor; stroke-opacity: 0.22; stroke-width: 1.5; stroke-dasharray: 3 6; stroke-linecap: round; }
