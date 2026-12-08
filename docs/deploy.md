@@ -44,3 +44,4 @@ Os textos ficam direto no HTML das páginas. Alguns blocos se repetem em várias
 | Estilo de uma parte | `site/css/<parte>.css` (ex.: `faq.css`, `rodape.css`) |
 | Animações e comportamento | `site/js/` (a entrada é `motion.js`) |
 | Domínio final | `<link rel="canonical">` no `<head>` de cada página |
+| Chat da Nexus (textos, respostas, número do WhatsApp) | `site/js/chatbot.js`: listas `SERVICOS` e `DUVIDAS`, passos em `PASSOS` e o número em `WHATSAPP` (o mesmo do rodapé: ao trocar um, troque o outro). As respostas de dúvidas repetem o FAQ de `site/servicos/index.html` |

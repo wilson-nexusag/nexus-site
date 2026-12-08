@@ -94,3 +94,16 @@ Todas as animações respeitam `prefers-reduced-motion`.
 ## Fora por enquanto
 - **Depoimentos e logos de clientes:** só com dados reais (a regra proíbe inventar).
 - **Time além dos sócios:** só com pessoas e fotos reais.
+
+## Chat da Nexus (todas as páginas)
+Botão flutuante no canto de baixo à direita, com o símbolo da Nexus sobre o navy e um anel nas quatro cores. Ao abrir, os pontos e as ligações se recolhem e o X central vira o botão de fechar. A janela abre num círculo a partir do botão (como a troca de tema). No topo, o logotipo sobre uma luz das quatro cores.
+- **Conversa guiada:** a Nexus pergunta "O que podemos fazer por você?" com as opções Serviços, Dúvidas, Outro assunto e Falar com a equipe.
+  - **Serviços:** os 7 serviços e o Pacote completo. Cada um mostra o subtítulo e faz uma pergunta de triagem (ex.: em Criação de sites, "Primeiro site, refazer o atual ou página de vendas?"). Sites e Identidade visual também levam a `/projetos/`.
+  - **Dúvidas:** as perguntas do FAQ de Serviços, com as mesmas respostas, mais "Quanto custa?" (o valor depende do escopo, sem preço).
+  - **Outro assunto:** a pessoa escreve do jeito dela; se o texto falar de um serviço ou de uma dúvida, o chat reconhece e confirma.
+- **Texto livre a qualquer momento:** palavras-chave simples (site, logo, anúncio, preço, prazo, WhatsApp...) levam ao serviço ou à dúvida certa; o que o chat não reconhece segue para a equipe.
+- **Triagem para o WhatsApp:** no fim, a Nexus pede o nome (dá para pular) e mostra o resumo (nome, assunto, detalhe) com o botão "Continuar no WhatsApp", que abre o wa.me com a mensagem já escrita.
+- Enquanto a Nexus "digita", os quatro pontos do símbolo acendem em losango, na ordem da marca.
+- A conversa fica salva na aba (sessionStorage) e continua ao trocar de página. Um convite aparece uma vez por visita, depois de 9 segundos, se o chat ainda não foi aberto.
+- Sem JS, o chat não aparece (o WhatsApp continua no rodapé). Com "reduzir movimento", nada anima.
+- Os textos ficam em `site/js/chatbot.js` (listas `SERVICOS`, `DUVIDAS` e `PASSOS`) e são provisórios. Estilo em `site/css/chatbot.css`.

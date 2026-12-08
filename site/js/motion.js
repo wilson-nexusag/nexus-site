@@ -15,6 +15,7 @@ import { iniciarVideos } from "./video.js";
 import { iniciarInstagram } from "./instagram.js";
 import { iniciarLogoOnda } from "./logo-onda.js";
 import { iniciarEspelho } from "./espelho.js";
+import { iniciarChatbot } from "./chatbot.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -60,6 +61,8 @@ iniciarLogoOnda(reduzido);
 iniciarAlcance(reduzido);
 /* Sobre: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);
+/* Chat da Nexus: tira dúvidas e leva ao WhatsApp com um resumo pronto */
+iniciarChatbot(reduzido);
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll("[data-revelar], [data-palavras], [data-revelar-simbolo]");
 if ("IntersectionObserver" in window && !reduzido) {
