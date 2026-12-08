@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="/css/fundo-alcance.css">
     <link rel="stylesheet" href="/css/arte-projeto.css">
     <link rel="stylesheet" href="/css/topo-pagina.css">
-    <link rel="stylesheet" href="/css/processo.css">
+    <link rel="stylesheet" href="/css/percurso.css">
     <link rel="stylesheet" href="/css/simbolo.css">
     <link rel="stylesheet" href="/css/pagina-sobre.css">
     <link rel="stylesheet" href="/css/chamada.css">
@@ -288,41 +288,129 @@
       <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">resultado.</span></span> 
     </h2>
     </div>
-    <div class="processo" data-arrastar tabindex="0" aria-label="Etapas do processo, role para os lados" data-c-processo>
-  <ol data-c-processo>
-    <li class="cartao" data-revelar style="--atraso:0ms" data-c-processo>
-        <p class="fase" data-c-processo>Diagnóstico</p>
-        <h3 data-c-processo>Entendemos o negócio, o público e onde a sua marca está hoje.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:110ms" data-c-processo>
-        <p class="fase" data-c-processo>Estratégia</p>
-        <h3 data-c-processo>Definimos objetivo, canais e o que vai ser feito primeiro.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:220ms" data-c-processo>
-        <p class="fase" data-c-processo>Criação</p>
-        <h3 data-c-processo>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:330ms" data-c-processo>
-        <p class="fase" data-c-processo>Lançamento</p>
-        <h3 data-c-processo>Colocamos tudo no ar com campanhas e medição configuradas.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:440ms" data-c-processo>
-        <p class="fase" data-c-processo>Otimização</p>
-        <h3 data-c-processo>Acompanhamos os números e ajustamos o que pode render mais.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i>
-        </div>
-      </li>
-  </ol>
-</div>
+    <div class="container percurso-palco" data-revelar data-c-percurso>
+      <ol class="percurso" data-percurso aria-label="Etapas do processo, do diagnóstico à otimização" data-c-percurso>
+        <li class="etapa" data-cor="roxo" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-diagnostico" aria-controls="pc-corpo-diagnostico" aria-expanded="true" data-c-percurso><span data-c-percurso>Diagnóstico</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-diagnostico" role="region" aria-labelledby="pc-aba-diagnostico" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Entendemos o negócio, o público e onde a sua marca está hoje.</p>
+              <svg class="arte arte-diagnostico" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <defs>
+                  <pattern id="pc-publico" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.8" fill="currentColor" opacity="0.22"/></pattern>
+                  <linearGradient id="pc-varredura" x1="0" x2="1"><stop offset="0" style="stop-color:var(--cor);stop-opacity:0"/><stop offset="1" style="stop-color:var(--cor);stop-opacity:0.25"/></linearGradient>
+                </defs>
+                <rect width="320" height="220" fill="url(#pc-publico)"/>
+                <g class="achados">
+                  <circle cx="130" cy="90" r="4.5" style="--d:1.03s"/><circle cx="130" cy="110" r="4.5" style="--d:1.03s"/>
+                  <circle cx="150" cy="90" r="4.5" style="--d:1.18s"/><circle cx="150" cy="110" r="4.5" style="--d:1.18s"/><circle cx="150" cy="130" r="4.5" style="--d:1.18s"/>
+                  <circle cx="170" cy="70" r="4.5" style="--d:1.34s"/><circle cx="170" cy="110" r="4.5" style="--d:1.34s"/>
+                  <circle cx="190" cy="90" r="4.5" style="--d:1.5s"/><circle cx="190" cy="110" r="4.5" style="--d:1.5s"/>
+                  <circle class="solto" cx="50" cy="170" r="3.5" style="--d:0.39s"/><circle class="solto" cx="70" cy="30" r="3.5" style="--d:0.55s"/>
+                  <circle class="solto" cx="250" cy="170" r="3.5" style="--d:1.97s"/><circle class="solto" cx="270" cy="50" r="3.5" style="--d:2.13s"/>
+                </g>
+                <rect class="foco" x="114" y="54" width="92" height="92" rx="16" pathLength="1"/>
+                <g class="varredura"><rect x="-60" width="60" height="220" fill="url(#pc-varredura)"/><rect x="-2" width="2" height="220" style="fill:var(--cor)"/></g>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="laranja" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-estrategia" aria-controls="pc-corpo-estrategia" aria-expanded="true" data-c-percurso><span data-c-percurso>Estratégia</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-estrategia" role="region" aria-labelledby="pc-aba-estrategia" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Definimos objetivo, canais e o que vai ser feito primeiro.</p>
+              <svg class="arte arte-estrategia" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <path class="opcoes" d="M30 175L62 105L90 40L170 60L290 40M62 105L120 150L170 60M170 60L195 125M120 150L245 180L250 90M170 60L250 90M195 125L245 180"/>
+                <path class="rota" d="M30 175L120 150L195 125L250 90L290 40" pathLength="1"/>
+                <g class="pontos">
+                  <circle cx="62" cy="105" r="5"/><circle cx="90" cy="40" r="5"/><circle cx="170" cy="60" r="5"/><circle cx="245" cy="180" r="5"/>
+                  <circle class="escolhido" cx="30" cy="175" r="6" style="--d:0.8s"/><circle class="escolhido" cx="120" cy="150" r="6" style="--d:1.6s"/>
+                  <circle class="escolhido" cx="195" cy="125" r="6" style="--d:2.28s"/><circle class="escolhido" cx="250" cy="90" r="6" style="--d:2.84s"/>
+                  <circle class="escolhido" cx="290" cy="40" r="6" style="--d:3.4s"/>
+                </g>
+                <circle class="chegada" cx="290" cy="40" r="13"/>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="verde" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-criacao" aria-controls="pc-corpo-criacao" aria-expanded="true" data-c-percurso><span data-c-percurso>Criação</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-criacao" role="region" aria-labelledby="pc-aba-criacao" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</p>
+              <svg class="arte arte-criacao" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <g class="peca" style="--dx:-40px;--dy:30px;--r:-9deg;--d:0.2s">
+                  <rect class="moldura" x="20" y="24" width="170" height="112" rx="10"/><path class="moldura" d="M20 42H190"/>
+                  <rect class="tinta" x="34" y="56" width="80" height="36" rx="6"/>
+                  <rect class="neutro" x="34" y="102" width="120" height="6" rx="3"/><rect class="neutro" x="34" y="114" width="90" height="6" rx="3"/>
+                </g>
+                <g class="peca" style="--dx:50px;--dy:-24px;--r:12deg;--d:0.5s">
+                  <rect class="moldura" x="210" y="24" width="90" height="90" rx="10"/>
+                  <circle class="tinta" cx="255" cy="62" r="20"/><rect class="neutro" x="224" y="96" width="62" height="6" rx="3"/>
+                </g>
+                <g class="peca" style="--dx:30px;--dy:40px;--r:-20deg;--d:0.8s">
+                  <circle class="moldura" cx="250" cy="170" r="30"/><circle class="tinta" cx="250" cy="170" r="12"/>
+                </g>
+                <g class="peca" style="--dx:-30px;--dy:44px;--r:7deg;--d:1.1s">
+                  <rect class="tinta" x="20" y="158" width="150" height="10" rx="5"/>
+                  <rect class="neutro" x="20" y="176" width="170" height="6" rx="3"/><rect class="neutro" x="20" y="190" width="130" height="6" rx="3"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="lilas" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-lancamento" aria-controls="pc-corpo-lancamento" aria-expanded="true" data-c-percurso><span data-c-percurso>Lançamento</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-lancamento" role="region" aria-labelledby="pc-aba-lancamento" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Colocamos tudo no ar com campanhas e medição configuradas.</p>
+              <svg class="arte arte-lancamento" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <g class="ondas"><circle cx="160" cy="110" r="10"/><circle cx="160" cy="110" r="10" style="--d:1s"/><circle cx="160" cy="110" r="10" style="--d:2s"/></g>
+                <g class="publico">
+                  <circle cx="190" cy="140" r="4" style="--d:0.88s"/><circle cx="120" cy="130" r="4" style="--d:0.95s"/><circle cx="110" cy="90" r="4" style="--d:1.2s"/>
+                  <circle cx="230" cy="110" r="4" style="--d:1.64s"/><circle cx="150" cy="40" r="4" style="--d:1.66s"/><circle cx="220" cy="60" r="4" style="--d:1.86s"/>
+                  <circle cx="160" cy="190" r="4" style="--d:1.91s"/><circle cx="200" cy="180" r="4" style="--d:1.93s"/><circle cx="100" cy="170" r="4" style="--d:2.04s"/>
+                  <circle cx="70" cy="110" r="4" style="--d:2.18s"/><circle cx="270" cy="140" r="4" style="--d:2.84s"/><circle cx="60" cy="50" r="4" style="--d:2.91s"/>
+                  <circle cx="275" cy="75" r="4" style="--d:3s"/><circle cx="250" cy="30" r="4" style="--d:3s"/><circle cx="40" cy="130" r="4" style="--d:3.05s"/>
+                </g>
+                <circle class="origem-anel" cx="160" cy="110" r="15"/><circle class="origem" cx="160" cy="110" r="7"/>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="ciclo" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-otimizacao" aria-controls="pc-corpo-otimizacao" aria-expanded="true" data-c-percurso><span data-c-percurso>Otimização</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-otimizacao" role="region" aria-labelledby="pc-aba-otimizacao" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Acompanhamos os números e ajustamos o que pode render mais.</p>
+              <svg class="arte arte-otimizacao" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <defs>
+                  <linearGradient id="pc-ciclo" x1="0" x2="1"><stop offset="0" stop-color="#6d3df2"/><stop offset="0.38" stop-color="#ff8a3d"/><stop offset="0.7" stop-color="#15803d"/><stop offset="1" stop-color="#8a5cff"/></linearGradient>
+                </defs>
+                <path class="base" d="M20 195H300"/>
+                <g class="barras">
+                  <rect x="30" y="125" width="22" height="70" rx="4" style="--a:0.86;--d:0s"/><rect x="70" y="110" width="22" height="85" rx="4" style="--a:0.47;--d:0.08s"/>
+                  <rect x="110" y="100" width="22" height="95" rx="4" style="--a:0.95;--d:0.16s"/><rect x="150" y="85" width="22" height="110" rx="4" style="--a:0.5;--d:0.24s"/>
+                  <rect x="190" y="75" width="22" height="120" rx="4" style="--a:0.58;--d:0.32s"/><rect x="230" y="55" width="22" height="140" rx="4" style="--a:0.46;--d:0.4s"/>
+                  <rect x="270" y="35" width="22" height="160" rx="4" style="--a:0.56;--d:0.48s"/>
+                </g>
+                <polyline class="tendencia" points="41,125 81,110 121,100 161,85 201,75 241,55 281,35" pathLength="1"/>
+                <circle class="topo" cx="281" cy="35" r="6"/>
+              </svg>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div class="percurso-rodape" data-c-percurso>
+        <button type="button" class="percurso-controle" data-percurso-controle hidden data-c-percurso>Pausar</button>
+      </div>
+    </div>
   </section>
 
   <section class="secao chamada" data-c-chamada>

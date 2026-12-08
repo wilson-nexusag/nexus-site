@@ -10,6 +10,7 @@ import { iniciarIdentidade } from "./identidade.js";
 import { iniciarHelices } from "./helice.js";
 import { iniciarEtapas } from "./etapas.js";
 import { iniciarAlcance } from "./alcance.js";
+import { iniciarPercurso } from "./percurso.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -43,6 +44,8 @@ iniciarIdentidade(lenis);
 iniciarHelices(lenis, reduzido, podeHover);
 /* Serviços: "Como trabalhamos" monta o símbolo da Nexus com a rolagem */
 iniciarEtapas(lenis, reduzido);
+/* Sobre: "Como trabalhamos" abre as etapas uma a uma, com um sinal correndo pela linha */
+iniciarPercurso(reduzido);
 /* Fundo de alcance das seções de conteúdo */
 iniciarAlcance(reduzido);
 /* Seção Impacto: gráficos e números que contam ao entrar na tela */
@@ -165,7 +168,7 @@ if (podeHover && !reduzido) {
     });
   });
 }
-/* Faixas arrastáveis (projetos e processo) */
+/* Faixas arrastáveis */
 document.querySelectorAll("[data-arrastar]").forEach((faixa) => {
   let inicioX = 0;
   let inicioScroll = 0;

@@ -1,0 +1,207 @@
+/* percurso: estilos desta parte do site. Valem só para os elementos com o atributo data-c-percurso.
+   "Como trabalhamos" da página Sobre: as cinco etapas são painéis que se abrem um de cada vez.
+   Um sinal corre pela linha que liga os nós das etapas; quando chega ao próximo nó, o painel
+   seguinte se abre. Cada painel aberto tem um desenho próprio que se anima. A ordem aparece pela
+   linha e pela posição, nunca por número. Sem JS, as cinco etapas aparecem abertas, em lista.
+   Comportamento em js/percurso.js (ele cria a linha, .percurso-trilho, e liga a classe .pronto). */
+
+/* Cores de cada etapa: --cor sobre o cartão claro, --cor-luz sobre o fundo da seção */
+.etapa[data-cor='roxo'][data-c-percurso] { --cor: var(--roxo); --cor-luz: var(--roxo-medio); }
+.etapa[data-cor='laranja'][data-c-percurso] { --cor: var(--laranja); --cor-luz: var(--laranja); }
+.etapa[data-cor='verde'][data-c-percurso] { --cor: var(--verde-escuro); --cor-luz: var(--verde); }
+.etapa[data-cor='lilas'][data-c-percurso] { --cor: var(--roxo-medio); --cor-luz: var(--lilas); }
+.etapa[data-cor='ciclo'][data-c-percurso] { --cor: var(--roxo); --cor-luz: var(--roxo-medio); }
+[data-tema='claro'] .etapa[data-c-percurso] { --cor-luz: var(--cor); }
+
+.percurso-palco[data-c-percurso] { --trilho: rgb(140 134 152 / 0.55); position: relative; isolation: isolate; margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+.percurso[data-c-percurso] {
+  --vao: 0.75rem; --no: 14px; --no-x: 1.6rem; --no-y: 2.2rem;
+  list-style: none; margin: 0; padding: 0; display: grid; gap: var(--vao);
+}
+
+/* Painel: claro (cartão) quando aberto; escuro, da cor da seção, quando fechado */
+.etapa[data-c-percurso] {
+  --fundo-etapa: var(--carta); --tinta: var(--cor);
+  position: relative; overflow: hidden; border-radius: 24px;
+  background: var(--fundo-etapa); color: var(--carta-texto);
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease), flex-grow 0.95s var(--ease), box-shadow 0.6s var(--ease);
+}
+.pronto .etapa[data-c-percurso]:not(.ativo) { --fundo-etapa: var(--superficie); --tinta: var(--cor-luz); color: var(--texto); }
+.pronto .etapa[data-c-percurso]:not(.ativo):hover { --fundo-etapa: var(--superficie-2); }
+.pronto .etapa.ativo[data-c-percurso] { box-shadow: 0 40px 70px -50px rgb(var(--destaque-rgb) / 0.4); }
+
+/* Nó da etapa: vazio no futuro, cheio quando o sinal já passou, com anel quando é a etapa atual */
+.no[data-c-percurso] {
+  position: absolute; z-index: 3; left: var(--no-x); top: var(--no-y); width: var(--no); height: var(--no);
+  translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: var(--tinta); border: 2px solid var(--tinta);
+  transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease), scale 0.5s var(--ease);
+}
+.etapa[data-cor='ciclo'] .no[data-c-percurso] { background: conic-gradient(var(--ponto-topo) 0 25%, var(--laranja) 0 50%, var(--ponto-base) 0 75%, var(--ponto-esq) 0); border-color: transparent; }
+.pronto .etapa[data-c-percurso]:not(.ativo):not(.feito) .no[data-c-percurso] { background: var(--fundo-etapa); border-color: var(--trilho); }
+.pronto .etapa[data-c-percurso]:not(.ativo):hover .no[data-c-percurso] { scale: 1.25; }
+.pronto .etapa.ativo .no[data-c-percurso]::after {
+  content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1.5px solid var(--tinta);
+  animation: pc-pulso 2.2s var(--ease) infinite;
+}
+@keyframes pc-pulso { from { opacity: 0.7; scale: 0.6; } to { opacity: 0; scale: 1.6; } }
+
+/* Nome da etapa: o botão que abre o painel */
+.etapa-nome[data-c-percurso] { margin: 0; font-size: inherit; }
+.etapa-aba[data-c-percurso] {
+  display: block; width: 100%; margin: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: left;
+  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); letter-spacing: -0.02em; line-height: 1.1;
+  font-size: 1.45rem; padding: 1.4rem 1.25rem 1.4rem calc(var(--no-x) + 1.3rem);
+}
+.etapa-aba[data-c-percurso]:focus-visible { outline: none; }
+.etapa[data-c-percurso]:has(.etapa-aba:focus-visible) { outline: 2px solid var(--foco); outline-offset: 3px; }
+
+/* Conteúdo do painel */
+/* Sem padding embaixo: no acordeão a linha fechada tem altura zero, e o padding sobraria. O espaço vem da margem do desenho. */
+.etapa-dentro[data-c-percurso] { padding: 0 1.25rem 0 calc(var(--no-x) + 1.3rem); }
+.etapa-texto[data-c-percurso] {
+  font-family: var(--fonte-titulo); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15;
+  font-size: clamp(1.3rem, 1rem + 0.9vw, 1.85rem); max-width: 21ch; margin: 0;
+}
+.arte[data-c-percurso] { display: block; width: min(100%, 340px); height: auto; margin: 1.5rem 0; color: var(--carta-texto); overflow: visible; }
+
+/* Linha que liga os nós (criada pelo JS). O preenchimento passa de uma cor a outra em cada nó (o degradê vem do JS). */
+.percurso-trilho[data-c-percurso] {
+  position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none;
+  width: 2px; height: 2px; background: var(--trilho);
+}
+.percurso-trilho[data-c-percurso] > i {
+  position: absolute; left: 0; top: 0; border-radius: 2px;
+  background: var(--ponto-topo);
+}
+.percurso-trilho[data-c-percurso] > b {
+  position: absolute; width: 9px; height: 9px; translate: -50% -50%; border-radius: 50%;
+  background: var(--papel); box-shadow: 0 0 0 4px rgb(var(--destaque-rgb) / 0.25), 0 0 18px 4px rgb(var(--destaque-rgb) / 0.7);
+  opacity: 0; transition: opacity 0.4s var(--ease);
+}
+.percurso.rodando + .percurso-trilho[data-c-percurso] > b { opacity: 1; }
+/* Anel do resultado, no fim da linha: aparece com a última etapa e se acende quando o sinal chega */
+.percurso-trilho[data-c-percurso] > s {
+  position: absolute; width: 22px; height: 22px; translate: -50% -50%; border-radius: 50%;
+  border: 2px solid var(--trilho); background: var(--carta); opacity: 0; scale: 0.4;
+  transition: opacity 0.5s var(--ease), scale 0.6s var(--ease), border-color 0.5s var(--ease);
+}
+.percurso.no-fim + .percurso-trilho[data-c-percurso] > s { opacity: 1; scale: 1; }
+.percurso.completo + .percurso-trilho[data-c-percurso] > s { border-color: var(--ponto-topo); box-shadow: inset 0 0 0 4px var(--carta), inset 0 0 0 12px var(--ponto-topo); }
+
+/* Pausar, continuar, ver de novo */
+.percurso-rodape[data-c-percurso] { display: flex; justify-content: flex-end; margin-top: 1rem; min-height: 1.5rem; }
+.percurso-controle[data-c-percurso] {
+  border: 0; background: none; padding: 0.25rem 0; cursor: pointer; color: var(--texto-suave);
+  font: 600 0.92rem var(--fonte-texto); text-decoration: underline; text-decoration-color: rgb(var(--tinta-rgb) / 0.3); text-underline-offset: 0.3em;
+  transition: color 0.3s var(--ease), text-decoration-color 0.3s var(--ease);
+}
+.percurso-controle[data-c-percurso]:hover { color: var(--texto); text-decoration-color: currentColor; }
+.percurso-controle[data-c-percurso]:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; border-radius: 4px; }
+
+/* ===== Desenhos de cada etapa. O estado sem animação é o desenho pronto; as animações partem do começo. ===== */
+.arte[data-c-percurso] * { animation-fill-mode: backwards; }
+
+/* Diagnóstico: a varredura passa pelo público e acha um grupo */
+.arte-diagnostico[data-c-percurso] .achados circle { fill: var(--cor); transform-box: fill-box; transform-origin: center; animation: pc-acender 0.6s var(--ease) var(--d); }
+.arte-diagnostico[data-c-percurso] .achados .solto { opacity: 0.5; }
+.arte-diagnostico[data-c-percurso] .foco { fill: none; stroke: var(--cor); stroke-width: 2; stroke-dasharray: 1; animation: pc-desenhar 0.9s var(--ease) 2.9s; }
+.arte-diagnostico[data-c-percurso] .varredura { opacity: 0; animation: pc-varrer 3s var(--ease-suave) 0.1s; }
+@keyframes pc-acender { from { scale: 0; opacity: 0; } }
+@keyframes pc-desenhar { from { stroke-dashoffset: 1; } }
+@keyframes pc-varrer { from { opacity: 1; transform: translateX(0); } 92% { opacity: 1; } to { opacity: 0; transform: translateX(380px); } }
+
+/* Estratégia: entre vários caminhos possíveis, uma rota se desenha */
+.arte-estrategia[data-c-percurso] .opcoes { fill: none; stroke: currentColor; stroke-opacity: 0.22; stroke-width: 1.5; stroke-dasharray: 3 6; stroke-linecap: round; }
+.arte-estrategia[data-c-percurso] .rota { fill: none; stroke: var(--cor); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: pc-desenhar 2.6s var(--ease-suave) 0.8s; }
+.arte-estrategia[data-c-percurso] .pontos circle { fill: var(--carta); stroke: currentColor; stroke-opacity: 0.35; stroke-width: 1.5; }
+.arte-estrategia[data-c-percurso] .pontos .escolhido { fill: var(--cor); stroke: var(--cor); stroke-opacity: 1; animation: pc-escolher 0.5s var(--ease) var(--d); }
+.arte-estrategia[data-c-percurso] .chegada { fill: none; stroke: var(--cor); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pc-acender 0.7s var(--ease) 3.4s; }
+@keyframes pc-escolher { from { fill: var(--carta); stroke: currentColor; stroke-opacity: 0.35; } }
+
+/* Criação: peças soltas se encaixam e ganham a mesma cor */
+.arte-criacao[data-c-percurso] .peca { transform-box: view-box; animation: pc-encaixar 1.3s var(--ease) var(--d); }
+.arte-criacao[data-c-percurso] .moldura { fill: none; stroke: currentColor; stroke-opacity: 0.4; stroke-width: 1.5; }
+.arte-criacao[data-c-percurso] .neutro { fill: currentColor; fill-opacity: 0.14; }
+.arte-criacao[data-c-percurso] .tinta { fill: var(--cor); animation: pc-tingir 0.8s var(--ease) 2.5s; }
+@keyframes pc-encaixar { from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } }
+@keyframes pc-tingir { from { fill: rgb(30 18 64 / 0.14); } }
+
+/* Lançamento: ondas saem do centro e acendem o público por onde passam */
+.arte-lancamento[data-c-percurso] .ondas circle {
+  fill: none; stroke: var(--cor); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0;
+  transform-box: fill-box; transform-origin: center; animation: pc-onda 3s linear var(--d, 0s) infinite;
+}
+.arte-lancamento[data-c-percurso] .publico circle { fill: var(--cor); animation: pc-alcancar 0.5s var(--ease) var(--d); }
+.arte-lancamento[data-c-percurso] .origem { fill: var(--cor); }
+.arte-lancamento[data-c-percurso] .origem-anel { fill: none; stroke: var(--cor); stroke-opacity: 0.4; stroke-width: 1.5; }
+@keyframes pc-onda { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(12); } }
+@keyframes pc-alcancar { from { fill: rgb(30 18 64 / 0.16); } }
+
+/* Otimização: as barras sobem, são ajustadas e a tendência se desenha nas quatro cores */
+.arte-otimizacao[data-c-percurso] .base { stroke: currentColor; stroke-opacity: 0.25; stroke-width: 1.5; }
+.arte-otimizacao[data-c-percurso] .barras rect { fill: currentColor; fill-opacity: 0.12; transform-box: fill-box; transform-origin: bottom; animation: pc-ajustar 3.4s var(--ease) var(--d); }
+.arte-otimizacao[data-c-percurso] .tendencia { fill: none; stroke: url(#pc-ciclo); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: pc-desenhar 1.3s var(--ease-suave) 3.1s; }
+.arte-otimizacao[data-c-percurso] .topo { fill: var(--ponto-esq); transform-box: fill-box; transform-origin: center; animation: pc-acender 0.5s var(--ease) 4.3s; }
+@keyframes pc-ajustar { 0% { transform: scaleY(0); } 35%, 55% { transform: scaleY(var(--a)); } 85%, 100% { transform: scaleY(1); } }
+
+/* Desenho de painel fechado fica parado: a animação recomeça sempre que ele abre */
+.pronto .etapa[data-c-percurso]:not(.ativo) .arte * { animation: none; }
+
+/* ===== Com JS, no celular: acordeão vertical, a linha desce pela esquerda ===== */
+.pronto .etapa-corpo[data-c-percurso] { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.8s var(--ease), visibility 0s 0.8s; }
+.pronto .etapa-dentro[data-c-percurso] { min-height: 0; overflow: hidden; opacity: 0; translate: 0 12px; transition: opacity 0.3s var(--ease-suave), translate 0.5s var(--ease); }
+.pronto .etapa.ativo .etapa-corpo[data-c-percurso] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.8s var(--ease); }
+.pronto .etapa.ativo .etapa-dentro[data-c-percurso] { opacity: 1; translate: none; transition: opacity 0.6s var(--ease-suave) 0.25s, translate 0.8s var(--ease) 0.25s; }
+.pronto .etapa.ativo .etapa-aba[data-c-percurso] { cursor: default; }
+
+/* ===== Com JS, no computador: painéis lado a lado; o aberto ocupa o espaço que sobra ===== */
+@media (min-width: 901px) {
+  .percurso[data-c-percurso] { --vao: 0.75rem; --no-x: 2.6rem; --no-y: 2.5rem; --fechada: calc(2 * var(--no-x)); }
+  .percurso.pronto[data-c-percurso] {
+    --aberta: calc(min(100vw - 2 * var(--gutter), var(--largura)) - 4 * (var(--fechada) + var(--vao)));
+    display: flex; height: clamp(470px, 36vw, 540px);
+  }
+  .pronto .etapa[data-c-percurso] { flex: 0 0 var(--fechada); min-width: 0; }
+  .pronto .etapa.ativo[data-c-percurso] { flex-grow: 1; }
+
+  /* Fechado: o nome fica de pé no rodapé do painel, alinhado ao nó; o botão cobre o painel inteiro */
+  .pronto .etapa[data-c-percurso]:not(.ativo) .etapa-aba {
+    position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 0 1.75rem calc(var(--no-x) - 0.55em);
+    font-size: 1.15rem; letter-spacing: -0.01em; animation: pc-surgir-fechado 0.5s var(--ease-suave) 0.35s backwards;
+  }
+  .pronto .etapa[data-c-percurso]:not(.ativo) .etapa-aba span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+  /* Aberto: o nome cresce, deitado, abaixo da linha */
+  .pronto .etapa.ativo .etapa-aba[data-c-percurso] {
+    position: absolute; left: 0; top: calc(var(--no-y) + 1.6rem); width: var(--aberta); white-space: nowrap;
+    padding: 0 2rem 0 calc(var(--no-x) - var(--no) / 2); font-size: clamp(2.4rem, 1.2rem + 2.4vw, 3.6rem); letter-spacing: -0.035em;
+    animation: pc-surgir-aberto 0.7s var(--ease) 0.3s backwards;
+  }
+  @keyframes pc-surgir-fechado { from { opacity: 0; } }
+  @keyframes pc-surgir-aberto { from { opacity: 0; translate: 0 14px; } }
+
+  /* O conteúdo tem a largura do painel aberto desde o começo, então o texto não se rearruma enquanto ele cresce */
+  .pronto .etapa-corpo[data-c-percurso] { position: absolute; left: 0; top: calc(var(--no-y) + 1.6rem + clamp(2.4rem, 1.2rem + 2.4vw, 3.6rem) * 1.1 + 1.25rem); bottom: 0; width: var(--aberta); display: block; transition: visibility 0s 0.5s; }
+  .pronto .etapa.ativo .etapa-corpo[data-c-percurso] { transition: none; }
+  .pronto .etapa-dentro[data-c-percurso] {
+    height: 100%; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: 2rem;
+    padding: 0 2.5rem 2.25rem calc(var(--no-x) - var(--no) / 2); translate: 24px 0;
+  }
+  .pronto .etapa.ativo .etapa-dentro[data-c-percurso] { transition: opacity 0.7s var(--ease-suave) 0.4s, translate 0.9s var(--ease) 0.4s; }
+  .pronto .etapa-texto[data-c-percurso] { align-self: start; }
+  .pronto .arte[data-c-percurso] { margin: 0; width: 100%; }
+
+  /* Sem JS: as etapas em lista, cada uma em duas colunas */
+  .percurso:not(.pronto) .etapa-dentro[data-c-percurso] { padding-bottom: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 2rem; align-items: center; }
+  .percurso:not(.pronto) .arte[data-c-percurso] { margin: 0; }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .pronto .etapa-dentro[data-c-percurso] { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 1.25rem; padding-right: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etapa[data-c-percurso], .etapa[data-c-percurso] *, .percurso-trilho[data-c-percurso] > * { animation: none !important; transition: none !important; }
+  .arte-lancamento[data-c-percurso] .ondas { display: none; }
+}

@@ -22,6 +22,7 @@ Uma prévia de todas as páginas, mais objetiva:
 ## Sobre nós
 Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores, sócios e processo.
 - **Sócios ("Quem conduz a Nexus"):** entre "O que nos move" e "Como trabalhamos". Texto preso à esquerda e dois retratos desencontrados à direita, com nome, especialidade e cargo: Wallace Neander (Engenheiro de Dados, CEO) e Bianca Lima (Especialista em Marketing de Performance, CEO). Fotos em `site/sobre/` (`wallace-neander.jpg`, `bianca-lima.jpg`); o ponto de foco do recorte fica na variável `--foco` de cada `<img>`. Estilo em `site/css/pagina-sobre.css`.
+- **Como trabalhamos (percurso):** as cinco etapas são painéis que se abrem um de cada vez (no computador lado a lado, o aberto ocupa o espaço que sobra e os fechados mostram o nome de pé; no celular, acordeão vertical). Uma linha liga os nós das etapas e um sinal corre por ela; quando chega ao próximo nó, a etapa seguinte abre, e a linha fica pintada com a cor de cada etapa (Diagnóstico roxo, Estratégia laranja, Criação verde, Lançamento lilás, Otimização com as quatro). No fim da linha, o anel do resultado acende. Cada painel aberto tem um desenho próprio animado: varredura que acha um grupo no público, rota escolhida entre caminhos, peças que se encaixam com a mesma cor, ondas que alcançam o público e barras ajustadas com a tendência subindo. A sequência começa quando a seção aparece, espera com o mouse ou o foco em cima e para na Otimização; o botão abaixo pausa, continua ou recomeça. Clicar numa etapa ou usar as setas assume o controle. Sem JS, as etapas aparecem todas abertas, em lista; com movimento reduzido, nada anda sozinho. Estilo em `site/css/percurso.css`, comportamento em `site/js/percurso.js`.
 
 ## Serviços
 A página tem só três seções: a capa (espiral), "Como trabalhamos" e o FAQ. O formulário fica na página Contato.
@@ -31,7 +32,7 @@ A página tem só três seções: a capa (espiral), "Como trabalhamos" e o FAQ. 
   - **Identidade visual:** pranchas 3:2 de `site/identidade/`.
   
   Cada peça mantém a proporção dela. Texto da capa à esquerda, espiral no meio e, à direita, o serviço da peça da frente (nome da peça, nome do serviço, descrição e o que inclui); no celular, texto em cima e serviço embaixo, sem a lista. A rolagem gira a espiral, o verso aparece borrado atrás, o clique abre a peça em tela cheia; dá para arrastar e usar as setas. Sem JS, as peças viram uma grade. Os textos de cada serviço ficam nos atributos `data-tipo`, `data-sub` e `data-lista` dos botões da lista `.hx-fonte`. Estilo em `site/css/helice-criativos.css`, comportamento em `site/js/helice.js` (a espiral é desenhada em WebGL2 num único canvas, duas chamadas à GPU por quadro; se o navegador não tiver WebGL2, por exemplo com a aceleração de hardware desligada, ela é desenhada em Canvas 2D; o modo usado fica em `data-render` no trilho).
-- **Como trabalhamos:** a rolagem monta o símbolo da Nexus. O palco fica preso na tela; cada etapa acende um dos quatro pontos, na ordem da marca (Diagnóstico no roxo de cima, Estratégia no laranja, Criação no verde, Lançamento no lilás), e puxa a conexão até o próximo, com um sinal na ponta da linha. Na Otimização o ciclo fecha, o X central gira para o lugar e sinais passam a circular pelas conexões. Ao lado, o título da seção e as etapas: a atual grande, em itálico e na cor dela, com a descrição aberta; clicar numa etapa leva até ela. A sequência aparece pelo desenho, sem números. Sem JS, o símbolo vem pronto e todas as descrições abertas. Estilo em `site/css/etapas.css`, comportamento em `site/js/etapas.js`. (A página Sobre continua com os cartões de `site/css/processo.css`.)
+- **Como trabalhamos:** a rolagem monta o símbolo da Nexus. O palco fica preso na tela; cada etapa acende um dos quatro pontos, na ordem da marca (Diagnóstico no roxo de cima, Estratégia no laranja, Criação no verde, Lançamento no lilás), e puxa a conexão até o próximo, com um sinal na ponta da linha. Na Otimização o ciclo fecha, o X central gira para o lugar e sinais passam a circular pelas conexões. Ao lado, o título da seção e as etapas: a atual grande, em itálico e na cor dela, com a descrição aberta; clicar numa etapa leva até ela. A sequência aparece pelo desenho, sem números. Sem JS, o símbolo vem pronto e todas as descrições abertas. Estilo em `site/css/etapas.css`, comportamento em `site/js/etapas.js`. (A página Sobre usa outro componente, o percurso: veja acima.)
 - FAQ (acordeão).
 
 ## Projetos
@@ -72,14 +73,14 @@ O destino fica vazio por enquanto: o backend será configurado depois (ver [depl
 | Cartão grande que cresce ao rolar | Crevix ("Showreel") | Manifesto na Início, `[data-escala]` |
 | Menu de vidro fosco flutuante, texto que rola no hover | Crevix | `site/css/cabecalho.css` |
 | Botões com preenchimento que sobe e efeito magnético | Novo | `.botao` + `[data-magnetico]` |
-| Processo em cartões claros | Crevix | `site/css/processo.css` (ordem pela trilha de nós, sem números) |
+| Processo em painéis que se abrem, com sinal correndo pela linha das etapas | cardexpandcoll, progress-component e moderntimeline (Framer) | `site/css/percurso.css` + `site/js/percurso.js` (ordem pela linha de nós, sem números) |
 | FAQ em duas colunas de cartões claros | Crevix | `site/css/faq.css` |
 | Chamada final com fundo animado | Crevix | `site/css/chamada.css` |
 | Logo gigante no rodapé | Crevix | `site/css/rodape.css` |
 | Título revelado palavra por palavra | Crevix (todas as páginas) | atributo `data-palavras` (`site/js/motion.js`) |
 | Lista de serviços com prévia que segue o cursor | Crevix `/service` | `site/css/lista-servicos.css` |
 | Letreiro rolante | Kontra (logos) | `site/css/letreiro.css`, com o "X" do símbolo como separador |
-| Faixa horizontal arrastável | Kontra (processo) | `site/css/processo.css` |
+| Faixa horizontal arrastável | Kontra (processo) | `[data-arrastar]` em `site/js/motion.js` (sem uso no momento) |
 | Cartões empilhados ao rolar | Crevix `/project` | `site/css/identidade-visual.css` |
 | Estudo de caso de cada site (ficha, capa que cresce, galeria, próximos projetos) | Rovelle `/work/holla-brand-design` | `site/css/pagina-projeto.css` |
 | Mosaico com filtro por categoria | Crevix `/project` | fora do site atual |
