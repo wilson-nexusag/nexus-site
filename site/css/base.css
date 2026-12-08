@@ -203,6 +203,29 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
+/* Barra de rolagem: sem setas, puxador arredondado na cor de destaque do tema (laranja no escuro, roxo no claro),
+   mais forte ao passar o mouse. Vale para a página e para as áreas roláveis de dentro (janelas, faixas).
+   O trilho é transparente: mostra o fundo de quem rola (grafite, papel, superfície da janela).
+   Chrome, Edge e Safari: com scrollbar-color definido o Chrome ignora os ::-webkit-scrollbar e volta
+   à barra padrão do sistema (com setas), então o padrão só vale onde não há ::-webkit-scrollbar (Firefox). */
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--destaque-rgb) / 0.6) padding-box;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--destaque); }
+::-webkit-scrollbar-thumb:active { background-color: var(--destaque); border-width: 2px; }
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--destaque-rgb) / 0.6) transparent;
+  }
+}
+
 body {
   margin: 0;
   background: var(--fundo);
