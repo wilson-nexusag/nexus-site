@@ -115,7 +115,7 @@
 .numeros[data-c-pagina-sobre] { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--linha); }
 .numeros[data-c-pagina-sobre] > div[data-c-pagina-sobre] { padding: 2rem 2rem 0 0; display: grid; gap: 0.5rem; }
 .numeros[data-c-pagina-sobre] > div[data-c-pagina-sobre] + div[data-c-pagina-sobre] { padding-left: 2rem; border-left: 1px solid var(--linha); }
-.numeros[data-c-pagina-sobre] strong[data-c-pagina-sobre] { font-family: var(--fonte-titulo); font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--destaque); }
+.numeros[data-c-pagina-sobre] strong[data-c-pagina-sobre] { font-family: var(--fonte-titulo); font-variant-numeric: tabular-nums; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--destaque); }
 
 .mvv-topo[data-c-pagina-sobre] { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .mvv-topo[data-c-pagina-sobre] .mvv-simbolo { width: clamp(90px, 14vw, 170px); height: auto; flex: none; }
