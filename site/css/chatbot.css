@@ -59,8 +59,8 @@
 
 /* Rótulo que sai do botão ao passar o mouse */
 .cb-rotulo[data-c-chatbot] {
-  padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--superficie-2); color: var(--texto);
-  font-size: 0.88rem; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.4);
+  padding: 0.6rem 0.9rem; border-radius: 12px; color: var(--texto);
+  font-size: 0.88rem; font-weight: 600; white-space: nowrap;
   opacity: 0; transform: translateX(10px); pointer-events: none; transition: opacity 0.35s, transform 0.5s var(--ease);
 }
 @media (hover: hover) {
@@ -76,9 +76,7 @@
   right: clamp(0.85rem, 2vw, 1.6rem); bottom: calc(clamp(0.85rem, 2vw, 1.6rem) + 76px);
   width: min(400px, calc(100vw - 1.7rem)); height: min(600px, calc(100dvh - 210px)); min-height: 360px;
   display: flex; flex-direction: column; overflow: hidden;
-  background: var(--fundo); color: var(--texto);
-  border: 1px solid var(--linha); border-radius: var(--raio-grande);
-  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(var(--tinta-rgb) / 0.04);
+  color: var(--texto); border-radius: var(--raio-grande);
   clip-path: circle(0 at calc(100% - 31px) calc(100% + 45px));
   transition: clip-path 0.6s var(--ease);
 }
@@ -130,7 +128,7 @@
 
 .cb-avatar[data-c-chatbot] {
   display: grid; place-items: center; width: 30px; height: 30px; flex: none; align-self: flex-start;
-  border-radius: 10px; background: var(--superficie-2);
+  border-radius: 10px; background: rgb(var(--tinta-rgb) / 0.08); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 .cb-avatar[data-c-chatbot] .cb-simbolo { width: 23px; height: 23px; overflow: visible; }
 .cb-avatar[data-c-chatbot] .cb-ligacoes { stroke-width: 9; }
@@ -138,7 +136,8 @@
 
 .cb-bolha[data-c-chatbot] {
   max-width: 82%; padding: 0.7rem 0.95rem; border-radius: 16px 16px 16px 6px;
-  background: var(--superficie); color: var(--texto); font-size: 0.93rem; line-height: 1.5;
+  background: rgb(var(--tinta-rgb) / 0.08); color: var(--texto); font-size: 0.93rem; line-height: 1.5;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(var(--tinta-rgb) / 0.06);
   overflow-wrap: anywhere;
 }
 .cb-de-eu[data-c-chatbot] { justify-content: flex-end; }
@@ -193,11 +192,11 @@
 /* Campo de texto */
 .cb-campo[data-c-chatbot] {
   display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.7rem 0.75rem 0.75rem;
-  border-top: 1px solid var(--linha); background: var(--fundo);
+  border-top: 1px solid rgb(var(--tinta-rgb) / 0.1); background: rgb(var(--fundo-rgb) / 0.25);
 }
 .cb-campo[data-c-chatbot] input {
   flex: 1; min-width: 0; padding: 0.78rem 0.95rem; border-radius: 12px;
-  border: 1px solid var(--linha); background: var(--superficie); font-size: 0.95rem;
+  border: 1px solid rgb(var(--tinta-rgb) / 0.12); background: rgb(var(--tinta-rgb) / 0.06); font-size: 0.95rem;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 .cb-campo[data-c-chatbot] input::placeholder { color: var(--texto-suave); }
@@ -217,8 +216,7 @@
   position: fixed; z-index: 60; right: clamp(0.85rem, 2vw, 1.6rem); bottom: calc(clamp(0.85rem, 2vw, 1.6rem) + 76px);
   display: flex; align-items: flex-start; gap: 0.2rem; max-width: min(290px, calc(100vw - 1.7rem));
   padding: 0.35rem 0.35rem 0.35rem 0.4rem; border-radius: 16px 16px 6px 16px;
-  background: var(--superficie-2); color: var(--texto); border: 1px solid var(--linha);
-  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.5);
+  color: var(--texto);
   opacity: 0; transform: translateY(12px) scale(0.96); transform-origin: bottom right;
   transition: opacity 0.4s, transform 0.6s var(--ease);
 }
@@ -245,7 +243,35 @@
   .cb-marca[data-c-chatbot]::before, .cb-luz[data-c-chatbot], .cb-lancador[data-c-chatbot] .cb-p,
   .cb-linha[data-c-chatbot], .cb-opcao[data-c-chatbot] { animation: none !important; }
   .cb-painel[data-c-chatbot] { transition: none; }
+  .cb-luz[data-c-chatbot] { transform: none; }
   .cb-pontos[data-c-chatbot] circle { animation: none; opacity: 0.7; }
 }
 
 @media print { .cb-lancador[data-c-chatbot], .cb-painel[data-c-chatbot], .cb-convite[data-c-chatbot] { display: none !important; } }
+
+/* Vidro: a mesma receita do menu do cabeçalho (reflexo em cima, borda clara, desfoque com saturação),
+   com a tinta mais densa para o texto da conversa continuar legível sobre fundos animados.
+   Vale para a janela, o convite e o rótulo do botão. */
+.cb-painel[data-c-chatbot], .cb-convite[data-c-chatbot], .cb-rotulo[data-c-chatbot] {
+  --cb-tinta: rgb(var(--fundo-rgb) / 0.6);
+  --cb-reflexo: rgb(255 255 255 / 0.1);
+  --cb-borda: rgb(255 255 255 / 0.2);
+  --cb-sombra: rgb(0 0 0 / 0.5);
+  background: linear-gradient(180deg, var(--cb-reflexo) 0%, transparent 38%), var(--cb-tinta);
+  border: 1px solid var(--cb-borda);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05),
+    0 40px 90px -30px var(--cb-sombra);
+  backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+}
+[data-tema='claro'] .cb-painel[data-c-chatbot], [data-tema='claro'] .cb-convite[data-c-chatbot], [data-tema='claro'] .cb-rotulo[data-c-chatbot] {
+  --cb-tinta: rgb(var(--fundo-rgb) / 0.55);
+  --cb-reflexo: rgb(255 255 255 / 0.5);
+  --cb-borda: rgb(255 255 255 / 0.75);
+  --cb-sombra: rgb(30 18 64 / 0.25);
+}
+/* Navegador sem desfoque: o vidro fica quase opaco, para o texto não brigar com o fundo */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cb-painel[data-c-chatbot], .cb-convite[data-c-chatbot], .cb-rotulo[data-c-chatbot] { --cb-tinta: rgb(var(--fundo-rgb) / 0.96); }
+}

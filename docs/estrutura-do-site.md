@@ -12,7 +12,7 @@
 
 ## Início
 Uma prévia de todas as páginas, mais objetiva:
-- **Hero:** logotipo nexusag em tamanho de tela com um anel 3D dos modelos de site girando em volta (`site/css/anel-modelos.css`, `site/js/anel.js`). Gira sozinho, acelera com a rolagem, pode ser arrastado e inclina com o mouse; clicar numa capa abre o modelo. Na base, a proposta da agência e o CTA. Referência: draper.framer.website.
+- **Hero:** logotipo nexusag em tamanho de tela com um anel 3D dos modelos de site girando em volta (`site/css/anel-modelos.css`, `site/js/anel.js`). Gira sozinho, acelera com a rolagem, pode ser arrastado e inclina com o mouse; clicar numa capa abre o modelo. Na base, só o título com a proposta da agência; o canto direito fica livre para o botão do chat. Referência: draper.framer.website.
 - **Sobre nós (resumo):** texto curto e imagem, com link para `/sobre`.
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
 - **Criação e desenvolvimento:** vitrine de modelos em duas faixas que passam devagar, a de cima para a esquerda e a de baixo para a direita, com o nome do modelo e o nicho (`site/css/vitrine-modelos.css`).
@@ -104,6 +104,6 @@ Botão flutuante no canto de baixo à direita, com o símbolo da Nexus sobre o n
 - **Texto livre a qualquer momento:** palavras-chave simples (site, logo, anúncio, preço, prazo, WhatsApp...) levam ao serviço ou à dúvida certa; o que o chat não reconhece segue para a equipe.
 - **Triagem para o WhatsApp:** no fim, a Nexus pede o nome (dá para pular) e mostra o resumo (nome, assunto, detalhe) com o botão "Continuar no WhatsApp", que abre o wa.me com a mensagem já escrita.
 - Enquanto a Nexus "digita", os quatro pontos do símbolo acendem em losango, na ordem da marca.
-- A conversa fica salva na aba (sessionStorage) e continua ao trocar de página. Um convite aparece uma vez por visita, depois de 9 segundos, se o chat ainda não foi aberto.
+- A conversa fica salva na aba (sessionStorage) e continua ao trocar de página. O convite ("Oi! Posso te ajudar a encontrar o serviço certo?") aparece logo que a página carrega, sempre que o chat está fechado; para quem já conversou, vira "Quer continuar de onde parou?". Se a pessoa dispensar no X, não volta nessa visita.
 - Sem JS, o chat não aparece (o WhatsApp continua no rodapé). Com "reduzir movimento", nada anima.
 - Os textos ficam em `site/js/chatbot.js` (listas `SERVICOS`, `DUVIDAS` e `PASSOS`) e são provisórios. Estilo em `site/css/chatbot.css`.

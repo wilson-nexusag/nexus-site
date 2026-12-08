@@ -450,7 +450,7 @@ export function iniciarChatbot(reduzido) {
   /* Abrir e fechar */
   function abrir() {
     if (!painel.hidden) return;
-    esconderConvite(true);
+    esconderConvite(false); // abrir não é dispensar: ao fechar e trocar de página, o convite volta
     painel.hidden = false;
     void painel.offsetWidth; // aplica o estado fechado antes, para o círculo abrir com transição
     painel.classList.add("cb-aberto");
@@ -489,24 +489,28 @@ export function iniciarChatbot(reduzido) {
     if (e.key === "Escape" && !painel.hidden) fechar();
   });
 
-  /* Convite: aparece uma vez por visita, se a pessoa ainda não abriu o chat */
-  function esconderConvite(guardar) {
+  /* Convite: aparece logo que a página carrega, sempre que o chat estiver fechado.
+     Só deixa de aparecer nesta visita se a pessoa dispensar no X. */
+  function esconderConvite(dispensou) {
     convite.classList.remove("cb-visivel");
     setTimeout(() => (convite.hidden = true), 300);
-    if (guardar) try { sessionStorage.setItem(CHAVE_CONVITE, "1"); } catch { /* sem armazenamento */ }
+    if (dispensou) try { sessionStorage.setItem(CHAVE_CONVITE, "1"); } catch { /* sem armazenamento */ }
   }
   convite.querySelector(".cb-convite-abrir").addEventListener("click", abrir);
   convite.querySelector(".cb-convite-fechar").addEventListener("click", () => esconderConvite(true));
-  let jaConvidou = false;
-  try { jaConvidou = sessionStorage.getItem(CHAVE_CONVITE) === "1"; } catch { /* sem armazenamento */ }
-  if (!jaConvidou && !estado.historico.length) {
-    setTimeout(() => {
-      if (!painel.hidden) return;
-      convite.hidden = false;
-      requestAnimationFrame(() => convite.classList.add("cb-visivel"));
-      try { sessionStorage.setItem(CHAVE_CONVITE, "1"); } catch { /* sem armazenamento */ }
-    }, 9000);
+  function mostrarConvite() {
+    try { if (sessionStorage.getItem(CHAVE_CONVITE) === "1") return; } catch { /* sem armazenamento */ }
+    if (!painel.hidden) return;
+    convite.querySelector(".cb-convite-abrir").textContent = estado.historico.length
+      ? "Quer continuar de onde parou?"
+      : "Oi! Posso te ajudar a encontrar o serviço certo?";
+    convite.hidden = false;
+    requestAnimationFrame(() => convite.classList.add("cb-visivel"));
   }
+  // Não espera o "load" (imagens e o vídeo do YouTube podem demorar): sai logo depois que o chat é montado
+  setTimeout(mostrarConvite, reduzido ? 0 : 700);
+  // Voltar/avançar do navegador restaura a página da memória sem rodar o JS de novo: mostra o convite outra vez
+  window.addEventListener("pageshow", (e) => { if (e.persisted) setTimeout(mostrarConvite, 400); });
 
   /* Conversa salva: redesenha o histórico e as opções do passo em que parou */
   if (estado.historico.length) {
