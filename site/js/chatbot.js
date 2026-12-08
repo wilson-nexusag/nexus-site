@@ -260,7 +260,7 @@ export function iniciarChatbot(reduzido) {
   painel.hidden = true;
 
   const convite = el("div", "cb-convite", `
-    <button type="button" class="cb-convite-abrir">Oi! Posso te ajudar a encontrar o serviço certo?</button>
+    <button type="button" class="cb-convite-abrir"><svg class="cb-convite-pontos" viewBox="-30 -30 60 60" aria-hidden="true"><circle class="cb-p-topo" cx="0" cy="-19" r="7"/><circle class="cb-p-dir" cx="19" cy="0" r="7"/><circle class="cb-p-base" cx="0" cy="19" r="7"/><circle class="cb-p-esq" cx="-19" cy="0" r="7"/></svg><span class="cb-convite-texto">Oi! Posso te ajudar a encontrar o serviço certo?</span></button>
     <button type="button" class="cb-convite-fechar" aria-label="Dispensar">${ICONE_FECHAR}</button>`);
   convite.hidden = true;
 
@@ -491,21 +491,37 @@ export function iniciarChatbot(reduzido) {
 
   /* Convite: aparece logo que a página carrega, sempre que o chat estiver fechado.
      Só deixa de aparecer nesta visita se a pessoa dispensar no X. */
+  // Tempos da animação (o desenho fica em css/chatbot.css): saída de 0,42s, "digitando" de 0,75s na entrada
+  let tempoConvite = [];
+  const limparTempos = () => { tempoConvite.forEach(clearTimeout); tempoConvite = []; };
+
   function esconderConvite(dispensou) {
-    convite.classList.remove("cb-visivel");
-    setTimeout(() => (convite.hidden = true), 300);
     if (dispensou) try { sessionStorage.setItem(CHAVE_CONVITE, "1"); } catch { /* sem armazenamento */ }
+    if (convite.hidden) return;
+    limparTempos();
+    convite.classList.remove("cb-visivel", "cb-pensando");
+    lancador.classList.remove("cb-chamando");
+    tempoConvite.push(setTimeout(() => (convite.hidden = true), reduzido ? 300 : 480));
   }
   convite.querySelector(".cb-convite-abrir").addEventListener("click", abrir);
   convite.querySelector(".cb-convite-fechar").addEventListener("click", () => esconderConvite(true));
   function mostrarConvite() {
     try { if (sessionStorage.getItem(CHAVE_CONVITE) === "1") return; } catch { /* sem armazenamento */ }
-    if (!painel.hidden) return;
-    convite.querySelector(".cb-convite-abrir").textContent = estado.historico.length
+    if (!painel.hidden || convite.classList.contains("cb-visivel")) return;
+    convite.querySelector(".cb-convite-texto").textContent = estado.historico.length
       ? "Quer continuar de onde parou?"
       : "Oi! Posso te ajudar a encontrar o serviço certo?";
+    limparTempos();
     convite.hidden = false;
-    requestAnimationFrame(() => convite.classList.add("cb-visivel"));
+    if (!reduzido) convite.classList.add("cb-pensando");
+    void convite.offsetWidth; // aplica o estado de saída antes, para a entrada ter transição
+    convite.classList.add("cb-visivel");
+    if (reduzido) return;
+    lancador.classList.add("cb-chamando");
+    tempoConvite.push(
+      setTimeout(() => convite.classList.remove("cb-pensando"), 750),
+      setTimeout(() => lancador.classList.remove("cb-chamando"), 950),
+    );
   }
   // Não espera o "load" (imagens e o vídeo do YouTube podem demorar): sai logo depois que o chat é montado
   setTimeout(mostrarConvite, reduzido ? 0 : 700);
