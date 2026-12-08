@@ -110,7 +110,7 @@ botoesTema.forEach((botao) => {
       try {
         localStorage.setItem("nexus-tema", novo);
       } catch {}
-      document.querySelector("meta[name=theme-color]")?.setAttribute("content", novo === "claro" ? "#f3eee4" : "#120d26");
+      document.querySelector("meta[name=theme-color]")?.setAttribute("content", novo === "claro" ? "#f3eee4" : "#181817");
       rotularTema();
       window.dispatchEvent(new CustomEvent("nexus:tema", { detail: novo }));
     };

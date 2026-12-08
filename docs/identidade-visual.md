@@ -50,16 +50,18 @@ Tabela original, extraída dos JPGs:
 
 O site tem dois temas. O visitante troca pelo botão do cabeçalho (disco meio cheio) e a escolha fica salva no navegador; na primeira visita vale a preferência do sistema. Os tokens dos dois temas estão em `site/css/base.css`: componentes usam sempre os tokens semânticos (`--fundo`, `--texto`, `--destaque`, `--tinta-rgb`...), nunca branco ou preto fixos.
 
-| Papel | Escuro "tinta" | Claro "papel" |
+| Papel | Escuro "grafite" | Claro "papel" |
 |---|---|---|
-| Fundo | navy profundo `#120D26` | papel quente `#F3EEE4` |
+| Fundo | grafite quente `#181817` (preto a 90% sobre o papel) | papel quente `#F3EEE4` |
 | Texto | papel `#F4F0E8` | navy `#1E1240` |
 | Palavra de destaque (itálico) | laranja `#FF8A3D` | roxo `#6D3DF2` |
 | Texto de apoio acima dos títulos | verde `#3FBF7F` | verde escuro `#15803D` |
 | Botão principal | laranja com texto navy | laranja com texto navy |
 
-- A seção `.secao-clara` é a seção invertida: papel no tema escuro, navy no tema claro.
-- Blocos com `data-tema="escuro"` (chamadas e citação) ficam escuros nos dois temas, sobre o degradê vivo das quatro cores.
+- A seção `.secao-clara` é a seção invertida: papel no tema escuro, grafite no tema claro.
+- Blocos com `data-tema="escuro"` (chamadas) ficam escuros nos dois temas, sobre o degradê vivo das quatro cores.
+- O fundo escuro é grafite, não navy (2026-12): com navy o site inteiro ficava roxo e as cores do símbolo perdiam força. O navy continua sendo a cor das letras no tema claro.
+- **Tom por seção (só no tema escuro):** `data-tom="verde|roxo|laranja"` na `<section>` tinge o grafite, bem de leve, com uma cor do símbolo (verde `#141C18`, roxo `#1B1724`, laranja `#201813`). As bordas de cima e de baixo voltam ao grafite, então a cor muda ao rolar sem faixa dura. Alterne os tons ao longo da página, deixe seções neutras entre eles e use o roxo uma vez só por página. As regras ficam em `site/css/base.css`.
 - O logo troca sozinho: `.so-escuro` mostra a versão de letras claras e `.so-claro` a de letras navy.
 
 Regras de uso:
@@ -78,7 +80,7 @@ Regras de uso:
 ## Estilo geral
 - Fundos animados próprios, sem o "orbe de luz" genérico:
   - **Curvas de nível** (`site/js/luz.js`, modo contornos) na capa e nos topos: um mapa de dados que se move devagar, tingido pelas quatro cores nas posições do símbolo. As curvas desviam do cursor.
-  - **Malha viva** (mesmo shader, modo malha) nas chamadas e na citação: degradê das quatro cores sobre navy.
+  - **Malha viva** (mesmo shader, modo malha) nas chamadas e na citação: degradê das quatro cores sobre o grafite.
   - **Rede** (`site/css/fundo-rede.css`) nas seções de conteúdo: malha técnica fina com sinais coloridos correndo pelas linhas, que acende em volta do cursor.
 - Letreiro em faixa laranja inclinada.
 - Grão sutil sobre o site inteiro (multiplicado no tema claro), vidro fosco no menu.
