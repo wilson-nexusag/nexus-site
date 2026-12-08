@@ -13,6 +13,7 @@ import { iniciarAlcance } from "./alcance.js";
 import { iniciarPercurso } from "./percurso.js";
 import { iniciarVideos } from "./video.js";
 import { iniciarInstagram } from "./instagram.js";
+import { iniciarLogoOnda } from "./logo-onda.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -52,6 +53,8 @@ iniciarPercurso(reduzido);
 iniciarVideos();
 /* Início: Shorts no celular da seção Instagram, com botão de som */
 iniciarInstagram();
+/* Logotipo da barra: uma ondinha corre pelas letras por onde o mouse passa */
+iniciarLogoOnda(reduzido);
 /* Fundo de alcance das seções de conteúdo */
 iniciarAlcance(reduzido);
 /* Sobre: gráficos e números que contam ao entrar na tela */
@@ -80,16 +83,12 @@ const parallax = [...document.querySelectorAll("[data-parallax-y]")];
 const cabecalho = document.querySelector("[data-cabecalho]");
 // Início: o logotipo da barra só aparece quando a capa (com o logotipo grande) já saiu quase toda da tela
 const capaComLogo = cabecalho?.hasAttribute("data-logo-capa") ? document.querySelector(".capa") : null;
-let ultimoY = window.scrollY;
+// A barra fica sempre presa no topo (não some ao rolar)
 const aoRolar = () => {
   const y = window.scrollY;
   const vh = window.innerHeight;
   cabecalho?.classList.toggle("rolou", y > 20);
   if (capaComLogo) cabecalho.classList.toggle("logo-na-barra", capaComLogo.getBoundingClientRect().bottom < vh * 0.35);
-  const menuAberto = document.querySelector(".menu.aberto");
-  cabecalho?.classList.toggle("escondido", !menuAberto && y > 500 && y > ultimoY + 2);
-  if (y < ultimoY - 2) cabecalho?.classList.remove("escondido");
-  ultimoY = y;
   if (reduzido) return;
   for (const el of escalas) {
     const r = el.getBoundingClientRect();

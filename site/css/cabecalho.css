@@ -1,11 +1,10 @@
 /* cabecalho: estilos desta parte do site. Valem só para os elementos com o atributo data-c-cabecalho. */
 
 .cabecalho[data-c-cabecalho] { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: 18px; transition: transform 0.7s var(--ease); }
-.cabecalho[data-c-cabecalho].escondido { transform: translateY(-120%); }
 .barra[data-c-cabecalho] { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .logo[data-c-cabecalho] {
   margin-right: auto; position: relative; display: flex;
-  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), translate 0.6s var(--ease), scale 0.6s var(--ease);
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
 }
 .logo[data-c-cabecalho] img[data-c-cabecalho] { width: 138px; height: auto; }
 
@@ -16,21 +15,13 @@
 }
 .js .cabecalho[data-logo-capa][data-c-cabecalho]:has(.menu.aberto) .logo[data-c-cabecalho] { opacity: 1; transform: none; pointer-events: auto; }
 
-/* Hover no logotipo: sobe de leve e um reflexo atravessa as letras, o mesmo brilho do logotipo da capa */
-.logo[data-c-cabecalho]::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, rgb(255 231 163 / 0.85) 50%, transparent 62%) no-repeat;
-  background-size: 260% 100%; background-position: 130% 0;
-  -webkit-mask: url(/brand/logotipo-colorido-claro.svg) center / contain no-repeat;
-  mask: url(/brand/logotipo-colorido-claro.svg) center / contain no-repeat;
-}
-@media (hover: hover) {
-  .logo[data-c-cabecalho]:hover { translate: 0 -2px; scale: 1.04; }
-  .logo[data-c-cabecalho]:hover::after { background-position: -30% 0; transition: background-position 0.9s var(--ease); }
-}
+/* Hover no logotipo: ondinha nas letras por onde o mouse passa (site/js/logo-onda.js).
+   Enquanto a onda corre, o canvas cobre a <img>; quando acalma, a <img> volta. */
+.onda[data-c-cabecalho] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.logo[data-c-cabecalho].ondulando .onda[data-c-cabecalho] { opacity: 1; }
+.logo[data-c-cabecalho].ondulando img[data-c-cabecalho] { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .logo[data-c-cabecalho], .logo[data-c-cabecalho]::after { transition: none !important; }
-  .logo[data-c-cabecalho]:hover { translate: none; scale: none; }
+  .logo[data-c-cabecalho] { transition: none; }
 }
 
 .menu[data-c-cabecalho] { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-end; }
