@@ -13,9 +13,9 @@ ul[data-c-rodape] a[data-c-rodape]:hover { color: var(--texto); }
 .base[data-c-rodape] { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 5rem); padding-block: 1.5rem; border-top: 1px solid var(--linha); font-size: 0.9rem; }
 .base[data-c-rodape] a[data-c-rodape]:hover { color: var(--texto); }
 
-/* Logo gigante saindo pela base, como na referência */
-.gigante[data-c-rodape] { margin-top: clamp(1rem, 3vw, 2rem); height: clamp(110px, 24vw, 360px); overflow: hidden; display: flex; justify-content: center; }
-.gigante[data-c-rodape] img[data-c-rodape] { width: min(108vw, 1600px); max-width: none; height: auto; flex: none; margin-top: -5%; opacity: 0.95; }
+/* Logo gigante na base: inteiro, sem cortar o símbolo */
+.gigante[data-c-rodape] { margin-top: clamp(1rem, 3vw, 2rem); overflow: hidden; display: flex; justify-content: center; }
+.gigante[data-c-rodape] img[data-c-rodape] { width: min(96vw, 1400px); max-width: none; height: auto; flex: none; opacity: 0.95; }
 
 @media (max-width: 960px) { .grade[data-c-rodape] { grid-template-columns: 1fr 1fr; } .marca[data-c-rodape] { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .grade[data-c-rodape] { grid-template-columns: 1fr; } }
