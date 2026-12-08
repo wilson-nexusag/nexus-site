@@ -329,9 +329,81 @@ document.querySelectorAll("[data-formulario]").forEach((form) => {
     form.querySelector("input")?.focus({ preventScroll: true });
   });
 
+  // Validação: todos os campos são obrigatórios (nome, WhatsApp completo, empresa e pelo menos um serviço).
+  // O JS assume a validação (novalidate) para mostrar as mensagens no estilo do site; sem JS vale o required do HTML.
+  form.noValidate = true;
+  const regras = [
+    { el: form.querySelector('[name="nome"]'), msg: (v) => (v.length < 2 ? "Informe seu nome." : "") },
+    {
+      el: form.querySelector('[name="whatsapp"]'),
+      msg: (v) => {
+        const d = v.replace(/\D/g, "");
+        if (!d) return "Informe seu WhatsApp com DDD.";
+        return d.length < 10 ? "Número incompleto. Informe o DDD e o número." : "";
+      }
+    },
+    { el: form.querySelector('[name="empresa_projeto"]'), msg: (v) => (v ? "" : "Informe o nome da sua empresa ou projeto.") },
+    { el: form.querySelector("fieldset"), grupo: true, msg: () => (form.querySelector('[name="servicos"]:checked') ? "" : "Escolha pelo menos um serviço.") }
+  ].filter((r) => r.el);
+  regras.forEach((r) => {
+    r.caixa = r.grupo ? r.el : r.el.closest(".campo") ?? r.el.parentElement;
+    r.erro = document.createElement("p");
+    r.erro.className = "erro";
+    r.erro.id = `erro-${Math.random().toString(36).slice(2, 9)}`;
+    r.erro.hidden = true;
+    r.erro.setAttribute("data-c-formulario", "");
+    r.caixa.append(r.erro);
+    r.el.setAttribute("aria-describedby", r.erro.id);
+  });
+  let tentou = false;
+  // devolve a primeira regra que falhou (ou null) e marca cada campo
+  const validar = () => {
+    let primeira = null;
+    for (const r of regras) {
+      const texto = r.msg(r.grupo ? "" : r.el.value.trim());
+      r.erro.textContent = texto;
+      r.erro.hidden = !texto;
+      r.caixa.classList.toggle("invalido", Boolean(texto));
+      if (!r.grupo) r.el.setAttribute("aria-invalid", String(Boolean(texto)));
+      if (texto && !primeira) primeira = r;
+    }
+    return primeira;
+  };
+  // depois da primeira tentativa, as mensagens somem conforme a pessoa corrige
+  const revalidar = () => { if (tentou && !validar()) avisar(""); };
+  form.addEventListener("input", revalidar);
+  form.addEventListener("change", revalidar);
+  form.addEventListener("reset", () => {
+    tentou = false;
+    for (const r of regras) {
+      r.erro.hidden = true;
+      r.erro.textContent = "";
+      r.caixa.classList.remove("invalido");
+      if (!r.grupo) r.el.removeAttribute("aria-invalid");
+    }
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (enviando) return; // evita envio duplicado
+    tentou = true;
+    const falha = validar();
+    if (falha) {
+      avisar("Não foi possível enviar. Preencha todos os campos destacados.");
+      for (const r of regras) {
+        if (!r.caixa.classList.contains("invalido")) continue;
+        r.caixa.classList.remove("tremer");
+        void r.caixa.offsetWidth; // reinicia a animação
+        r.caixa.classList.add("tremer");
+      }
+      (falha.grupo ? falha.el.querySelector("input") : falha.el)?.focus({ preventScroll: true });
+      const topo = falha.caixa.getBoundingClientRect().top;
+      if (topo < 90 || topo > window.innerHeight * 0.8) {
+        if (lenis) lenis.scrollTo(falha.caixa, { offset: -140 });
+        else falha.caixa.scrollIntoView({ behavior: reduzido ? "auto" : "smooth", block: "center" });
+      }
+      return;
+    }
     const endpoint = form.dataset.endpoint;
     if (!endpoint) {
       avisar("Formulário em configuração. Em breve você poderá enviar por aqui.");

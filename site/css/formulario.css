@@ -32,6 +32,20 @@ legend[data-c-formulario] { margin-bottom: 0.9rem; }
 
 @media (max-width: 520px) { .opcoes[data-c-formulario] { grid-template-columns: 1fr; } }
 
+/* Validação (motion.js): campo com problema ganha .invalido e a mensagem .erro logo abaixo; .tremer dá um aviso curto */
+.erro[data-c-formulario] { font-size: 0.88rem; font-weight: 500; color: var(--destaque); }
+fieldset[data-c-formulario] .erro[data-c-formulario] { margin-top: 0.7rem; }
+.campo.invalido[data-c-formulario] input[data-c-formulario] { border-color: var(--destaque); }
+fieldset.invalido[data-c-formulario] .opcao[data-c-formulario] { border-color: rgb(var(--destaque-rgb) / 0.45); }
+.tremer[data-c-formulario] { animation: tremer 0.42s var(--ease-suave); }
+@keyframes tremer {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) { .tremer[data-c-formulario] { animation: none; } }
+
 /* Envio concluído: os campos saem um a um, o formulário encolhe até o tamanho do painel
    e o símbolo da Nexus se monta (conexões, pontos, anéis), com duas ondas de alcance saindo dele.
    Classes postas pelo motion.js: .enviado (campos saindo), .recolhido (campos fora, painel no lugar). */
