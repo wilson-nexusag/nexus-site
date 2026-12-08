@@ -176,7 +176,8 @@
 }
 
 [data-tema], .secao-clara { color: var(--texto); }
-.secao-clara { background: var(--fundo); }
+/* A seção invertida vira uma folha: cantos arredondados e uma margem fina, para o contraste ficar intencional */
+.secao-clara { background: var(--fundo); border-radius: clamp(24px, 3.2vw, 48px); margin-inline: clamp(0.5rem, 1.2vw, 1rem); }
 
 /* Tom da seção (só no tema escuro): data-tom="verde|roxo|laranja" tinge o grafite com uma cor do símbolo,
    bem de leve. A seção troca o próprio --fundo (as peças dentro dela acompanham) e as bordas de cima e de
@@ -317,8 +318,8 @@ p { margin: 0; text-wrap: pretty; }
   ::view-transition-new(root) { animation: none; }
 }
 
-/* Seções com o fundo animado de rede (css/fundo-rede.css) */
-.com-rede { isolation: isolate; overflow: hidden; }
+/* Seções com o fundo animado de alcance (css/fundo-alcance.css, js/alcance.js) */
+.com-alcance { isolation: isolate; overflow: hidden; }
 
 /* Link "Pular para o conteúdo", só aparece ao navegar pelo teclado */
 .pular { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--texto); color: var(--fundo); padding: 0.75rem 1rem; border-radius: var(--raio); font-weight: 700; }

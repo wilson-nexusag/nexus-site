@@ -10,6 +10,7 @@ import { iniciarTunel } from "./tunel.js";
 import { iniciarIdentidade } from "./identidade.js";
 import { iniciarHelices } from "./helice.js";
 import { iniciarEtapas } from "./etapas.js";
+import { iniciarAlcance } from "./alcance.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -45,6 +46,8 @@ iniciarIdentidade(lenis);
 iniciarHelices(lenis, reduzido, podeHover);
 /* Serviços: "Como trabalhamos" monta o símbolo da Nexus com a rolagem */
 iniciarEtapas(lenis, reduzido);
+/* Fundo de alcance das seções de conteúdo */
+iniciarAlcance(reduzido);
 /* Seção Impacto: gráficos e números que contam ao entrar na tela */
 iniciarNumeros(reduzido);
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
@@ -148,21 +151,6 @@ if (podeHover) {
     lista.querySelectorAll(".linha").forEach((linha) => {
       linha.addEventListener("pointerenter", () => linha.classList.add("ativo"));
       linha.addEventListener("pointerleave", () => linha.classList.remove("ativo"));
-    });
-  });
-}
-/* Fundo de rede: a malha acende em volta do cursor */
-if (podeHover && !reduzido) {
-  document.querySelectorAll("[data-rede]").forEach((rede) => {
-    const secao = rede.parentElement;
-    secao?.addEventListener("pointermove", (e) => {
-      const r = rede.getBoundingClientRect();
-      rede.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      rede.style.setProperty("--my", `${e.clientY - r.top}px`);
-    }, { passive: true });
-    secao?.addEventListener("pointerleave", () => {
-      rede.style.removeProperty("--mx");
-      rede.style.removeProperty("--my");
     });
   });
 }

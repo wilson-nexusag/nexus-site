@@ -58,7 +58,7 @@ O site tem dois temas. O visitante troca pelo botão do cabeçalho (disco meio c
 | Texto de apoio acima dos títulos | verde `#3FBF7F` | verde escuro `#15803D` |
 | Botão principal | laranja com texto navy | laranja com texto navy |
 
-- A seção `.secao-clara` é a seção invertida: papel no tema escuro, grafite no tema claro.
+- A seção `.secao-clara` é a seção invertida: papel no tema escuro, grafite no tema claro. Ela vira uma folha com cantos arredondados e margem fina. Use para intercalar contraste (na Início: "Feito para as marcas de hoje" e "Como trabalhamos"; FAQ em Serviços; "O que nos move" em Sobre).
 - Blocos com `data-tema="escuro"` (chamadas) ficam escuros nos dois temas, sobre o degradê vivo das quatro cores.
 - O fundo escuro é grafite, não navy (2026-12): com navy o site inteiro ficava roxo e as cores do símbolo perdiam força. O navy continua sendo a cor das letras no tema claro.
 - **Tom por seção (só no tema escuro):** `data-tom="verde|roxo|laranja"` na `<section>` tinge o grafite, bem de leve, com uma cor do símbolo (verde `#141C18`, roxo `#1B1724`, laranja `#201813`). As bordas de cima e de baixo voltam ao grafite, então a cor muda ao rolar sem faixa dura. Alterne os tons ao longo da página, deixe seções neutras entre eles e use o roxo uma vez só por página. As regras ficam em `site/css/base.css`.
@@ -81,7 +81,7 @@ Regras de uso:
 - Fundos animados próprios, sem o "orbe de luz" genérico:
   - **Curvas de nível** (`site/js/luz.js`, modo contornos) na capa e nos topos: um mapa de dados que se move devagar, tingido pelas quatro cores nas posições do símbolo. As curvas desviam do cursor.
   - **Malha viva** (mesmo shader, modo malha) nas chamadas e na citação: degradê das quatro cores sobre o grafite.
-  - **Rede** (`site/css/fundo-rede.css`) nas seções de conteúdo: malha técnica fina com sinais coloridos correndo pelas linhas, que acende em volta do cursor.
+  - **Alcance** (`site/js/alcance.js` + `site/css/fundo-alcance.css`) nas seções de conteúdo: ondas de alcance saem dos quatro pontos do símbolo (nas posições dele), como uma campanha se espalhando. Pontinhos de público acendem na cor da onda que passa e os alcançados próximos se ligam por linhas finas. Perto do cursor o público também acende. Substituiu a malha quadriculada (2026-12).
 - Letreiro em faixa laranja inclinada.
 - Grão sutil sobre o site inteiro (multiplicado no tema claro), vidro fosco no menu.
 - O print de formulário enviado como referência usa **Poppins**, que está na lista proibida. Desse print aproveitamos só a estrutura dos campos.
