@@ -51,10 +51,9 @@ a.celular[data-c-instagram]:hover { filter: drop-shadow(0 36px 48px rgb(var(--de
   position: absolute; top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 9 / 16;
   transform: translateX(-50%); border: 0; pointer-events: none;
 }
-/* Capa: cobre a tela enquanto o player carrega e mostra os próprios controles por alguns segundos.
-   O JS tira a capa depois que o vídeo começa (.pronto). Sem JS a capa nem aparece. */
-.celular-tela[data-c-instagram] .tela-capa[data-c-instagram] { display: none; object-fit: cover; transition: opacity 0.8s var(--ease); }
-.js .celular-tela[data-c-instagram] .tela-capa[data-c-instagram] { display: block; }
+/* Capa: cobre a tela enquanto o vídeo não tem consentimento (js/cookies.js), enquanto o player carrega e enquanto
+   ele mostra os próprios controles. O JS tira a capa depois que o vídeo começa (.pronto). Sem JS, fica só a capa. */
+.celular-tela[data-c-instagram] .tela-capa[data-c-instagram] { object-fit: cover; transition: opacity 0.8s var(--ease); }
 .celular-tela[data-c-instagram].pronto .tela-capa[data-c-instagram] { opacity: 0; }
 .celular-ilha[data-c-instagram] {
   position: absolute; z-index: 1; top: 1.6%; left: 50%; width: 31%; height: 3.6%;
@@ -62,6 +61,8 @@ a.celular[data-c-instagram]:hover { filter: drop-shadow(0 36px 48px rgb(var(--de
 }
 
 /* Botão de som, embaixo do aparelho */
+/* escondido até o vídeo carregar (só carrega com o consentimento, ver js/cookies.js) */
+.instagram-som[data-c-instagram][hidden] { display: none; }
 .instagram-som[data-c-instagram] {
   position: absolute; left: 50%; bottom: -3.25rem; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;

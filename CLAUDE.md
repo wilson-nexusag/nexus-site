@@ -15,11 +15,12 @@ Site da agência **Nexus**. Leia este arquivo e tudo em `docs/` antes de qualque
 ## Stack
 
 - **HTML, CSS e JS puros**, sem dependências para instalar. Tudo o que vai ao ar está em `site/`:
-  - `site/index.html`, `site/sobre/index.html`, `site/servicos/index.html`, `site/projetos/index.html`, `site/contato/index.html`, `site/404.html`: as páginas.
+  - `site/index.html`, `site/sobre/index.html`, `site/servicos/index.html`, `site/projetos/index.html`, `site/contato/index.html`, `site/privacidade/index.html`, `site/404.html`: as páginas.
   - `site/css/base.css`: fontes, cores, temas e peças comuns. `site/css/<parte>.css`: estilo de cada parte (cabeçalho, FAQ, formulário...).
   - `site/js/motion.js`: ponto de entrada do JS (carrega os outros módulos de `site/js/`). `site/js/vendor/lenis.mjs`: biblioteca de rolagem suave.
 - **Escopo do CSS:** cada parte marca os próprios elementos com um atributo `data-c-<parte>` (ex.: `data-c-faq`), e o `<parte>.css` só vale para eles. Ao criar um elemento numa parte, copie o atributo dela; ao criar uma regra, inclua o atributo no seletor. Página que usa uma parte precisa do `<link>` do CSS dela no `<head>`.
-- **Blocos repetidos:** cabeçalho, rodapé e o `<head>` (inclusive o script inline de tema e de troca de página, o `<link>` de `transicao.css` e de `carregando.css` e o `<script>` de `carregando.js`) estão copiados em todas as páginas; o formulário, em Início e Contato. Ao mudar um deles, mude em todas as cópias.
+- **Blocos repetidos:** cabeçalho, rodapé e o `<head>` (inclusive o script inline de tema e de troca de página, o `<link>` de `transicao.css`, de `carregando.css` e de `cookies.css` e o `<script>` de `carregando.js`; no rodapé, os links Privacidade e Cookies) estão copiados em todas as páginas; o formulário, em Início e Contato. Ao mudar um deles, mude em todas as cópias.
+- **Cookies e conteúdo de terceiros:** nada de fora (YouTube, Analytics, Pixel...) carrega sem consentimento. Use `data-consentimento="<categoria>"` com `data-src` no iframe ou no `<script type="text/plain">`, ou chame `exigir()` de `site/js/cookies.js`. Ao adicionar um serviço novo, atualize também `site/privacidade/index.html`.
 - Rode `npm run check:regras` antes de publicar (o Cloudflare também roda). Nunca desative essa checagem: corrija o conteúdo.
 - Textos atuais são **provisórios**. Fatos (números, clientes, contatos) ficam como `[preencher]`/`[00]`.
 

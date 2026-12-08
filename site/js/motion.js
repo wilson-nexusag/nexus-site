@@ -19,6 +19,7 @@ import { iniciarChatbot } from "./chatbot.js";
 import { iniciarChatbotVendas } from "./chatbot-vendas.js";
 import { iniciarTransicao } from "./transicao.js";
 import { iniciarReligar } from "./religar.js";
+import { iniciarCookies } from "./cookies.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -39,6 +40,8 @@ if (!reduzido) {
   };
   requestAnimationFrame(raf);
 }
+/* Aviso de cookies e consentimento: libera o conteúdo de terceiros só com o sim do visitante */
+iniciarCookies();
 /* Troca de página: a tela fecha num X nas cores do símbolo e abre na página nova */
 iniciarTransicao(lenis, reduzido);
 /* Capa da Início: anel de modelos em volta do logotipo */

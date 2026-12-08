@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/transicao.css">
     <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
     <script src="/js/carregando.js"></script>
     <link rel="stylesheet" href="/css/chatbot.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
@@ -1213,8 +1214,8 @@
           <figure class="celular celular-video" data-parallax-y="90" data-c-instagram>
             <div class="celular-aro" data-c-instagram>
               <div class="celular-corpo" data-c-instagram>
-                <div class="celular-tela" data-c-instagram>
-                  <iframe id="instagram-video" src="https://www.youtube-nocookie.com/embed/I1OXkVvRvm8?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=I1OXkVvRvm8&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1" title="Vídeo da Nexus no Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" data-c-instagram></iframe>
+                <div class="celular-tela" data-bloqueio="midia" data-bloqueio-compacto data-c-instagram>
+                  <iframe id="instagram-video" data-consentimento="midia" data-src="https://www.youtube-nocookie.com/embed/I1OXkVvRvm8?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=I1OXkVvRvm8&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1&amp;enablejsapi=1" title="Vídeo da Nexus no Instagram" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" data-c-instagram></iframe>
                   <img class="tela-capa" src="/criativos/instagram-video-capa.webp" width="1080" height="1920" alt="" loading="lazy" decoding="async" data-c-instagram>
                   <span class="celular-ilha" aria-hidden="true" data-c-instagram></span>
                 </div>
@@ -1381,7 +1382,11 @@
 
     <div class="base suave" data-c-rodape>
       <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
-      <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
     </div>
   </div>
 

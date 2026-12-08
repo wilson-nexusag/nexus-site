@@ -2,7 +2,10 @@
    O player só carrega ao clicar (página mais leve e sem cookies antes do play). Ele roda sem os controles do YouTube
    e fica atrás de uma camada que recebe os cliques, então o YouTube nunca vê o mouse e não mostra título, canal nem
    "Mais vídeos". Pausado ou no fim, a camada cobre o vídeo; o único controle é play e pausa.
+   Antes de carregar, pede o consentimento para os vídeos do YouTube (js/cookies.js), se ainda não houver.
    Sem JS, a capa continua sendo um link para o vídeo no YouTube. */
+
+import { exigir } from "./cookies.js";
 
 let apiPronta = null;
 function carregarApi() {
@@ -32,6 +35,7 @@ export function iniciarVideos() {
     const id = caixa.dataset.video;
     let player = null;
     let iniciado = false;
+    let esperando = false;
 
     // Camada de controle: fica sobre o iframe e recebe todo clique e toque
     const controle = document.createElement("button");
@@ -60,6 +64,9 @@ export function iniciarVideos() {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
       if (player) { player.playVideo(); return; }
+      if (esperando) return;
+      esperando = true;
+      await exigir("midia", caixa);
       caixa.classList.add("carregando");
 
       const alvo = document.createElement("div");

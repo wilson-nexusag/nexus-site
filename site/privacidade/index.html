@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Política de privacidade | Nexus</title>
+    <meta name="description" content="Como o site da Nexus usa seus dados, cookies e o armazenamento do navegador, e como você controla isso.">
+    <link rel="canonical" href="https://nexusag.com.br/privacidade/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#181817">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Política de privacidade | Nexus">
+    <meta property="og:description" content="Como o site da Nexus usa seus dados, cookies e o armazenamento do navegador, e como você controla isso.">
+    <meta property="og:locale" content="pt_BR">
+    <script>
+      // Tema antes da primeira pintura: escolha salva, senão a preferência do sistema
+      (function () {
+        var d = document.documentElement, t = null;
+        d.classList.add('js');
+        try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
+        if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+        d.dataset.tema = t;
+        // Troca de página (site/js/transicao.js): se viemos de um link do site, a tela já nasce fechada com o nome da página
+        try {
+          var s = JSON.parse(sessionStorage.getItem('nexus-transicao') || 'null');
+          if (s && Date.now() - s.t < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('transicao-entrando');
+            d.dataset.transicaoRotulo = s.rotulo;
+          }
+        } catch (e) {}
+        if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/transicao.css">
+    <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <script src="/js/carregando.js"></script>
+    <link rel="stylesheet" href="/css/chatbot.css">
+    <link rel="stylesheet" href="/css/cabecalho.css">
+    <link rel="stylesheet" href="/css/rodape.css">
+    <link rel="stylesheet" href="/css/fundo-luz.css">
+    <link rel="stylesheet" href="/css/pagina-privacidade.css">
+    <link rel="stylesheet" href="/css/topo-pagina.css">
+  </head>
+  <body id="topo">
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+    <header class="cabecalho" data-cabecalho data-c-cabecalho>
+  <div class="container barra" data-c-cabecalho>
+    <a href="/" class="logo" aria-label="Nexus, página inicial" data-c-cabecalho>
+      <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="150" height="54" data-c-cabecalho>
+      <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="nexusag" width="150" height="54" data-c-cabecalho>
+    </a>
+
+    <nav class="menu" id="menu-principal" aria-label="Principal" data-c-cabecalho>
+      <ul class="vidro" data-c-cabecalho>
+        <li data-c-cabecalho>
+            <a href="/" data-c-cabecalho>
+              <span class="rolar" data-texto="Início" data-c-cabecalho><span data-c-cabecalho>Início</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/sobre" data-c-cabecalho>
+              <span class="rolar" data-texto="Sobre nós" data-c-cabecalho><span data-c-cabecalho>Sobre nós</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/servicos" data-c-cabecalho>
+              <span class="rolar" data-texto="Serviços" data-c-cabecalho><span data-c-cabecalho>Serviços</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/projetos" data-c-cabecalho>
+              <span class="rolar" data-texto="Projetos" data-c-cabecalho><span data-c-cabecalho>Projetos</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/contato" data-c-cabecalho>
+              <span class="rolar" data-texto="Contato" data-c-cabecalho><span data-c-cabecalho>Contato</span></span>
+            </a>
+          </li>
+      </ul>
+      <a href="/contato" class="botao botao-primario cta-menu" data-c-cabecalho>Diagnóstico gratuito <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+    </nav>
+
+    <button class="tema" type="button" data-trocar-tema aria-label="Mudar para o tema claro" data-c-cabecalho>
+      <svg viewBox="0 0 24 24" aria-hidden="true" data-c-cabecalho>
+        <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" data-c-cabecalho></circle>
+        <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" data-c-cabecalho></path>
+        <circle cx="12" cy="12" r="2.2" fill="var(--laranja)" data-c-cabecalho></circle>
+      </svg>
+    </button>
+
+    <button class="abrir" aria-expanded="false" aria-controls="menu-principal" data-abrir-menu data-c-cabecalho>
+      <span class="sr-only" data-c-cabecalho>Abrir menu</span>
+      <i data-c-cabecalho></i><i data-c-cabecalho></i>
+    </button>
+  </div>
+</header>
+    <main id="conteudo">
+      <section class="topo" data-c-topo-pagina>
+        <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
+          <canvas data-luz="topo" data-c-fundo-luz></canvas>
+        </div>
+        <div class="container" data-c-topo-pagina>
+          <p class="apoio" data-revelar data-c-topo-pagina>Privacidade e cookies</p>
+          <h1 data-palavras="true" style="--atraso:150ms" aria-label="Política de privacidade" class="palavras titulo-xl">
+            <span class="p" aria-hidden="true"><span style="--i:0">Política</span></span>
+            <span class="p" aria-hidden="true"><span style="--i:1">de</span></span>
+            <span class="p" aria-hidden="true"><span class="destaque" style="--i:2">privacidade</span></span>
+          </h1>
+          <p class="texto" data-revelar style="--atraso:450ms" data-c-topo-pagina>Quais dados o site da Nexus usa, para quê e como você controla isso. Sem letra miúda.</p>
+        </div>
+      </section>
+
+      <section class="secao politica" data-c-pagina-privacidade>
+        <div class="container politica-grade" data-c-pagina-privacidade>
+          <aside class="politica-lado" data-c-pagina-privacidade>
+            <p class="suave" data-c-pagina-privacidade>Última atualização: [preencher]</p>
+            <button type="button" class="botao botao-contorno" data-abrir-cookies hidden data-c-pagina-privacidade>Mudar minhas escolhas de cookies</button>
+          </aside>
+
+          <div class="politica-texto" data-c-pagina-privacidade>
+            <h2 data-c-pagina-privacidade>Quem cuida dos seus dados</h2>
+            <p data-c-pagina-privacidade>Este site é da Nexus Agência ([preencher: razão social], CNPJ [preencher]), com endereço em [preencher]. Para qualquer assunto sobre privacidade, fale com a gente pelo e-mail <a href="mailto:contato@nexusag.co" data-c-pagina-privacidade>contato@nexusag.co</a>. Encarregado pelo tratamento de dados: [preencher].</p>
+
+            <h2 data-c-pagina-privacidade>O que você nos envia</h2>
+            <p data-c-pagina-privacidade>Quando você preenche o formulário de diagnóstico, recebemos o seu nome, o WhatsApp, a empresa ou projeto e os serviços que interessam. Usamos esses dados só para responder ao seu pedido e preparar uma proposta, que é o que você pediu ao enviar (LGPD, art. 7º, inciso V).</p>
+            <p data-c-pagina-privacidade>O envio passa pelo Formspree, um serviço de formulários com servidores nos Estados Unidos, que entrega a mensagem no e-mail da Nexus. Guardamos esses contatos por [preencher] e não vendemos nem repassamos seus dados para anúncios de terceiros.</p>
+
+            <h2 data-c-pagina-privacidade>O chat e o WhatsApp</h2>
+            <p data-c-pagina-privacidade>O chat da Nexus responde com textos prontos que ficam no próprio site: a conversa fica só no seu navegador, enquanto a aba está aberta, e não é enviada para nós. Se você escolher continuar pelo WhatsApp, o app abre com um resumo da conversa, e só vai para nós se você mandar a mensagem. A partir daí vale também a política do WhatsApp.</p>
+
+            <h2 data-c-pagina-privacidade>Cookies e armazenamento no navegador</h2>
+            <p data-c-pagina-privacidade>O site não usa cookies de anúncio nem de rastreamento. Ele guarda poucas informações no seu próprio navegador, que não saem dele:</p>
+            <dl class="politica-lista" data-c-pagina-privacidade>
+              <div data-c-pagina-privacidade>
+                <dt data-c-pagina-privacidade>Tema claro ou escuro</dt>
+                <dd data-c-pagina-privacidade>Lembra o tema que você escolheu. Fica até você limpar os dados do navegador.</dd>
+              </div>
+              <div data-c-pagina-privacidade>
+                <dt data-c-pagina-privacidade>Sua escolha sobre cookies</dt>
+                <dd data-c-pagina-privacidade>Guarda o que você respondeu no aviso de cookies, para não perguntar de novo a cada página.</dd>
+              </div>
+              <div data-c-pagina-privacidade>
+                <dt data-c-pagina-privacidade>Navegação e conversa do chat</dt>
+                <dd data-c-pagina-privacidade>Controlam a tela de abertura, a troca de páginas e a conversa do chat. Somem quando você fecha a aba.</dd>
+              </div>
+            </dl>
+            <p data-c-pagina-privacidade>Esses itens são necessários para o site funcionar como você espera e por isso não dependem de consentimento.</p>
+
+            <h2 data-c-pagina-privacidade>Vídeos do YouTube</h2>
+            <p data-c-pagina-privacidade>Alguns vídeos da Nexus são exibidos pelo YouTube, do Google. Eles só carregam se você permitir, no aviso de cookies ou no próprio vídeo. Ao carregar, o YouTube pode guardar cookies e registrar que você assistiu, conforme a política de privacidade do Google. Você pode retirar essa permissão quando quiser pelo link Cookies, no rodapé de todas as páginas.</p>
+
+            <h2 data-c-pagina-privacidade>Hospedagem e links externos</h2>
+            <p data-c-pagina-privacidade>O site é hospedado na Cloudflare, que pode registrar dados técnicos de acesso, como o endereço IP, para entregar as páginas e proteger o site contra ataques. As fontes ficam no nosso próprio servidor, sem chamadas ao Google Fonts. Os links para Instagram, LinkedIn e WhatsApp levam a serviços com regras próprias de privacidade.</p>
+
+            <h2 data-c-pagina-privacidade>Seus direitos</h2>
+            <p data-c-pagina-privacidade>Pela Lei Geral de Proteção de Dados, você pode pedir a qualquer momento para saber se temos dados seus, ver quais são, corrigir, apagar, levar para outro fornecedor e retirar um consentimento que deu. É só escrever para <a href="mailto:contato@nexusag.co" data-c-pagina-privacidade>contato@nexusag.co</a>. Se achar que não resolvemos, você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+            <h2 data-c-pagina-privacidade>Mudanças nesta política</h2>
+            <p data-c-pagina-privacidade>Se o site passar a usar algo novo, como uma ferramenta de medição de visitas, esta página será atualizada e o aviso de cookies vai perguntar de novo antes de ligar qualquer coisa.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="rodape" data-c-rodape>
+  <div class="container" data-c-rodape>
+    <div class="grade" data-c-rodape>
+      <div class="marca" data-c-rodape>
+        <h2 data-c-rodape>Vamos construir algo <em class="destaque" data-c-rodape>grande</em> juntos.</h2>
+        <p class="suave" data-c-rodape>Agência digital que conecta identidade, sites, tráfego e conteúdo para marcas que querem crescer com consistência.</p>
+        <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+        <div class="redes" data-c-rodape><a class="rede" data-rede="instagram" href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" aria-label="Instagram da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.9"></circle><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor" stroke="none"></circle></svg></a><a class="rede" data-rede="linkedin" href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" aria-label="LinkedIn da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"></rect><path d="M8 10.5v6M8 7.6v.1M11.6 16.5v-6M11.6 13.2c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.4"></path></svg></a><a class="rede" data-rede="whatsapp" href="https://wa.me/556192985392" target="_blank" rel="noopener" aria-label="WhatsApp da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z"></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z"></path></svg></a><a class="rede" data-rede="email" href="mailto:contato@nexusag.co" aria-label="E-mail da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3" y="5.5" width="18" height="13" rx="3"></rect><path d="m4 7.5 8 6 8-6"></path></svg></a></div>
+      </div>
+      <nav aria-label="Rodapé" data-c-rodape>
+        <p class="rotulo" data-c-rodape>Navegação</p>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape><span class="rolar" data-texto="Início" data-c-rodape><span data-c-rodape>Início</span></span></a></li><li data-c-rodape><a href="/sobre" data-c-rodape><span class="rolar" data-texto="Sobre nós" data-c-rodape><span data-c-rodape>Sobre nós</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Serviços" data-c-rodape><span data-c-rodape>Serviços</span></span></a></li><li data-c-rodape><a href="/projetos" data-c-rodape><span class="rolar" data-texto="Projetos" data-c-rodape><span data-c-rodape>Projetos</span></span></a></li><li data-c-rodape><a href="/contato" data-c-rodape><span class="rolar" data-texto="Contato" data-c-rodape><span data-c-rodape>Contato</span></span></a></li></ul>
+      </nav>
+      <div data-c-rodape>
+        <p class="rotulo" data-c-rodape>Serviços</p>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Tráfego pago" data-c-rodape><span data-c-rodape>Tráfego pago</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Identidade visual" data-c-rodape><span data-c-rodape>Identidade visual</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criação de sites" data-c-rodape><span data-c-rodape>Criação de sites</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criativos" data-c-rodape><span data-c-rodape>Criativos</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Gestão de redes sociais" data-c-rodape><span data-c-rodape>Gestão de redes sociais</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Marketing digital" data-c-rodape><span data-c-rodape>Marketing digital</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Softwares e chatbots" data-c-rodape><span data-c-rodape>Softwares e chatbots</span></span></a></li></ul>
+      </div>
+      <div data-c-rodape>
+        <p class="rotulo" data-c-rodape>Contato</p>
+        <ul data-c-rodape><li data-c-rodape><a href="https://wa.me/556192985392" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="+55 61 9298-5392" data-c-rodape><span data-c-rodape>+55 61 9298-5392</span></span></a></li><li data-c-rodape><a href="mailto:contato@nexusag.co" data-c-rodape><span class="rolar" data-texto="contato@nexusag.co" data-c-rodape><span data-c-rodape>contato@nexusag.co</span></span></a></li><li data-c-rodape><a href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="@nexusag_co" data-c-rodape><span data-c-rodape>@nexusag_co</span></span></a></li><li data-c-rodape><a href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="LinkedIn" data-c-rodape><span data-c-rodape>LinkedIn</span></span></a></li></ul>
+      </div>
+    </div>
+
+    <div class="base suave" data-c-rodape>
+      <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="gigante" aria-hidden="true" data-revelar data-c-rodape>
+    <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="" width="689" height="246" loading="lazy" data-c-rodape>
+    <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="" width="689" height="246" loading="lazy" data-c-rodape>
+  </div>
+</footer>
+    <script type="module" src="/js/motion.js"></script>
+  </body>
+</html>

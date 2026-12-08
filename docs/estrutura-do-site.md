@@ -9,6 +9,7 @@
 | Serviços | `/servicos` |
 | Projetos | `/projetos` |
 | Contato | `/contato` |
+| Política de privacidade | `/privacidade` (link no rodapé e no aviso de cookies) |
 
 ## Início
 Uma prévia de todas as páginas, mais objetiva:
@@ -68,6 +69,12 @@ Formulário com os campos:
 O Cloudflare Pages serve `site/404.html` para qualquer endereço que não existe.
 - Texto à esquerda: "Erro 404", título "Essa conexão se perdeu.", botões para a Início e o Contato e links diretos para Sobre, Serviços e Projetos.
 - À direita, o símbolo da Nexus com o ponto laranja solto, flutuando longe da vaga e preso aos nós por fios tracejados. O visitante arrasta o ponto de volta (ou usa Enter/Espaço com o foco nele); ao encaixar, os fios ficam firmes e uma onda sai dos anéis. Script em `site/js/religar.js`, estilo em `site/css/pagina-404.css`.
+
+## Cookies e privacidade (todas as páginas)
+- **Aviso de cookies** (`site/js/cookies.js` + `site/css/cookies.css`): na primeira visita, um quadro no canto de baixo à esquerda (o direito é do chat) pergunta sobre os cookies opcionais, com Aceitar todos e Recusar opcionais do mesmo tamanho e o link Escolher, que abre o painel de preferências. A escolha fica no navegador (`localStorage` "nexus-cookies") e muda a qualquer hora pelo botão Cookies do rodapé.
+- **Categorias:** Necessários (tema, resposta ao aviso, conversa do chat; sempre ligados) e Vídeos do YouTube. A categoria Medição de visitas já existe no código, desligada: ao instalar Analytics ou Pixel, ligue `ativa` nela, carregue o script com `<script type="text/plain" data-consentimento="medicao" data-src="...">`, aumente `VERSAO` (para perguntar de novo) e atualize a política.
+- **Vídeos do YouTube** só carregam com consentimento: o Shorts da Início (iframe com `data-src`) mostra um aviso na tela do celular e o vídeo da Sobre pede ao clicar no play. Os dois avisos têm Permitir e ver.
+- **Política de privacidade** (`site/privacidade/`): o que o formulário coleta (via Formspree), o chat, o armazenamento no navegador, YouTube, hospedagem na Cloudflare e os direitos da LGPD. Razão social, CNPJ, endereço, encarregado, prazo de guarda e data estão como [preencher].
 
 ## Formulário (comum a Início e Contato)
 Envia para o Formspree sem sair da página (detalhes em [deploy.md](deploy.md)).

@@ -13,8 +13,8 @@ ul[data-c-rodape] a[data-c-rodape] { display: inline-block; }
 .rolar[data-c-rodape] { display: inline-block; vertical-align: top; overflow: hidden; position: relative; height: 1.5em; line-height: 1.5em; white-space: nowrap; }
 .rolar[data-c-rodape] > span[data-c-rodape] { display: block; transition: transform 0.55s var(--ease); }
 .rolar[data-c-rodape]::after { content: attr(data-texto); position: absolute; left: 0; top: 100%; color: var(--destaque); transition: transform 0.55s var(--ease); }
-a[data-c-rodape]:is(:hover, :focus-visible) .rolar[data-c-rodape] > span[data-c-rodape],
-a[data-c-rodape]:is(:hover, :focus-visible) .rolar[data-c-rodape]::after { transform: translateY(-100%); }
+:is(a, button)[data-c-rodape]:is(:hover, :focus-visible) .rolar[data-c-rodape] > span[data-c-rodape],
+:is(a, button)[data-c-rodape]:is(:hover, :focus-visible) .rolar[data-c-rodape]::after { transform: translateY(-100%); }
 
 /* Botões das redes: ícone próprio, a cor do símbolo sobe por baixo no hover */
 .redes[data-c-rodape] { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
@@ -36,6 +36,9 @@ a[data-c-rodape]:is(:hover, :focus-visible) .rolar[data-c-rodape]::after { trans
 .rede[data-rede="email"][data-c-rodape] { --cor-rede: var(--laranja); }
 
 .base[data-c-rodape] { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 5rem); padding-block: 1.5rem; border-top: 1px solid var(--linha); font-size: 0.9rem; }
+/* Privacidade, preferências de cookies e voltar ao topo */
+.legal[data-c-rodape] { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+.legal[data-c-rodape] button[data-c-rodape] { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 
 /* Logo gigante na base: inteiro, sem cortar o símbolo */
 .gigante[data-c-rodape] { margin-top: clamp(1rem, 3vw, 2rem); overflow: hidden; display: flex; justify-content: center; }

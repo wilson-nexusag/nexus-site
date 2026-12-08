@@ -3,7 +3,8 @@
    - a capa cobre a tela até o vídeo estar tocando há alguns segundos, porque ao começar o player mostra
      nome do canal e controles por cima do vídeo (o recorte no CSS esconde o resto);
    - o botão abaixo do aparelho liga e desliga o som.
-   Sem JS, não há capa nem botão e o vídeo roda mudo. */
+   O iframe só ganha endereço depois que o visitante permite os vídeos do YouTube (js/cookies.js); até lá a capa
+   fica parada com o aviso de cookies por cima. Sem JS, o vídeo não carrega e fica só a capa. */
 
 const ORIGENS = ["https://www.youtube-nocookie.com", "https://www.youtube.com"];
 const ESPERA_CONTROLES = 3200; // tempo que o player leva para esconder os próprios controles depois do play
@@ -45,8 +46,9 @@ export function iniciarInstagram() {
       }, 250);
     });
 
-    /* Som */
-    botao.hidden = false;
+    /* Som: o botão só aparece quando o vídeo existe de fato */
+    if (iframe.getAttribute("src")) botao.hidden = false;
+    else iframe.addEventListener("load", () => { botao.hidden = false; }, { once: true });
     botao.addEventListener("click", () => {
       const ligar = botao.getAttribute("aria-pressed") !== "true";
       if (ligar) {
