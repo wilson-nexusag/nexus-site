@@ -1,37 +1,45 @@
-// Troca de página "Ligação": a tela se fecha num X nas cores do símbolo a partir do ponto do clique,
-// mostra o nome da página de destino e se abre do mesmo ponto na página nova. Estilos em site/css/transicao.css.
-// Sem JS, ou com movimento reduzido, os links navegam normalmente.
+// Troca de página "Maré": uma cortina da cor do fundo sobe com a borda em curva suave (com um fio nas cores do símbolo),
+// que se achata ao cobrir a tela, e o conteúdo desliza um pouco para cima. Com a tela coberta, quatro luzes fracas do
+// símbolo acendem e o nome da página de destino sobe no meio; na página nova as luzes apagam, a cortina continua
+// subindo e o conteúdo novo sobe até o lugar.
+// Estilos em site/css/transicao.css. Sem JS, ou com movimento reduzido, os links navegam normalmente.
 const CHAVE = "nexus-transicao";
-const LADOS = ["topo", "direita", "base", "esquerda"]; // sentido horário, como os pontos do símbolo
-const FECHAR = "cubic-bezier(0.76, 0, 0.24, 1)";
-const ABRIR = "cubic-bezier(0.65, 0, 0.15, 1)";
+const MOVER = "cubic-bezier(0.76, 0, 0.24, 1)";
+const SUBIR = "cubic-bezier(0.65, 0, 0.15, 1)";
+const SAIDA = 850, CHEGADA = 1000;
 
-// Para onde cada triângulo sai (px), dado o vértice (cx, cy): até a ponta passar da borda do seu lado
-const fora = (lado, cx, cy) => {
-  const w = innerWidth, h = innerHeight, f = 4;
-  if (lado === "topo") return `translate3d(0, ${-(cy + f)}px, 0)`;
-  if (lado === "direita") return `translate3d(${w - cx + f}px, 0, 0)`;
-  if (lado === "base") return `translate3d(0, ${h - cy + f}px, 0)`;
-  return `translate3d(${-(cx + f)}px, 0, 0)`;
+// Medidas da cortina para a tela atual: altura das curvas e as três posições
+const medir = () => {
+  const H = innerHeight;
+  const curva = Math.round(Math.min(220, H * 0.22));
+  return {
+    H, curva,
+    abaixo: H + 2,                   // ainda escondida embaixo
+    cobrindo: -curva,                // o miolo cobre a tela inteira
+    acima: -(H + 2 * curva) - 2      // já saiu por cima
+  };
+};
+const em = (y) => `translate3d(0, ${y}px, 0)`;
+
+const criar = (classe, pai, tag = "div") => {
+  const n = document.createElement(tag);
+  n.className = classe;
+  n.setAttribute("data-c-transicao", "");
+  pai.append(n);
+  return n;
 };
 
-const montar = (rotulo, cx, cy) => {
+const montar = (rotulo, m) => {
   const el = document.createElement("div");
   el.className = "transicao";
   el.setAttribute("aria-hidden", "true");
   el.setAttribute("data-c-transicao", "");
-  el.style.setProperty("--cx", `${cx}px`);
-  el.style.setProperty("--cy", `${cy}px`);
-  const criar = (classe, pai = el, tag = "div") => {
-    const n = document.createElement(tag);
-    n.className = classe;
-    n.setAttribute("data-c-transicao", "");
-    pai.append(n);
-    return n;
-  };
-  const cores = LADOS.map((l) => criar(`lado cor ${l}`));
-  const fundos = LADOS.map((l) => criar(`lado fundo ${l}`));
-  criar("chapa");
+  el.style.setProperty("--curva", `${m.curva}px`);
+  const cortina = criar("cortina", el);
+  const frente = criar("curva frente", cortina);
+  criar("miolo", cortina).style.height = `${m.H}px`;
+  const atras = criar("curva atras", cortina);
+  const brilho = criar("brilho", el);
   const texto = criar("rotulo", el, "p");
   const letras = [...rotulo].map((c) => {
     const s = criar("letra", texto, "span");
@@ -39,10 +47,10 @@ const montar = (rotulo, cx, cy) => {
     return s;
   });
   document.body.append(el);
-  return { el, cores, fundos, letras };
+  return { el, cortina, frente, atras, brilho, letras };
 };
 
-// Nome que aparece no meio: data-transicao do link, o item do menu com o mesmo endereço,
+// Nome que aparece: data-transicao do link, o item do menu com o mesmo endereço,
 // o título do cartão (projetos), o aria-label ou o texto curto do próprio link
 const nomeDoLink = (a, url) => {
   if (a.dataset.transicao) return a.dataset.transicao;
@@ -79,35 +87,43 @@ export function iniciarTransicao(lenis, reduzido) {
     sessionStorage.removeItem(CHAVE);
   } catch {}
 
-  /* Chegada: a tela que nasceu fechada (classe posta no <head>) se abre */
+  /* Chegada: a tela nasceu coberta (classe posta no <head>); o nome sai, a cortina sobe e o conteúdo vem junto */
   if (raiz.classList.contains("transicao-entrando")) {
-    const cx = (salvo?.x ?? 0.5) * innerWidth, cy = (salvo?.y ?? 0.5) * innerHeight;
-    const t = montar(raiz.dataset.transicaoRotulo || "", cx, cy);
-    t.el.classList.add("coberta");
+    const m = medir();
+    const t = reduzido ? null : montar(raiz.dataset.transicaoRotulo || salvo?.rotulo || "", m);
+    if (t) {
+      t.cortina.style.transform = em(m.cobrindo);
+      t.atras.style.transform = "scaleY(0)";
+      t.brilho.style.opacity = "1";
+    }
     raiz.classList.remove("transicao-entrando");
     delete raiz.dataset.transicaoRotulo;
-    if (reduzido) t.el.remove();
-    else {
+    if (t) {
       requestAnimationFrame(() => {
-        const anims = [];
-        t.letras.forEach((l, i) => anims.push(l.animate(
+        const anims = t.letras.map((l, i) => l.animate(
           [{ transform: "translateY(0)" }, { transform: "translateY(-115%)" }],
-          { duration: 420, delay: i * 18, easing: FECHAR, fill: "forwards" }
-        )));
-        const atraso = 160 + t.letras.length * 18;
-        // a chapa (que esconde as frestas entre os triângulos) só sai quando o fundo começa a abrir
-        const chapa = t.el.querySelector(".chapa");
-        anims.push(chapa.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1, delay: atraso, fill: "both" }));
-        // o fundo abre primeiro, revelando as cores, que abrem logo depois
-        t.fundos.forEach((n, i) => anims.push(n.animate(
-          [{ transform: "none" }, { transform: fora(LADOS[i], cx, cy) }],
-          { duration: 760, delay: atraso + i * 45, easing: ABRIR, fill: "forwards" }
-        )));
-        t.cores.forEach((n, i) => anims.push(n.animate(
-          [{ transform: "none" }, { transform: fora(LADOS[i], cx, cy) }],
-          { duration: 760, delay: atraso + 110 + i * 45, easing: ABRIR, fill: "forwards" }
-        )));
+          { duration: 420, delay: i * 18, easing: MOVER, fill: "forwards" }
+        ));
+        const atraso = 120 + t.letras.length * 18;
+        // as luzes do símbolo apagam junto com o nome, antes de a cortina subir
+        anims.push(t.brilho.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380 + t.letras.length * 18, easing: "ease-out", fill: "forwards" }));
+        anims.push(t.cortina.animate(
+          [{ transform: em(m.cobrindo) }, { transform: em(m.acima) }],
+          { duration: CHEGADA, delay: atraso, easing: MOVER, fill: "forwards" }
+        ));
+        // a curva de trás aparece com a velocidade e relaxa no fim
+        anims.push(t.atras.animate(
+          [{ transform: "scaleY(0)" }, { transform: "scaleY(1)", offset: 0.5 }, { transform: "scaleY(0.5)" }],
+          { duration: CHEGADA, delay: atraso, easing: "ease-in-out", fill: "both" }
+        ));
+        // o conteúdo novo sobe até o lugar, um pouco atrás da cortina (sem fill: depois volta ao normal)
+        document.querySelector("main")?.animate(
+          [{ transform: "translateY(14vh)" }, { transform: "none" }],
+          { duration: CHEGADA + 150, delay: atraso, easing: SUBIR, fill: "backwards" }
+        );
         Promise.all(anims.map((a) => a.finished)).finally(() => t.el.remove());
+        // garantia: se a página travar quadros e a animação não terminar, a cortina sai mesmo assim
+        setTimeout(() => t.el.remove(), 4500);
       });
     }
   }
@@ -124,55 +140,51 @@ export function iniciarTransicao(lenis, reduzido) {
     saindo = true;
     lenis?.stop();
 
-    // o vértice do X fica onde a pessoa clicou (teclado: centro do link)
-    let cx = e.clientX, cy = e.clientY;
-    if (!e.detail || (cx === 0 && cy === 0)) {
-      const r = a.getBoundingClientRect();
-      cx = r.left + r.width / 2;
-      cy = r.top + r.height / 2;
-    }
-    cx = Math.min(Math.max(cx, 1), innerWidth - 1);
-    cy = Math.min(Math.max(cy, 1), innerHeight - 1);
-
     const rotulo = nomeDoLink(a, url);
     try {
-      sessionStorage.setItem(CHAVE, JSON.stringify({ rotulo, x: cx / innerWidth, y: cy / innerHeight, t: Date.now() }));
+      sessionStorage.setItem(CHAVE, JSON.stringify({ rotulo, t: Date.now() }));
     } catch {}
 
-    const t = montar(rotulo, cx, cy);
+    const m = medir();
+    const t = montar(rotulo, m);
     t.el.classList.add("ativa");
-    const anims = [];
-    // as cores entram primeiro, cada uma pelo seu lado, e o fundo vem logo atrás
-    t.cores.forEach((n, i) => anims.push(n.animate(
-      [{ transform: fora(LADOS[i], cx, cy) }, { transform: "none" }],
-      { duration: 620, delay: i * 55, easing: FECHAR, fill: "both" }
-    )));
-    t.fundos.forEach((n, i) => anims.push(n.animate(
-      [{ transform: fora(LADOS[i], cx, cy) }, { transform: "none" }],
-      { duration: 620, delay: 150 + i * 55, easing: FECHAR, fill: "both" }
-    )));
-    Promise.all(anims.map((x) => x.finished)).then(() => {
-      t.el.classList.add("coberta");
-      const letras = t.letras.map((l, i) => l.animate(
+    t.letras.forEach((l) => { l.style.transform = "translateY(115%)"; });
+    // o conteúdo desliza para cima e esmaece enquanto a cortina sobe por cima dele
+    document.querySelector("main")?.animate(
+      [{ transform: "none", opacity: 1 }, { transform: "translateY(-7vh)", opacity: 0.35 }],
+      { duration: SAIDA, easing: MOVER, fill: "forwards" }
+    );
+    // a curva da frente se abre no meio do caminho e se achata ao cobrir a tela
+    t.frente.animate(
+      // (esmaece no fim: achatada demais, o fio de cor serrilharia)
+      [{ transform: "scaleY(0.3)", opacity: 1 }, { transform: "scaleY(1)", opacity: 1, offset: 0.45 }, { opacity: 1, offset: 0.75 }, { transform: "scaleY(0)", opacity: 0 }],
+      { duration: SAIDA, easing: "ease-in-out", fill: "both" }
+    );
+    t.cortina.animate(
+      [{ transform: em(m.abaixo) }, { transform: em(m.cobrindo) }],
+      { duration: SAIDA, easing: MOVER, fill: "both" }
+    ).finished.then(() => {
+      // com a tela coberta, as quatro luzes do símbolo acendem atrás do nome
+      t.brilho.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out", fill: "forwards" });
+      t.letras.forEach((l, i) => l.animate(
         [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }],
-        { duration: 460, delay: i * 22, easing: ABRIR, fill: "both" }
+        { duration: 460, delay: i * 22, easing: SUBIR, fill: "both" }
       ));
       // navega enquanto o nome sobe: a página nova começa a carregar sem esperar o fim
       setTimeout(() => location.assign(url.href), 200);
-      return letras;
     });
-    t.letras.forEach((l) => { l.style.transform = "translateY(115%)"; });
   });
 
-  /* Voltar pelo histórico com a página guardada (bfcache): ela volta com a tela fechada, então limpa */
+  /* Voltar pelo histórico com a página guardada (bfcache): ela volta coberta, então limpa */
   window.addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
     document.querySelectorAll(".transicao[data-c-transicao]").forEach((n) => n.remove());
+    document.querySelector("main")?.getAnimations().forEach((a) => a.cancel());
     saindo = false;
     lenis?.start();
   });
 
-  /* Pré-carrega a página quando o cursor para num link interno, para a abertura vir logo */
+  /* Pré-carrega a página quando o cursor para num link interno, para a chegada vir logo */
   const prontas = new Set();
   document.addEventListener("pointerover", (e) => {
     const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
