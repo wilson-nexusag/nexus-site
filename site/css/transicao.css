@@ -1,0 +1,58 @@
+/* transicao: troca de página "Ligação" (site/js/transicao.js). Valem só para os elementos com o atributo data-c-transicao.
+   A tela é cortada pelas duas diagonais, como o X do símbolo, a partir do ponto do clique. Os quatro triângulos
+   entram cada um pelo seu lado, nas cores e posições do símbolo (roxo em cima, laranja à direita, verde embaixo,
+   lilás à esquerda), e logo atrás vem o fundo do site. O nome da página de destino aparece no meio.
+   Na página nova a mesma tela se abre do mesmo ponto, o fundo primeiro e as cores depois. */
+
+.transicao[data-c-transicao] {
+  --cx: 50vw; --cy: 50vh;
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden;
+}
+.transicao.ativa[data-c-transicao] { pointer-events: auto; cursor: progress; }
+
+.transicao[data-c-transicao] .lado[data-c-transicao] {
+  position: absolute; inset: 0; will-change: transform;
+  /* um fio a mais no vértice para os triângulos se sobreporem sem deixar costura */
+}
+.transicao[data-c-transicao] .topo[data-c-transicao] { clip-path: polygon(-2px -2px, calc(100% + 2px) -2px, var(--cx) calc(var(--cy) + 2px)); }
+.transicao[data-c-transicao] .direita[data-c-transicao] { clip-path: polygon(calc(100% + 2px) -2px, calc(100% + 2px) calc(100% + 2px), calc(var(--cx) - 2px) var(--cy)); }
+.transicao[data-c-transicao] .base[data-c-transicao] { clip-path: polygon(calc(100% + 2px) calc(100% + 2px), -2px calc(100% + 2px), var(--cx) calc(var(--cy) - 2px)); }
+.transicao[data-c-transicao] .esquerda[data-c-transicao] { clip-path: polygon(-2px calc(100% + 2px), -2px -2px, calc(var(--cx) + 2px) var(--cy)); }
+
+.transicao[data-c-transicao] .cor.topo[data-c-transicao] { background: var(--roxo); }
+.transicao[data-c-transicao] .cor.direita[data-c-transicao] { background: var(--laranja); }
+.transicao[data-c-transicao] .cor.base[data-c-transicao] { background: var(--ponto-base); }
+.transicao[data-c-transicao] .cor.esquerda[data-c-transicao] { background: var(--lilas); }
+.transicao[data-c-transicao] .fundo[data-c-transicao] { background: var(--fundo); }
+
+/* Chapa inteira sobre os triângulos (e por baixo do nome) quando a tela está fechada, para não sobrar fresta entre eles */
+.transicao[data-c-transicao] .chapa[data-c-transicao] { position: absolute; inset: 0; background: var(--fundo); opacity: 0; }
+.transicao.coberta[data-c-transicao] .chapa[data-c-transicao] { opacity: 1; }
+
+.transicao[data-c-transicao] .rotulo[data-c-transicao],
+html.transicao-entrando::after {
+  position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%;
+  margin: 0; padding-inline: var(--gutter); text-align: center;
+  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo);
+  font-size: clamp(2.6rem, 9vw, 8.5rem); line-height: 1; letter-spacing: -0.045em;
+  color: var(--texto); white-space: nowrap;
+}
+/* cada letra sobe de dentro de uma janela */
+.transicao[data-c-transicao] .rotulo[data-c-transicao] { overflow: hidden; padding-block: 0.12em; }
+.transicao[data-c-transicao] .letra[data-c-transicao] { display: inline-block; white-space: pre; will-change: transform; }
+
+/* Página nova, antes do JS: o <head> marca o <html> (sessionStorage "nexus-transicao") e a tela já nasce fechada,
+   com o nome no meio. O transicao.js troca isso pela tela animada. Se o JS falhar, a tela some sozinha. */
+html.transicao-entrando::before {
+  content: ''; position: fixed; inset: 0; z-index: 9998; background: var(--fundo);
+  animation: transicao-soltar 0.4s ease 2.5s forwards;
+}
+html.transicao-entrando::after {
+  content: attr(data-transicao-rotulo); position: fixed; z-index: 9999; padding-block: 0.12em;
+  animation: transicao-soltar 0.4s ease 2.5s forwards;
+}
+@keyframes transicao-soltar { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.transicao-entrando::before, html.transicao-entrando::after { display: none; }
+}

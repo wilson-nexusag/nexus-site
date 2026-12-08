@@ -17,6 +17,7 @@ import { iniciarLogoOnda } from "./logo-onda.js";
 import { iniciarEspelho } from "./espelho.js";
 import { iniciarChatbot } from "./chatbot.js";
 import { iniciarChatbotVendas } from "./chatbot-vendas.js";
+import { iniciarTransicao } from "./transicao.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -37,6 +38,8 @@ if (!reduzido) {
   };
   requestAnimationFrame(raf);
 }
+/* Troca de página: a tela fecha num X nas cores do símbolo e abre na página nova */
+iniciarTransicao(lenis, reduzido);
 /* Capa da Início: anel de modelos em volta do logotipo */
 iniciarAnel(reduzido);
 /* Roda de modelos: presa na tela, girada pela rolagem */

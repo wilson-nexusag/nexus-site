@@ -83,6 +83,7 @@ Regras de uso:
   - **Curvas de nível** (`site/js/luz.js`, modo contornos) na capa e nos topos: um mapa de dados que se move devagar, tingido pelas quatro cores nas posições do símbolo. As curvas desviam do cursor.
   - **Malha viva** (mesmo shader, modo malha) nas chamadas e na citação: degradê das quatro cores sobre o grafite.
   - **Alcance** (`site/js/alcance.js` + `site/css/fundo-alcance.css`) nas seções de conteúdo: ondas de alcance saem dos quatro pontos do símbolo (nas posições dele), como uma campanha se espalhando. Pontinhos de público acendem na cor da onda que passa e os alcançados próximos se ligam por linhas finas. Perto do cursor o público também acende. Substituiu a malha quadriculada (2026-12).
+- **Troca de página "Ligação"** (`site/js/transicao.js` + `site/css/transicao.css`): ao clicar num link interno, a tela é cortada pelas duas diagonais (o X do símbolo) a partir do ponto do clique. Os quatro triângulos entram cada um pelo seu lado, nas cores e posições do símbolo, o fundo vem logo atrás e o nome da página de destino sobe no meio. Na página nova a tela abre do mesmo ponto. Desligada com movimento reduzido; um link pode pular a transição com `data-sem-transicao` ou trocar o nome mostrado com `data-transicao="..."`.
 - Letreiro em faixa laranja inclinada.
 - Grão sutil sobre o site inteiro (multiplicado no tema claro), vidro fosco no menu.
 - O print de formulário enviado como referência usa **Poppins**, que está na lista proibida. Desse print aproveitamos só a estrutura dos campos.
