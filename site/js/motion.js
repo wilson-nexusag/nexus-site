@@ -16,6 +16,7 @@ import { iniciarInstagram } from "./instagram.js";
 import { iniciarLogoOnda } from "./logo-onda.js";
 import { iniciarEspelho } from "./espelho.js";
 import { iniciarChatbot } from "./chatbot.js";
+import { iniciarChatbotVendas } from "./chatbot-vendas.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -63,6 +64,8 @@ iniciarAlcance(reduzido);
 iniciarNumeros(reduzido);
 /* Chat da Nexus: tira dúvidas e leva ao WhatsApp com um resumo pronto */
 iniciarChatbot(reduzido);
+/* Serviços: conversa de exemplo no celular da seção de chatbots (depois do chat, para o botão que abre o chat) */
+iniciarChatbotVendas(reduzido);
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll("[data-revelar], [data-palavras], [data-revelar-simbolo]");
 if ("IntersectionObserver" in window && !reduzido) {
