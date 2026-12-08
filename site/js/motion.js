@@ -272,6 +272,63 @@ document.querySelectorAll("[data-formulario]").forEach((form) => {
   let enviando = false;
   const avisar = (texto) => { if (aviso) aviso.textContent = texto; };
 
+  // Envio concluído: animação do painel [data-sucesso] (estilos em formulario.css)
+  const sucesso = form.querySelector("[data-sucesso]");
+  const simbolo = sucesso?.querySelector(".simbolo");
+  const titulo = sucesso?.querySelector(".sucesso-titulo");
+  const filhos = [...form.children].filter((el) => el !== sucesso);
+  filhos.forEach((el, i) => el.style.setProperty("--i", String(i)));
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+  const mostrarSucesso = async () => {
+    if (!sucesso) {
+      avisar("Solicitação enviada com sucesso! Nossa equipe entrará em contato com você em breve.");
+      return;
+    }
+    avisar("");
+    // 1. os campos saem um a um
+    const alturaAntes = form.offsetHeight;
+    form.classList.add("enviado");
+    if (!reduzido) await esperar(400 + filhos.length * 45);
+    // 2. o formulário encolhe da altura dos campos até a do painel
+    form.style.height = `${alturaAntes}px`;
+    form.style.overflow = "hidden";
+    form.classList.add("recolhido");
+    sucesso.hidden = false;
+    const alturaDepois = sucesso.offsetHeight;
+    void form.offsetHeight;
+    form.style.height = `${alturaDepois}px`;
+    // 3. o painel entra e o símbolo se monta
+    requestAnimationFrame(() => {
+      sucesso.classList.add("visivel");
+      simbolo?.classList.add("visivel");
+    });
+    titulo?.focus({ preventScroll: true });
+    // traz o painel para a tela se o encolhimento o deixar fora de vista
+    const topo = form.getBoundingClientRect().top;
+    if (topo < 0 || topo > window.innerHeight * 0.5) {
+      if (lenis) lenis.scrollTo(form, { offset: -140 });
+      else form.scrollIntoView({ behavior: reduzido ? "auto" : "smooth", block: "center" });
+    }
+    if (!reduzido) await esperar(750);
+    form.style.height = "";
+    form.style.overflow = "";
+    lenis?.resize();
+  };
+
+  sucesso?.querySelector("[data-enviar-outra]")?.addEventListener("click", () => {
+    sucesso.classList.remove("visivel");
+    simbolo?.classList.remove("visivel");
+    sucesso.hidden = true;
+    form.classList.remove("recolhido");
+    // os campos voltam com a mesma entrada escalonada
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      form.classList.remove("enviado");
+      lenis?.resize();
+    }));
+    form.querySelector("input")?.focus({ preventScroll: true });
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (enviando) return; // evita envio duplicado
@@ -301,7 +358,7 @@ document.querySelectorAll("[data-formulario]").forEach((form) => {
       });
       if (!resp.ok) throw new Error(String(resp.status));
       form.reset();
-      avisar("Solicitação enviada com sucesso! Nossa equipe entrará em contato com você em breve.");
+      mostrarSucesso();
     } catch {
       // os dados preenchidos ficam no formulário para tentar de novo
       avisar("Não foi possível enviar sua solicitação. Tente novamente.");

@@ -1307,6 +1307,41 @@
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></button>
   <p class="aviso" role="status" aria-live="polite" data-aviso data-c-formulario></p>
+  <div class="sucesso" hidden data-sucesso data-c-formulario>
+    <div class="sucesso-simbolo" aria-hidden="true" data-c-formulario>
+      <span class="onda" data-c-formulario></span>
+      <span class="onda" data-c-formulario></span>
+      <svg class="simbolo animado" viewBox="-100 -100 200 200" data-c-simbolo>
+        <g class="aneis" fill="none" style="stroke: var(--simbolo-traco)" stroke-opacity=".28" stroke-width="2.4" data-c-simbolo>
+          <circle r="60" data-c-simbolo></circle>
+          <circle r="90" data-c-simbolo></circle>
+        </g>
+        <mask id="msucesso" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200" data-c-simbolo>
+          <rect x="-100" y="-100" width="200" height="200" fill="#fff" data-c-simbolo></rect>
+          <circle r="7" fill="#000" data-c-simbolo></circle>
+        </mask>
+        <path class="conexoes" pathLength="1" d="M-43.8 -43.8L0 -84M43.8 -43.8L0 -84M43.8 -43.8L62 0M43.8 43.8L62 0M43.8 43.8L0 72M-43.8 43.8L0 72M-43.8 43.8L-46 0M-43.8 -43.8L-46 0" fill="none" style="stroke: var(--simbolo-traco)" stroke-width="3.6" stroke-linecap="round" stroke-opacity=".85" data-c-simbolo></path>
+        <g class="nos" style="fill: var(--simbolo-traco)" data-c-simbolo>
+          <circle cx="-43.8" cy="-43.8" r="6" data-c-simbolo></circle><circle cx="43.8" cy="-43.8" r="6" data-c-simbolo></circle>
+          <circle cx="43.8" cy="43.8" r="6" data-c-simbolo></circle><circle cx="-43.8" cy="43.8" r="6" data-c-simbolo></circle>
+        </g>
+        <g mask="url(#msucesso)" data-c-simbolo>
+          <g class="x" transform="rotate(45)" data-c-simbolo>
+            <path d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" style="fill: var(--simbolo-traco); stroke: var(--simbolo-traco)" stroke-width="8" stroke-linejoin="round" data-c-simbolo></path>
+          </g>
+        </g>
+        <circle class="ponto" cx="0" cy="-84" r="12" style="--d:0; fill: var(--ponto-topo)" data-c-simbolo></circle>
+        <circle class="ponto" cx="62" cy="0" r="12" style="--d:1; fill: var(--laranja)" data-c-simbolo></circle>
+        <circle class="ponto" cx="0" cy="72" r="12" style="--d:2; fill: var(--ponto-base)" data-c-simbolo></circle>
+        <circle class="ponto" cx="-46" cy="0" r="12" style="--d:3; fill: var(--ponto-esq)" data-c-simbolo></circle>
+      </svg>
+    </div>
+    <p class="sucesso-titulo" tabindex="-1" data-c-formulario>Solicitação <em class="destaque" data-c-formulario>enviada</em> com sucesso!</p>
+    <p class="sucesso-texto" data-c-formulario>Nossa equipe entrará em contato com você em breve.</p>
+    <button type="button" class="link-seta sucesso-outra" data-enviar-outra data-c-formulario>Enviar outra solicitação <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></button>
+  </div>
 </form>
       </div>
     </div>
