@@ -70,7 +70,7 @@
   margin: 0;
   font-family: var(--fonte-titulo);
   font-size: 48px;
-  font-weight: 400;
+  font-weight: var(--peso-titulo);
   line-height: 0.9;
   letter-spacing: -0.04em;
   background: linear-gradient(to bottom, var(--texto), var(--texto), rgb(var(--tinta-rgb) / 0.4));

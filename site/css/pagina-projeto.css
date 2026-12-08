@@ -79,8 +79,8 @@
 
 /* Seções do site, em lista corrida */
 .secoes[data-c-pagina-projeto] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
-.secoes-lista[data-c-pagina-projeto] { display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; margin: 0; padding: 0; list-style: none; font-family: var(--fonte-titulo); font-size: clamp(1.7rem, 1.2rem + 1.8vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; }
-.secoes-lista[data-c-pagina-projeto] li:nth-child(even) { font-style: italic; color: var(--destaque); }
+.secoes-lista[data-c-pagina-projeto] { display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; margin: 0; padding: 0; list-style: none; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.7rem, 1.2rem + 1.8vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; }
+.secoes-lista[data-c-pagina-projeto] li:nth-child(even) { color: var(--destaque); }
 .acoes[data-c-pagina-projeto] { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
 /* Mais projetos */
@@ -91,7 +91,7 @@
 .proximo[data-c-pagina-projeto] .moldura[data-c-pagina-projeto] img { height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .proximo[data-c-pagina-projeto]:hover .moldura[data-c-pagina-projeto] img { transform: scale(1.05); }
 .proximo-nome[data-c-pagina-projeto] { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.proximo-nome[data-c-pagina-projeto] strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); letter-spacing: -0.02em; }
+.proximo-nome[data-c-pagina-projeto] strong { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); letter-spacing: -0.02em; }
 .proximo-nome[data-c-pagina-projeto] span { color: var(--texto-suave); }
 .proximo-nome[data-c-pagina-projeto] svg { width: 1.4em; height: 1.4em; flex: none; color: var(--destaque); transition: transform 0.5s var(--ease); }
 .proximo[data-c-pagina-projeto]:hover .proximo-nome[data-c-pagina-projeto] svg { transform: translateX(6px); }

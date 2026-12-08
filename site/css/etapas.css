@@ -72,7 +72,7 @@
 /* Com JS: só a atual fica aberta e acesa; as feitas ficam a meio tom, as próximas bem apagadas */
 .et-trilho.pronta .et-nome[data-c-etapas] button { opacity: 0.22; transform: scale(0.62); }
 .et-trilho.pronta .et-etapa.feita[data-c-etapas] .et-nome button { opacity: 0.45; }
-.et-trilho.pronta .et-etapa.ativa[data-c-etapas] .et-nome button { opacity: 1; transform: none; font-style: italic; color: var(--cor); }
+.et-trilho.pronta .et-etapa.ativa[data-c-etapas] .et-nome button { opacity: 1; transform: none; color: var(--cor); }
 .et-trilho.pronta .et-nome[data-c-etapas] button:hover { opacity: 0.8; }
 .et-trilho.pronta .et-corpo[data-c-etapas] { grid-template-rows: 0fr; opacity: 0; }
 .et-trilho.pronta .et-etapa.ativa[data-c-etapas] .et-corpo { grid-template-rows: 1fr; opacity: 1; }

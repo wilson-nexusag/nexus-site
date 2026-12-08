@@ -89,7 +89,7 @@
 }
 
 .ww-label[data-c-roda-modelos],
-.ww-title[data-c-roda-modelos] { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: -0.02em; pointer-events: none; }
+.ww-title[data-c-roda-modelos] { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); letter-spacing: -0.02em; pointer-events: none; }
 .ww-label[data-c-roda-modelos] { position: absolute; inset: 0; display: grid; place-items: center; white-space: nowrap; }
 .ww-title[data-c-roda-modelos] {
   position: absolute;

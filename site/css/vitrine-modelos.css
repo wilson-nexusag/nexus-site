@@ -47,7 +47,7 @@
 .cartao[data-c-vitrine-modelos]:focus-visible { outline: 2px solid var(--destaque); outline-offset: 6px; border-radius: 12px; }
 
 .legenda[data-c-vitrine-modelos] { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.legenda[data-c-vitrine-modelos] strong[data-c-vitrine-modelos] { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.1; }
+.legenda[data-c-vitrine-modelos] strong[data-c-vitrine-modelos] { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.1; }
 .legenda[data-c-vitrine-modelos] span[data-c-vitrine-modelos] { color: var(--texto-suave); font-size: 0.9rem; text-align: right; transition: color 0.3s var(--ease); }
 .cartao[data-c-vitrine-modelos]:hover .legenda[data-c-vitrine-modelos] span[data-c-vitrine-modelos] { color: var(--destaque); }
 

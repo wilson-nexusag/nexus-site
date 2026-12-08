@@ -72,10 +72,11 @@ Regras de uso:
 ## Tipografia
 
 - Logotipo: grotesca pesada para "nexus" e um peso mais leve com "g" de dois andares para "ag". Fonte original desconhecida.
-- **Títulos: Newsreader** (serifada editorial, peso 400, com tamanho óptico). Escolhida em 2026-12 para um visual mais sério e premium, no lugar da Schibsted Grotesk.
-- **Palavras de destaque nos títulos:** Newsreader *itálico*, na cor lilás.
-- **Texto: Hanken Grotesk.** Grotesca limpa e legível, de desenho próximo ao "ag".
-- As duas são servidas pelo próprio site (pacotes `@fontsource-variable`), sem Google Fonts.
+- **Fontes oficiais da marca (as mesmas do catálogo da Nexus), definidas pelo dono em 2026-12-08.** Substituíram Newsreader + Hanken Grotesk.
+- **Títulos: Bricolage Grotesque**, peso 800 (`--peso-titulo`), entreletra apertada.
+- **Palavras de destaque nos títulos:** só a cor de destaque, sem itálico (a Bricolage não tem itálico, e o catálogo destaca só pela cor).
+- **Subtítulos e parágrafos: Plus Jakarta Sans.**
+- As duas são servidas pelo próprio site (arquivos variáveis do Fontsource em `site/fonts/`), sem Google Fonts.
 
 ## Estilo geral
 - Fundos animados próprios, sem o "orbe de luz" genérico:

@@ -59,7 +59,7 @@ a[data-c-cabecalho]:hover .rolar[data-c-cabecalho] > span[data-c-cabecalho], a[d
   }
   .menu[data-c-cabecalho].aberto { clip-path: inset(0); }
   .vidro[data-c-cabecalho] { flex-direction: column; background: none; border: 0; padding: 0; margin: 0; backdrop-filter: none; }
-  .vidro[data-c-cabecalho] a[data-c-cabecalho] { padding: 0.2rem 0; font-family: var(--fonte-titulo); font-size: clamp(2.4rem, 10vw, 3.75rem); letter-spacing: -0.03em; color: var(--texto); background: none !important; }
-  .vidro[data-c-cabecalho] a[aria-current][data-c-cabecalho] { font-style: italic; color: var(--destaque); }
+  .vidro[data-c-cabecalho] a[data-c-cabecalho] { padding: 0.2rem 0; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(2.4rem, 10vw, 3.75rem); letter-spacing: -0.03em; color: var(--texto); background: none !important; }
+  .vidro[data-c-cabecalho] a[aria-current][data-c-cabecalho] { color: var(--destaque); }
   .rolar[data-c-cabecalho] { height: 1.2em; line-height: 1.2em; }
 }
