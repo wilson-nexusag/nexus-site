@@ -14,6 +14,7 @@ import { iniciarPercurso } from "./percurso.js";
 import { iniciarVideos } from "./video.js";
 import { iniciarInstagram } from "./instagram.js";
 import { iniciarLogoOnda } from "./logo-onda.js";
+import { iniciarEspelho } from "./espelho.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -260,6 +261,8 @@ document.querySelectorAll("[data-mascara-tel]").forEach((input) => {
     input.value = v;
   });
 });
+/* Contato: resumo ao lado do formulário, preenchido enquanto a pessoa digita (depois da máscara de telefone) */
+iniciarEspelho();
 /* Formulário: destino ainda não configurado */
 document.querySelectorAll("[data-formulario]").forEach((form) => {
   form.addEventListener("submit", async (e) => {
