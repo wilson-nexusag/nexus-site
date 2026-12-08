@@ -263,27 +263,52 @@ document.querySelectorAll("[data-mascara-tel]").forEach((input) => {
 });
 /* Contato: resumo ao lado do formulário, preenchido enquanto a pessoa digita (depois da máscara de telefone) */
 iniciarEspelho();
-/* Formulário: destino ainda não configurado */
+/* Formulário: envio para o Formspree (data-endpoint) via fetch, sem sair da página.
+   Sem JS, o action do <form> faz o POST normal para o mesmo endereço.
+   Campos obrigatórios (nome, whatsapp) são validados pelo navegador antes do submit. */
 document.querySelectorAll("[data-formulario]").forEach((form) => {
+  const aviso = form.querySelector("[data-aviso]");
+  const botao = form.querySelector('[type="submit"]');
+  let enviando = false;
+  const avisar = (texto) => { if (aviso) aviso.textContent = texto; };
+
   form.addEventListener("submit", async (e) => {
-    const aviso = form.querySelector("[data-aviso]");
-    const endpoint = form.dataset.endpoint;
     e.preventDefault();
+    if (enviando) return; // evita envio duplicado
+    const endpoint = form.dataset.endpoint;
     if (!endpoint) {
-      if (aviso) aviso.textContent = "Formulário em configuração. Em breve você poderá enviar por aqui.";
+      avisar("Formulário em configuração. Em breve você poderá enviar por aqui.");
       return;
     }
+    const dados = new FormData(form);
+    const servicos = dados.getAll("servicos").map(String);
+    const corpo = {
+      nome: String(dados.get("nome") ?? "").trim(),
+      whatsapp: String(dados.get("whatsapp") ?? "").trim(),
+      empresa_projeto: String(dados.get("empresa_projeto") ?? "").trim(),
+      servicos: servicos.length ? servicos.join(", ") : "Nenhum selecionado"
+    };
+
+    enviando = true;
+    if (botao) botao.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    avisar("Enviando…");
     try {
       const resp = await fetch(endpoint, {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
+        body: JSON.stringify(corpo),
+        headers: { Accept: "application/json", "Content-Type": "application/json" }
       });
       if (!resp.ok) throw new Error(String(resp.status));
       form.reset();
-      if (aviso) aviso.textContent = "Recebemos o seu contato. Vamos falar com você pelo WhatsApp em breve.";
+      avisar("Solicitação enviada com sucesso! Nossa equipe entrará em contato com você em breve.");
     } catch {
-      if (aviso) aviso.textContent = "Não foi possível enviar agora. Tente novamente em instantes.";
+      // os dados preenchidos ficam no formulário para tentar de novo
+      avisar("Não foi possível enviar sua solicitação. Tente novamente.");
+    } finally {
+      enviando = false;
+      if (botao) botao.disabled = false;
+      form.removeAttribute("aria-busy");
     }
   });
 });

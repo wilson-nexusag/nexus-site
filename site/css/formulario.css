@@ -1,6 +1,5 @@
 /* formulario: estilos desta parte do site. Valem só para os elementos com o atributo data-c-formulario.
-   Formulário de contato. O destino (site.formularioEndpoint) está vazio de propósito:
-   o backend será configurado depois. Enquanto isso, o envio mostra um aviso e não sai da página. */
+   Formulário de contato. Envia para o Formspree (data-endpoint/action do <form>); ver docs/deploy.md. */
 
 .formulario[data-c-formulario] { display: grid; gap: 1.75rem; }
 .campo[data-c-formulario] { display: grid; gap: 0.4rem; }

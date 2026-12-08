@@ -24,7 +24,9 @@ Repositório: [preencher]. Branch principal: `main`.
 - Variável de ambiente: `NODE_VERSION` = `22` (ou superior)
 
 ## Formulário
-O destino está vazio de propósito. Enquanto estiver vazio, o envio mostra "Formulário em configuração". O formulário aparece em duas páginas: `site/index.html` e `site/contato/index.html`. Quando o backend existir, em cada uma delas, na tag `<form class="formulario" ...>`, coloque a URL em `data-endpoint="..."` e acrescente `action="..."` com a mesma URL. O script envia um `POST` com `FormData` (campos `nome`, `whatsapp`, `empresa`, `servicos`).
+O formulário envia para o Formspree: `https://formspree.io/f/xrpkbwpp` (os envios aparecem no painel do Formspree). Ele aparece em duas páginas: `site/index.html` e `site/contato/index.html`. Em cada uma, a URL está em `data-endpoint` e em `action` da tag `<form class="formulario" ...>` (para trocar, mude nas 4 posições).
+
+Com JS, o script (`site/js/motion.js`) envia um `POST` em JSON com os campos `nome`, `whatsapp`, `empresa_projeto` e `servicos` (os serviços marcados numa linha só, separados por vírgula). Durante o envio mostra "Enviando…" e trava o botão; depois mostra a mensagem de sucesso ou de erro (no erro, os dados continuam preenchidos). Sem JS, o `action` faz o POST normal e o Formspree mostra a própria página de confirmação. Se `data-endpoint` ficar vazio, o envio mostra "Formulário em configuração".
 
 ## Onde editar cada coisa
 Os textos ficam direto no HTML das páginas. Alguns blocos se repetem em várias páginas: ao mudar um deles, mude em todas as cópias (a busca do editor em `site/` acha todas).

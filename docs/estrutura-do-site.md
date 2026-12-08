@@ -63,7 +63,7 @@ Formulário com os campos:
 - Tipo de serviço
 
 ## Formulário (comum a Início e Contato)
-O destino fica vazio por enquanto: o backend será configurado depois (ver [deploy.md](deploy.md)).
+Envia para o Formspree sem sair da página (detalhes em [deploy.md](deploy.md)).
 
 ## Animações e padrões adaptados das referências
 | Padrão | De onde veio | Onde está |
