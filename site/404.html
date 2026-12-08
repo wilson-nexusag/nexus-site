@@ -96,28 +96,71 @@
 </header>
     <main id="conteudo">
       
-  <section class="topo" data-c-topo-pagina>
+  <section class="topo erro" data-c-topo-pagina data-c-pagina-404>
   <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
   <canvas data-luz="topo" data-c-fundo-luz></canvas>
 </div>
-  
-  <div class="container" data-c-topo-pagina>
-    <p class="apoio" data-revelar data-c-topo-pagina>Erro 404</p>
-    <h1 data-palavras="true" style="--atraso:150ms" aria-label="Essa conexão se perdeu." class="palavras titulo-xl">
-      <span class="p" aria-hidden="true"><span style="--i:0">Essa</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:1">conexão</span></span> 
-    
-      <span class="p" aria-hidden="true"><span class="destaque" style="--i:2">se</span></span> 
-    
-      <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">perdeu.</span></span> 
-    </h1>
-    <p class="texto" data-revelar style="--atraso:450ms" data-c-topo-pagina>A página que você procura não existe ou mudou de endereço.</p>
-    
-    <a href="/" class="botao botao-primario voltar" data-c-pagina-404>Voltar para o início <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+  <div class="container erro-grade" data-c-topo-pagina data-c-pagina-404>
+    <div class="erro-texto" data-c-pagina-404>
+      <p class="apoio" data-revelar data-c-topo-pagina>Erro 404</p>
+      <h1 data-palavras="true" style="--atraso:150ms" aria-label="Essa conexão se perdeu." class="palavras titulo-xl">
+        <span class="p" aria-hidden="true"><span style="--i:0">Essa</span></span>
+        <span class="p" aria-hidden="true"><span style="--i:1">conexão</span></span>
+        <span class="p" aria-hidden="true"><span class="destaque" style="--i:2">se</span></span>
+        <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">perdeu.</span></span>
+      </h1>
+      <p class="texto" data-revelar style="--atraso:450ms" data-c-topo-pagina>A página que você procura não existe ou mudou de endereço. O resto do site continua ligado: escolha um caminho e siga em frente.</p>
+
+      <div class="acoes" data-revelar style="--atraso:600ms" data-c-pagina-404>
+        <a href="/" class="botao botao-primario" data-c-pagina-404>Voltar para o início <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></a>
-  
+        <a href="/contato" class="botao botao-contorno" data-c-pagina-404>Falar com a Nexus</a>
+      </div>
+
+      <nav class="caminhos" aria-label="Páginas do site" data-revelar style="--atraso:750ms" data-c-pagina-404>
+        <p class="suave" data-c-pagina-404>Ou vá direto para</p>
+        <ul data-c-pagina-404>
+          <li data-c-pagina-404><a href="/sobre" class="link-seta" data-c-pagina-404>Sobre nós</a></li>
+          <li data-c-pagina-404><a href="/servicos" class="link-seta" data-c-pagina-404>Serviços</a></li>
+          <li data-c-pagina-404><a href="/projetos" class="link-seta" data-c-pagina-404>Projetos</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <figure class="solto" data-religar data-revelar style="--atraso:300ms" data-c-pagina-404>
+      <svg viewBox="-135 -125 270 250" role="group" aria-labelledby="solto-titulo" data-c-pagina-404>
+        <title id="solto-titulo">Símbolo da Nexus com o ponto laranja solto, longe do seu lugar</title>
+        <mask id="solto-furo" maskUnits="userSpaceOnUse" x="-135" y="-125" width="270" height="250" data-c-pagina-404>
+          <rect x="-135" y="-125" width="270" height="250" fill="#fff" data-c-pagina-404></rect>
+          <circle r="7" fill="#000" data-c-pagina-404></circle>
+        </mask>
+        <g class="aneis" data-c-pagina-404>
+          <circle r="60" data-c-pagina-404></circle>
+          <circle r="90" data-c-pagina-404></circle>
+          <circle class="onda" r="60" data-c-pagina-404></circle>
+        </g>
+        <path class="ligacoes" d="M-43.8 -43.8L0 -84M43.8 -43.8L0 -84M43.8 43.8L0 72M-43.8 43.8L0 72M-43.8 43.8L-46 0M-43.8 -43.8L-46 0" data-c-pagina-404></path>
+        <path class="fios" d="M43.8 -43.8L112 56M43.8 43.8L112 56" data-c-pagina-404></path>
+        <g mask="url(#solto-furo)" data-c-pagina-404>
+          <path class="x" d="M-43.8 -43.8C-3.07 -3.07 3.07 -3.07 43.8 -43.8C3.07 -3.07 3.07 3.07 43.8 43.8C3.07 3.07 -3.07 3.07 -43.8 43.8C-3.07 3.07 -3.07 -3.07 -43.8 -43.8Z" data-c-pagina-404></path>
+        </g>
+        <g class="nos" data-c-pagina-404>
+          <circle cx="-43.8" cy="-43.8" r="6" data-c-pagina-404></circle><circle cx="43.8" cy="-43.8" r="6" data-c-pagina-404></circle><circle cx="43.8" cy="43.8" r="6" data-c-pagina-404></circle><circle cx="-43.8" cy="43.8" r="6" data-c-pagina-404></circle>
+        </g>
+        <circle class="vaga" cx="62" cy="0" r="12" data-c-pagina-404></circle>
+        <circle class="ponto" cx="0" cy="-84" r="12" style="--cor:var(--ponto-topo)" data-c-pagina-404></circle>
+        <circle class="ponto" cx="0" cy="72" r="12" style="--cor:var(--ponto-base)" data-c-pagina-404></circle>
+        <circle class="ponto" cx="-46" cy="0" r="12" style="--cor:var(--ponto-esq)" data-c-pagina-404></circle>
+        <g class="ponto-solto" transform="translate(112 56)" style="--cor:var(--laranja)" data-c-pagina-404>
+          <circle class="aura" r="24" data-c-pagina-404></circle>
+          <circle class="nucleo" r="12" data-c-pagina-404></circle>
+          <circle class="alvo" r="26" data-c-pagina-404></circle>
+        </g>
+      </svg>
+      <figcaption class="dica" aria-live="polite" data-c-pagina-404>Arraste o ponto laranja de volta para o lugar.</figcaption>
+    </figure>
   </div>
 </section>
 

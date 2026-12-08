@@ -18,6 +18,7 @@ import { iniciarEspelho } from "./espelho.js";
 import { iniciarChatbot } from "./chatbot.js";
 import { iniciarChatbotVendas } from "./chatbot-vendas.js";
 import { iniciarTransicao } from "./transicao.js";
+import { iniciarReligar } from "./religar.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -69,6 +70,8 @@ iniciarNumeros(reduzido);
 iniciarChatbot(reduzido);
 /* Serviços: conversa de exemplo no celular da seção de chatbots (depois do chat, para o botão que abre o chat) */
 iniciarChatbotVendas(reduzido);
+/* 404: arrastar o ponto laranja solto de volta para o símbolo */
+iniciarReligar(reduzido);
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll("[data-revelar], [data-palavras], [data-revelar-simbolo]");
 if ("IntersectionObserver" in window && !reduzido) {

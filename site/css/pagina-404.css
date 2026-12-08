@@ -1,3 +1,87 @@
-/* pagina-404: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-404. */
+/* pagina-404: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-404.
+   Página de erro: texto à esquerda e, à direita, o símbolo da Nexus com o ponto laranja solto, à deriva,
+   ligado aos nós por fios frouxos. Arrastando o ponto de volta (ou com Enter/Espaço) ele se encaixa,
+   os fios esticam e uma onda sai dos anéis (site/js/religar.js). Sem JS, o símbolo aparece parado e solto. */
 
-.voltar[data-c-pagina-404] { margin-top: 2.5rem; }
+@media (min-width: 901px) {
+  .erro[data-c-pagina-404] { min-height: 100svh; display: flex; align-items: center; }
+}
+.erro-grade[data-c-pagina-404] {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center; gap: clamp(2rem, 5vw, 5rem);
+}
+.erro-texto[data-c-pagina-404] { min-width: 0; }
+
+.acoes[data-c-pagina-404] { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.5rem; }
+
+.caminhos[data-c-pagina-404] { margin-top: 2.75rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1.6rem; }
+.caminhos[data-c-pagina-404] p[data-c-pagina-404] { font-size: 0.95rem; }
+.caminhos[data-c-pagina-404] ul[data-c-pagina-404] { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; list-style: none; margin: 0; padding: 0; }
+
+/* Símbolo solto */
+.solto[data-c-pagina-404] { margin: 0; display: grid; gap: 1.25rem; justify-items: center; }
+svg[data-c-pagina-404] { width: 100%; max-width: 520px; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+
+.aneis[data-c-pagina-404] circle[data-c-pagina-404] { fill: none; stroke: var(--simbolo-traco); stroke-opacity: 0.22; stroke-width: 1.6; }
+.aneis[data-c-pagina-404] { transform-origin: center; animation: erro-respirar 7s ease-in-out infinite; }
+@keyframes erro-respirar { 50% { transform: scale(1.03); } }
+.onda[data-c-pagina-404] { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.onda[data-c-pagina-404].vai { animation: erro-onda 1.2s var(--ease) forwards; }
+@keyframes erro-onda {
+  from { opacity: 0.75; transform: scale(1); stroke: var(--laranja); stroke-width: 3; }
+  to { opacity: 0; transform: scale(1.8); stroke-width: 0.5; }
+}
+
+.ligacoes[data-c-pagina-404] { fill: none; stroke: var(--simbolo-traco); stroke-opacity: 0.85; stroke-width: 3.6; stroke-linecap: round; }
+.x[data-c-pagina-404] { fill: var(--simbolo-traco); stroke: var(--simbolo-traco); stroke-width: 8; stroke-linejoin: round; }
+.nos[data-c-pagina-404] circle[data-c-pagina-404] { fill: var(--simbolo-traco); }
+.ponto[data-c-pagina-404] { fill: var(--cor); }
+
+/* Fios frouxos até o ponto solto: tracejados e fracos; firmes quando o ponto volta */
+.fios[data-c-pagina-404] {
+  fill: none; stroke: var(--laranja); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 2 8; stroke-opacity: 0.55;
+  transition: stroke 0.6s var(--ease), stroke-width 0.6s var(--ease), stroke-opacity 0.6s;
+}
+.ligado[data-c-pagina-404] .fios[data-c-pagina-404] { stroke: var(--simbolo-traco); stroke-width: 3.6; stroke-dasharray: none; stroke-opacity: 0.85; }
+
+/* Vaga vazia onde o ponto deveria estar */
+.vaga[data-c-pagina-404] {
+  fill: none; stroke: var(--laranja); stroke-width: 1.5; stroke-dasharray: 3 4; stroke-opacity: 0.7;
+  transform-box: fill-box; transform-origin: center; animation: erro-vaga 2.4s ease-in-out infinite;
+  transition: opacity 0.4s;
+}
+@keyframes erro-vaga { 50% { transform: scale(1.25); stroke-opacity: 0.25; } }
+.ligado[data-c-pagina-404] .vaga[data-c-pagina-404] { opacity: 0; animation: none; }
+
+.ponto-solto[data-c-pagina-404] { outline: none; }
+.ponto-solto[data-c-pagina-404] .nucleo[data-c-pagina-404] { fill: var(--cor); transition: r 0.5s var(--ease); }
+.ponto-solto[data-c-pagina-404] .aura[data-c-pagina-404] { fill: var(--cor); opacity: 0.12; transition: opacity 0.5s var(--ease), r 0.5s var(--ease); }
+.ponto-solto[data-c-pagina-404] .alvo[data-c-pagina-404] { fill: transparent; } /* área de toque maior que o ponto */
+.ponto-solto[data-c-pagina-404] .alvo[data-c-pagina-404] { stroke: transparent; stroke-width: 2; transition: stroke 0.3s; }
+.ponto-solto[data-c-pagina-404]:focus-visible .alvo[data-c-pagina-404] { stroke: var(--foco); }
+
+/* Com JS: o ponto vira alça de arrastar */
+.ativo[data-c-pagina-404] .ponto-solto[data-c-pagina-404] { cursor: grab; touch-action: none; }
+.ativo[data-c-pagina-404] .ponto-solto[data-c-pagina-404]:hover .nucleo[data-c-pagina-404],
+.ponto-solto[data-c-pagina-404].pego .nucleo[data-c-pagina-404] { r: 15px; }
+.ativo[data-c-pagina-404] .ponto-solto[data-c-pagina-404]:hover .aura[data-c-pagina-404] { opacity: 0.22; }
+.ponto-solto[data-c-pagina-404].pego .aura[data-c-pagina-404] { opacity: 0.3; r: 32px; }
+.arrastando[data-c-pagina-404], .arrastando[data-c-pagina-404] .ponto-solto[data-c-pagina-404] { cursor: grabbing; }
+.ligado[data-c-pagina-404] .ponto-solto[data-c-pagina-404] { cursor: default; }
+.ligado[data-c-pagina-404] .ponto-solto[data-c-pagina-404] .aura[data-c-pagina-404] { opacity: 0; }
+
+/* A dica só aparece quando o ponto pode ser arrastado */
+.dica[data-c-pagina-404] { font-size: 0.9rem; text-align: center; color: var(--texto-suave); opacity: 0; transition: opacity 0.6s, color 0.6s; }
+.ativo[data-c-pagina-404] .dica[data-c-pagina-404] { opacity: 1; }
+.ligado[data-c-pagina-404] .dica[data-c-pagina-404] { color: var(--cor-apoio); }
+
+@media (max-width: 900px) {
+  .erro-grade[data-c-pagina-404] { grid-template-columns: 1fr; }
+  svg[data-c-pagina-404] { max-width: 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aneis[data-c-pagina-404], .vaga[data-c-pagina-404] { animation: none; }
+  .onda[data-c-pagina-404].vai { animation: none; }
+}
