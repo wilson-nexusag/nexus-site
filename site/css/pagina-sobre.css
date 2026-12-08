@@ -1,6 +1,111 @@
 /* pagina-sobre: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-sobre. */
 
-.imagem-topo[data-c-pagina-sobre] .arte { aspect-ratio: 21 / 9; }
+/* Vídeo institucional: capa com um quadro do próprio vídeo; o player do YouTube só entra ao clicar */
+.video[data-c-pagina-sobre] {
+  position: relative; aspect-ratio: 1791 / 941; overflow: hidden; isolation: isolate;
+  border-radius: var(--raio-grande); background: #120f19;
+  box-shadow: 0 50px 100px -50px rgb(109 61 242 / 0.55), 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+/* Fio interno para a borda da capa escura não sumir no tema escuro */
+.video[data-c-pagina-sobre]::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(244 240 232 / 0.08);
+}
+.video-capa[data-c-pagina-sobre] { position: absolute; inset: 0; display: block; color: var(--papel); cursor: pointer; }
+.video-capa[data-c-pagina-sobre]:focus-visible { outline-offset: -6px; outline-color: var(--papel); border-radius: var(--raio-grande); }
+.video-quadro[data-c-pagina-sobre] {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  transition: transform 1.4s var(--ease), filter 0.6s var(--ease);
+}
+/* Sombra no canto de baixo à direita, onde o quadro é vazio: o botão senta ali sem cobrir o símbolo nem o título */
+.video-capa[data-c-pagina-sobre]::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 45% 55% at 100% 100%, rgb(18 15 25 / 0.75), transparent 70%);
+}
+.video-capa[data-c-pagina-sobre]:hover .video-quadro[data-c-pagina-sobre] { transform: scale(1.025); filter: brightness(1.08); }
+
+.video-acao[data-c-pagina-sobre] {
+  position: absolute; right: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 4.5vw, 3.75rem);
+  display: flex; align-items: center; gap: 1.1rem;
+}
+.video-rotulo[data-c-pagina-sobre] {
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1rem, 0.8rem + 0.6vw, 1.3rem);
+  letter-spacing: -0.01em; order: -1; transition: translate 0.6s var(--ease);
+}
+.video-play[data-c-pagina-sobre] {
+  display: grid; place-items: center; width: clamp(64px, 7.5vw, 104px); aspect-ratio: 1; flex: none;
+  border-radius: 50%; background: var(--laranja); color: var(--navy);
+  box-shadow: 0 0 0 0 rgb(255 138 61 / 0.45), 0 20px 40px -12px rgb(0 0 0 / 0.5);
+  transition: scale 0.6s var(--ease), box-shadow 0.6s var(--ease);
+  animation: video-pulso 2.8s var(--ease-suave) infinite;
+}
+.video-play[data-c-pagina-sobre] svg[data-c-pagina-sobre] { width: 38%; height: auto; margin-left: 6%; }
+.video-capa[data-c-pagina-sobre]:hover .video-play[data-c-pagina-sobre] { scale: 1.08; animation: none; box-shadow: 0 0 0 16px rgb(255 138 61 / 0.18), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+.video-capa[data-c-pagina-sobre]:hover .video-rotulo[data-c-pagina-sobre] { translate: -6px 0; }
+@keyframes video-pulso {
+  0%, 40% { box-shadow: 0 0 0 0 rgb(255 138 61 / 0.45), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+  100% { box-shadow: 0 0 0 26px rgb(255 138 61 / 0), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+}
+
+/* Player: o iframe é bem mais alto que a caixa. O YouTube encaixa o vídeo pela largura, no meio dele, e as barras
+   que desenha no topo (título, canal) e no pé (logo, legenda) ficam fora da área visível. */
+.video[data-c-pagina-sobre] { --cortina: rgb(18 15 25 / 0.55); }
+.video-capa[data-c-pagina-sobre] { z-index: 2; transition: opacity 0.7s var(--ease), visibility 0.7s; }
+.video-player[data-c-pagina-sobre] {
+  position: absolute; left: 0; top: 50%; width: 100%; height: 300%; translate: 0 -50%;
+  z-index: 0; pointer-events: none;
+}
+.video-player[data-c-pagina-sobre] iframe[data-c-pagina-sobre] { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Camada que recebe os cliques: o YouTube nunca recebe o mouse, então não mostra título, canal nem "Mais vídeos" */
+.video-controle[data-c-pagina-sobre] {
+  position: absolute; inset: 0; z-index: 1; display: block; padding: 0; border: 0; cursor: pointer;
+  background: transparent; color: var(--navy); border-radius: inherit;
+  transition: background-color 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+}
+.video-controle[data-c-pagina-sobre] .video-play[data-c-pagina-sobre] {
+  position: absolute; right: clamp(1.25rem, 4vw, 3.5rem); bottom: clamp(1.25rem, 4.5vw, 3.75rem);
+  width: clamp(52px, 5vw, 72px); animation: none;
+  opacity: 0; scale: 0.85; transition: opacity 0.4s var(--ease), scale 0.5s var(--ease);
+}
+.video-controle[data-c-pagina-sobre] .video-play[data-c-pagina-sobre] svg[data-c-pagina-sobre] { margin-left: 0; }
+.video-controle[data-c-pagina-sobre]:focus-visible { outline-offset: -6px; outline-color: var(--papel); }
+
+/* Tocando: a capa sai; o botão de pausa aparece ao passar o mouse (no toque, fica sempre à vista) */
+.video.tocando[data-c-pagina-sobre] .video-capa[data-c-pagina-sobre] { opacity: 0; visibility: hidden; pointer-events: none; }
+.video.tocando[data-c-pagina-sobre] .video-controle[data-c-pagina-sobre]:is(:hover, :focus-visible) .video-play[data-c-pagina-sobre] { opacity: 1; scale: 1; }
+@media (hover: none) {
+  .video.tocando[data-c-pagina-sobre] .video-controle[data-c-pagina-sobre] .video-play[data-c-pagina-sobre] { opacity: 0.85; scale: 0.9; }
+}
+
+/* Pausado: véu desfocado sobre o vídeo (esconde o que o YouTube desenha na pausa) e o play à vista */
+.video.pausado[data-c-pagina-sobre] .video-capa[data-c-pagina-sobre] { opacity: 0; visibility: hidden; pointer-events: none; }
+.video.pausado[data-c-pagina-sobre] .video-controle[data-c-pagina-sobre] { background-color: var(--cortina); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
+.video.pausado[data-c-pagina-sobre] .video-controle[data-c-pagina-sobre] .video-play[data-c-pagina-sobre] {
+  opacity: 1; scale: 1; width: clamp(64px, 7.5vw, 104px);
+}
+.video.pausado[data-c-pagina-sobre] .video-controle[data-c-pagina-sobre]:hover .video-play[data-c-pagina-sobre] { scale: 1.08; }
+
+/* Carregando: o botão da capa gira um anel enquanto o player chega */
+.video.carregando[data-c-pagina-sobre] .video-capa[data-c-pagina-sobre] .video-play[data-c-pagina-sobre] { animation: video-carregando 1s linear infinite; }
+@keyframes video-carregando {
+  from { box-shadow: 3px 0 0 3px rgb(244 240 232 / 0.85), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+  25% { box-shadow: 0 3px 0 3px rgb(244 240 232 / 0.85), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+  50% { box-shadow: -3px 0 0 3px rgb(244 240 232 / 0.85), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+  75% { box-shadow: 0 -3px 0 3px rgb(244 240 232 / 0.85), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+  to { box-shadow: 3px 0 0 3px rgb(244 240 232 / 0.85), 0 20px 40px -12px rgb(0 0 0 / 0.5); }
+}
+
+@media (max-width: 560px) {
+  .video[data-c-pagina-sobre] { border-radius: var(--raio); }
+  .video-rotulo[data-c-pagina-sobre] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-play[data-c-pagina-sobre] { animation: none; transition: none; }
+  .video-quadro[data-c-pagina-sobre], .video-rotulo[data-c-pagina-sobre], .video-capa[data-c-pagina-sobre], .video-controle[data-c-pagina-sobre] { transition: none; }
+  .video.carregando[data-c-pagina-sobre] .video-capa[data-c-pagina-sobre] .video-play[data-c-pagina-sobre] { animation: none; opacity: 0.7; }
+  .video-capa[data-c-pagina-sobre]:hover .video-quadro[data-c-pagina-sobre] { transform: none; }
+}
 .legenda[data-c-pagina-sobre] { font-size: 0.85rem; color: var(--texto-suave); margin-top: 0.75rem; }
 
 .historia[data-c-pagina-sobre] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); }
