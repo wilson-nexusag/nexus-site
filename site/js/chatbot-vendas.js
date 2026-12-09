@@ -2,15 +2,9 @@
 // O robô "digita" (pontos do símbolo e antena piscando), mexe a boca quando a mensagem chega e olha para quem fala.
 // Cada mensagem com data-etapa acende a nota e o nó do anel da mesma etapa. Só roda com a seção na tela.
 // Sem JS ou com "reduzir movimento", a conversa fica inteira e as notas acesas (o HTML já vem assim).
-// Cada resposta do robô toca o "ploc" do chat (js/chatbot.js); o botão de alto-falante no canto da arte silencia.
 // Estilo em css/chatbot-vendas.css.
 
-import { tocarAvisoMensagem } from "./chatbot.js";
-
 const RITMO = 0.7; // multiplica as esperas da conversa: menor é mais rápido
-const CHAVE_MUDO = "nexus-som-demo";
-let mudo = false;
-try { mudo = sessionStorage.getItem(CHAVE_MUDO) === "1"; } catch { /* sem armazenamento */ }
 
 export function iniciarChatbotVendas(reduzido) {
   /* "Conversar com o nosso": abre o chat da Nexus (js/chatbot.js). Sem o chat, o botão fica escondido. */
@@ -28,27 +22,6 @@ export function iniciarChatbotVendas(reduzido) {
 }
 
 function montar(arte) {
-  /* Botão de som: só aparece quando a conversa anima (sem animação, não há som). A escolha vale para a aba. */
-  const som = arte.querySelector("[data-cv-som]");
-  const mostrarSom = () => {
-    som.setAttribute("aria-pressed", String(!mudo));
-    som.querySelector("[data-cv-som-rotulo]").textContent = mudo ? "Ativar som" : "Desligar som";
-  };
-  if (som) {
-    som.hidden = false;
-    mostrarSom();
-    som.addEventListener("click", () => {
-      mudo = !mudo;
-      try { sessionStorage.setItem(CHAVE_MUDO, mudo ? "1" : "0"); } catch { /* sem armazenamento */ }
-      mostrarSom();
-    });
-  }
-  // Não toca com o chat da Nexus aberto, para os dois sons não se misturarem
-  const tocar = () => {
-    if (mudo || document.querySelector(".cb-lancador")?.getAttribute("aria-expanded") === "true") return;
-    tocarAvisoMensagem();
-  };
-
   const palco = arte.querySelector(".cv-palco");
   const conversa = arte.querySelector(".cv-conversa");
   const digitando = conversa.querySelector(".cv-digitando");
@@ -107,7 +80,6 @@ function montar(arte) {
           await ritmo(850 + Math.min(1100, texto.length * 14));
           pensar(false);
           m.classList.remove("cv-oculta");
-          tocar();
           falar(RITMO * Math.min(2200, 500 + texto.length * 28));
           await ritmo(1300 + Math.min(1400, texto.length * 16));
         } else if (m.classList.contains("cv-cliente")) {

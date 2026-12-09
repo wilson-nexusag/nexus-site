@@ -20,23 +20,7 @@
 .cv-acoes[data-c-chatbot-vendas] { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
 
 /* Arte: as medidas saem da largura do palco (cqi), para o desenho inteiro crescer e encolher junto */
-.cv-arte[data-c-chatbot-vendas] { position: relative; margin: 0; width: 100%; max-width: 640px; justify-self: center; container-type: inline-size; }
-
-/* Botão de som (js/chatbot-vendas.js): o mesmo desenho do botão de som da seção Instagram (css/instagram.css).
-   Fica em cima do celular, alinhado à borda esquerda dele, ao lado da cabeça do robô. */
-.cv-som[data-c-chatbot-vendas][hidden] { display: none; }
-.cv-som[data-c-chatbot-vendas] {
-  position: absolute; z-index: 4; left: 25cqi; top: calc(21cqi - 2.9rem);
-  display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
-  padding: 0.6rem 0.95rem; border-radius: var(--raio); border: 1px solid var(--linha);
-  background: var(--vidro); color: var(--texto); font: 600 0.9rem/1 var(--fonte-texto); cursor: pointer;
-  transition: border-color 0.4s, color 0.4s;
-}
-.cv-som[data-c-chatbot-vendas]:hover { border-color: rgb(var(--destaque-rgb) / 0.6); color: var(--destaque); }
-.cv-som[data-c-chatbot-vendas] svg { width: 1.15em; height: 1.15em; }
-.cv-som[data-c-chatbot-vendas] .cv-som-onda[data-c-chatbot-vendas] { transition: opacity 0.3s; }
-.cv-som[aria-pressed='false'][data-c-chatbot-vendas] .cv-som-onda[data-c-chatbot-vendas] { opacity: 0; }
-.cv-som[aria-pressed='true'][data-c-chatbot-vendas] .cv-som-corte[data-c-chatbot-vendas] { opacity: 0; }
+.cv-arte[data-c-chatbot-vendas] { margin: 0; width: 100%; max-width: 640px; justify-self: center; container-type: inline-size; }
 .cv-palco[data-c-chatbot-vendas] {
   --cel: 50cqi;                     /* largura do celular */
   --alt: calc(var(--cel) * 2.05);   /* altura do celular */
@@ -238,7 +222,6 @@
   .cv-celular[data-c-chatbot-vendas] { grid-column: 1 / -1; margin-bottom: 1.5rem; }
   .cv-nota[data-c-chatbot-vendas] { position: relative; inset: auto !important; width: auto; rotate: none !important; font-size: 0.78rem; }
   .cv-aneis[data-c-chatbot-vendas] { width: 100cqi; }
-  .cv-som[data-c-chatbot-vendas] { left: 15cqi; top: calc(29.4cqi - 2.9rem); } /* acompanha o celular maior */
 }
 @media (prefers-reduced-motion: reduce) {
   .cv-giro[data-c-chatbot-vendas], .cv-olho[data-c-chatbot-vendas], .cv-antena[data-c-chatbot-vendas],
