@@ -1,0 +1,114 @@
+/* pagina-projeto: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-projeto.
+   Página de cada site da vitrine (/projetos/<nicho>/), no molde de um estudo de caso: nome grande, ficha do projeto,
+   a capa que cresce ao rolar, a visão geral, a galeria (telas do computador e do celular), as seções do site e,
+   no fim, os próximos projetos. As imagens são capturas do próprio modelo, em /projetos/<nicho>/. */
+
+/* Topo */
+.pj-topo[data-c-pagina-projeto] { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(9rem, 16vw, 12.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.pj-topo[data-c-pagina-projeto]::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 40%, var(--fundo)), linear-gradient(90deg, rgb(var(--fundo-rgb) / 0.65), transparent 75%); }
+.voltar[data-c-pagina-projeto] { display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: clamp(2rem, 4vw, 3rem); color: var(--texto-suave); font-weight: 600; text-decoration: none; transition: color 0.4s var(--ease); }
+.voltar[data-c-pagina-projeto] svg { width: 1.1em; height: 1.1em; transition: transform 0.5s var(--ease); }
+.voltar[data-c-pagina-projeto]:hover { color: var(--texto); }
+.voltar[data-c-pagina-projeto]:hover svg { transform: translateX(-4px); }
+.pj-topo[data-c-pagina-projeto] h1 { max-width: 12ch; }
+.resumo[data-c-pagina-projeto] { max-width: 46ch; margin-top: 1.75rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); color: rgb(var(--tinta-rgb) / 0.8); }
+
+/* Ficha: segmento, projeto, recursos e o link do site */
+.ficha[data-c-pagina-projeto] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding-top: 1.5rem; border-top: 1px solid var(--linha); }
+.ficha[data-c-pagina-projeto] dt { margin-bottom: 0.45rem; font-size: 0.9rem; color: var(--texto-suave); }
+.ficha[data-c-pagina-projeto] dd { margin: 0; font-weight: 600; line-height: 1.45; }
+.ficha[data-c-pagina-projeto] a { color: inherit; text-decoration: underline; text-decoration-color: rgb(var(--destaque-rgb) / 0.6); text-underline-offset: 0.25em; }
+.ficha[data-c-pagina-projeto] a:hover { color: var(--destaque); }
+
+/* Capa: a tela de abertura do site, que cresce até a largura toda ao rolar */
+.pj-capa[data-c-pagina-projeto] { padding-bottom: clamp(4rem, 8vw, 7rem); }
+.moldura[data-c-pagina-projeto] {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  border: 1px solid var(--linha);
+  background: var(--superficie);
+  box-shadow: 0 40px 90px -50px rgb(0 0 0 / 0.7);
+}
+.moldura[data-c-pagina-projeto] img { display: block; width: 100%; height: auto; }
+.pj-capa[data-c-pagina-projeto] .moldura[data-c-pagina-projeto] {
+  transform: scale(calc(0.86 + 0.14 * var(--progresso, 1)));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* Visão geral */
+.visao[data-c-pagina-projeto] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.visao[data-c-pagina-projeto] h2 { max-width: 15ch; margin-top: 1rem; }
+.visao-texto[data-c-pagina-projeto] { display: grid; gap: 1.25rem; padding-top: 2.6rem; font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem); color: rgb(var(--tinta-rgb) / 0.82); }
+.visao-texto[data-c-pagina-projeto] p { margin: 0; max-width: 58ch; }
+
+/* Galeria: telas do computador soltas e em dupla, celulares juntos num painel */
+.galeria[data-c-pagina-projeto] { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.galeria[data-c-pagina-projeto] .moldura[data-c-pagina-projeto] { border-radius: var(--raio); }
+/* a imagem tem 12% de sobra; o deslocamento do parallax nunca passa de 5% da altura, então a moldura nunca fica vazia */
+.galeria[data-c-pagina-projeto] .moldura[data-c-pagina-projeto] img { transform: translateY(clamp(-5%, var(--py, 0px), 5%)) scale(1.12); }
+.dupla[data-c-pagina-projeto] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(1.25rem, 3vw, 2.5rem); }
+.dupla[data-c-pagina-projeto] > :nth-child(2) { margin-top: clamp(2rem, 6vw, 5rem); }
+
+.celulares[data-c-pagina-projeto] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(2rem, 6vw, 6rem) clamp(1rem, 8vw, 9rem);
+  border-radius: var(--raio-grande);
+  background:
+    radial-gradient(circle at 15% 0%, rgb(138 92 255 / 0.28), transparent 50%),
+    radial-gradient(circle at 90% 100%, rgb(255 138 61 / 0.2), transparent 50%),
+    var(--superficie);
+  overflow: hidden;
+}
+.celular[data-c-pagina-projeto] {
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(14px, 2.4vw, 30px);
+  border: clamp(3px, 0.5vw, 6px) solid rgb(var(--tinta-rgb) / 0.12);
+  background: var(--fundo);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.65);
+  transform: translateY(var(--py, 0));
+}
+.celular[data-c-pagina-projeto] img { display: block; width: 100%; height: auto; }
+.celular[data-c-pagina-projeto]:nth-child(2) { margin-top: clamp(2rem, 7vw, 6rem); }
+
+/* Seções do site, em lista corrida */
+.secoes[data-c-pagina-projeto] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.secoes-lista[data-c-pagina-projeto] { display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; margin: 0; padding: 0; list-style: none; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.7rem, 1.2rem + 1.8vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; }
+.secoes-lista[data-c-pagina-projeto] li:nth-child(even) { color: var(--destaque); }
+.acoes[data-c-pagina-projeto] { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+/* Mais projetos */
+.mais[data-c-pagina-projeto] h2 { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.proximos[data-c-pagina-projeto] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
+.proximo[data-c-pagina-projeto] { display: grid; gap: 1rem; color: inherit; text-decoration: none; }
+.proximo[data-c-pagina-projeto] .moldura[data-c-pagina-projeto] { border-radius: var(--raio); aspect-ratio: 16 / 10; }
+.proximo[data-c-pagina-projeto] .moldura[data-c-pagina-projeto] img { height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.proximo[data-c-pagina-projeto]:hover .moldura[data-c-pagina-projeto] img { transform: scale(1.05); }
+.proximo-nome[data-c-pagina-projeto] { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.proximo-nome[data-c-pagina-projeto] strong { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); letter-spacing: -0.02em; }
+.proximo-nome[data-c-pagina-projeto] span { color: var(--texto-suave); }
+.proximo-nome[data-c-pagina-projeto] svg { width: 1.4em; height: 1.4em; flex: none; color: var(--destaque); transition: transform 0.5s var(--ease); }
+.proximo[data-c-pagina-projeto]:hover .proximo-nome[data-c-pagina-projeto] svg { transform: translateX(6px); }
+
+@media (max-width: 900px) {
+  .ficha[data-c-pagina-projeto] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visao[data-c-pagina-projeto], .secoes[data-c-pagina-projeto] { grid-template-columns: 1fr; }
+  .visao-texto[data-c-pagina-projeto] { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .ficha[data-c-pagina-projeto] { grid-template-columns: 1fr; }
+  .dupla[data-c-pagina-projeto], .proximos[data-c-pagina-projeto] { grid-template-columns: 1fr; }
+  .dupla[data-c-pagina-projeto] > :nth-child(2) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-capa[data-c-pagina-projeto] .moldura[data-c-pagina-projeto],
+  .galeria[data-c-pagina-projeto] .moldura[data-c-pagina-projeto] img,
+  .celular[data-c-pagina-projeto] { transform: none; }
+}

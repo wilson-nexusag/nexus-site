@@ -1,0 +1,96 @@
+/* etapas: estilos desta parte do site. Valem só para os elementos com o atributo data-c-etapas.
+   "Como trabalhamos" da página Serviços: o processo monta o símbolo da Nexus enquanto a página rola.
+   Cada etapa acende um dos quatro pontos (na ordem da marca: roxo em cima, laranja à direita, verde embaixo,
+   lilás à esquerda) e puxa a conexão até o próximo; a última fecha o ciclo, o X central aparece e sinais passam
+   a circular pelas conexões. Ao lado, as etapas em lista: a atual grande, na cor dela, com a descrição aberta.
+   O comportamento mora em js/etapas.js. Sem JS, o símbolo aparece pronto e todas as descrições ficam abertas. */
+
+/* o trilho: uma tela inteira mais 60% de tela por etapa */
+.et-trilho[data-c-etapas] { position: relative; --final: 1; --cor-ativa: var(--destaque); }
+.et-trilho.pronta[data-c-etapas] { height: calc(100svh + var(--etapas, 5) * 60svh); }
+.et-trilho.pronta .et-fixa[data-c-etapas] { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+.et-palco[data-c-etapas] {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(4rem, 8vw, 7rem);
+}
+.et-trilho.pronta .et-palco[data-c-etapas] { height: 100%; padding-block: clamp(84px, 11svh, 110px) clamp(24px, 5svh, 56px); }
+
+/* O símbolo */
+.et-figura[data-c-etapas] { display: grid; justify-items: center; gap: 1.25rem; }
+.et-simbolo[data-c-etapas] { width: min(100%, 72svh, 600px); height: auto; overflow: visible; }
+
+.et-aneis[data-c-etapas] circle { stroke: var(--cor-ativa); stroke-opacity: 0.32; transition: stroke 0.8s var(--ease); }
+.et-trecho[data-c-etapas] { stroke: var(--simbolo-traco); stroke-opacity: 0.85; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.et-no[data-c-etapas] { fill: var(--simbolo-traco); transform-box: fill-box; transform-origin: center; transition: transform 0.6s var(--ease); }
+.et-x[data-c-etapas] path { fill: var(--simbolo-traco); stroke: var(--simbolo-traco); }
+.et-x[data-c-etapas] {
+  transform-box: fill-box; transform-origin: center;
+  transform: rotate(calc(45deg - (1 - var(--final)) * 180deg)) scale(var(--final));
+  opacity: var(--final);
+}
+
+/* Pontos: apagados viram um anel fino; acesos, a cor da etapa com um halo */
+.et-ponto[data-c-etapas] circle { transform-box: fill-box; transform-origin: center; }
+.et-miolo[data-c-etapas] { fill: var(--cor); transition: transform 0.7s var(--ease), fill 0.4s, stroke 0.4s; }
+.et-halo[data-c-etapas] { fill: var(--cor); opacity: 0; transform: scale(0.5); transition: opacity 0.6s, transform 0.9s var(--ease); }
+.et-ponto.aceso[data-c-etapas] .et-halo { opacity: 0.22; transform: scale(1); }
+.et-ponto.atual[data-c-etapas] .et-halo { animation: et-pulso 2.2s var(--ease) infinite; }
+@keyframes et-pulso { 0% { opacity: 0.35; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.45); } }
+
+/* O sinal que corre na ponta da linha */
+.et-sinal[data-c-etapas] { fill: var(--cor-ativa); opacity: 0; transition: opacity 0.3s; }
+.et-sinal.visivel[data-c-etapas] { opacity: 1; }
+
+/* Sinais que circulam pelas conexões quando o símbolo fica pronto */
+.et-orbita[data-c-etapas] { opacity: 0; transition: opacity 0.8s; }
+.completo .et-orbita[data-c-etapas] { opacity: 1; }
+.et-legenda[data-c-etapas] { font-size: 0.95rem; opacity: 0; transform: translateY(8px); transition: opacity 0.8s, transform 0.8s var(--ease); }
+.completo .et-legenda[data-c-etapas] { opacity: 1; transform: none; }
+
+/* Com JS, o desenho começa vazio e a rolagem monta */
+.et-trilho.pronta[data-c-etapas] .et-miolo { fill: transparent; stroke: rgb(var(--tinta-rgb) / 0.35); stroke-width: 2; transform: scale(0.62); }
+.et-trilho.pronta[data-c-etapas] .et-ponto.aceso .et-miolo { fill: var(--cor); stroke: transparent; transform: scale(1); }
+.et-trilho.pronta[data-c-etapas] .et-no { transform: scale(0); }
+.et-trilho.pronta[data-c-etapas] .et-no.aceso { transform: scale(1); }
+
+/* Título da seção, em cima das etapas */
+.et-cabeca[data-c-etapas] { display: grid; gap: 0.75rem; margin-bottom: clamp(1.25rem, 4svh, 2.75rem); }
+.et-cabeca[data-c-etapas] h2 { font-size: clamp(2.1rem, 1.2rem + 2vw, 3.4rem); max-width: 16ch; }
+
+/* As etapas */
+.et-lista[data-c-etapas] { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.2rem, 1svh, 0.7rem); }
+.et-nome[data-c-etapas] { font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); line-height: 1.05; }
+.et-nome[data-c-etapas] button {
+  all: unset; cursor: pointer; display: inline-block; font: inherit; letter-spacing: inherit;
+  transition: color 0.5s var(--ease), opacity 0.5s, transform 0.6s var(--ease); transform-origin: left center;
+}
+.et-nome[data-c-etapas] button:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; border-radius: 6px; }
+.et-corpo[data-c-etapas] { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.6s var(--ease), opacity 0.5s; }
+.et-corpo[data-c-etapas] p { overflow: hidden; min-height: 0; max-width: 36ch; padding-top: 0.6rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem); color: var(--texto-suave); }
+
+/* Com JS: só a atual fica aberta e acesa; as feitas ficam a meio tom, as próximas bem apagadas */
+.et-trilho.pronta .et-nome[data-c-etapas] button { opacity: 0.22; transform: scale(0.62); }
+.et-trilho.pronta .et-etapa.feita[data-c-etapas] .et-nome button { opacity: 0.45; }
+.et-trilho.pronta .et-etapa.ativa[data-c-etapas] .et-nome button { opacity: 1; transform: none; color: var(--cor); }
+.et-trilho.pronta .et-nome[data-c-etapas] button:hover { opacity: 0.8; }
+.et-trilho.pronta .et-corpo[data-c-etapas] { grid-template-rows: 0fr; opacity: 0; }
+.et-trilho.pronta .et-etapa.ativa[data-c-etapas] .et-corpo { grid-template-rows: 1fr; opacity: 1; }
+
+/* Telas estreitas: símbolo em cima, etapas embaixo */
+@media (max-width: 900px) {
+  .et-palco[data-c-etapas] { grid-template-columns: 1fr; gap: 1.25rem; }
+  .et-trilho.pronta .et-palco[data-c-etapas] { align-content: center; }
+  .et-figura[data-c-etapas] { gap: 0.5rem; }
+  .et-legenda[data-c-etapas] { display: none; }
+  .et-nome[data-c-etapas] { font-size: clamp(1.7rem, 1.2rem + 3vw, 2.4rem); }
+  .et-simbolo[data-c-etapas] { width: min(70vw, 34svh, 380px); }
+  .et-cabeca[data-c-etapas] { gap: 0.4rem; margin-bottom: 0.9rem; }
+  .et-cabeca[data-c-etapas] h2 { font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.2rem); }
+  .et-corpo[data-c-etapas] p { font-size: 0.98rem; padding-top: 0.35rem; }
+  .et-lista[data-c-etapas] { gap: 0.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .et-ponto.atual[data-c-etapas] .et-halo { animation: none; }
+}

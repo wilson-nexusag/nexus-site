@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vyra, site para provedores de internet | Nexus</title>
+    <meta name="description" content="Site de provedor de fibra com planos, comparativo, uma casa interativa e área do cliente.">
+    <link rel="canonical" href="https://nexusag.com.br/projetos/provedores/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#181817">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Vyra, site para provedores de internet | Nexus">
+    <meta property="og:description" content="Site de provedor de fibra com planos, comparativo, uma casa interativa e área do cliente.">
+    <meta property="og:locale" content="pt_BR">
+    <script>
+      // Tema antes da primeira pintura: escolha salva, senão a preferência do sistema
+      (function () {
+        var d = document.documentElement, t = null;
+        d.classList.add('js');
+        try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
+        if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+        d.dataset.tema = t;
+        // Troca de página (site/js/transicao.js): se viemos de um link do site, a tela já nasce fechada com o nome da página
+        try {
+          var s = JSON.parse(sessionStorage.getItem('nexus-transicao') || 'null');
+          if (s && Date.now() - s.t < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('transicao-entrando');
+            d.dataset.transicaoRotulo = s.rotulo;
+          }
+        } catch (e) {}
+        if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
+      })();
+    </script>
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/transicao.css">
+    <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <script src="/js/carregando.js"></script>
+    <link rel="stylesheet" href="/css/chatbot.css">
+    <link rel="stylesheet" href="/css/cabecalho.css">
+    <link rel="stylesheet" href="/css/rodape.css">
+    <link rel="stylesheet" href="/css/fundo-luz.css">
+    <link rel="stylesheet" href="/css/pagina-projeto.css">
+  </head>
+  <body id="topo">
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+    <header class="cabecalho" data-cabecalho data-c-cabecalho>
+  <div class="container barra" data-c-cabecalho>
+    <a href="/" class="logo" aria-label="Nexus, página inicial" data-c-cabecalho>
+      <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="150" height="54" data-c-cabecalho>
+      <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="nexusag" width="150" height="54" data-c-cabecalho>
+    </a>
+
+    <nav class="menu" id="menu-principal" aria-label="Principal" data-c-cabecalho>
+      <ul class="vidro" data-c-cabecalho>
+        <li data-c-cabecalho>
+            <a href="/" data-c-cabecalho>
+              <span class="rolar" data-texto="Início" data-c-cabecalho><span data-c-cabecalho>Início</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/sobre" data-c-cabecalho>
+              <span class="rolar" data-texto="Sobre nós" data-c-cabecalho><span data-c-cabecalho>Sobre nós</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/servicos" data-c-cabecalho>
+              <span class="rolar" data-texto="Serviços" data-c-cabecalho><span data-c-cabecalho>Serviços</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/projetos" aria-current="page" data-c-cabecalho>
+              <span class="rolar" data-texto="Projetos" data-c-cabecalho><span data-c-cabecalho>Projetos</span></span>
+            </a>
+          </li><li data-c-cabecalho>
+            <a href="/contato" data-c-cabecalho>
+              <span class="rolar" data-texto="Contato" data-c-cabecalho><span data-c-cabecalho>Contato</span></span>
+            </a>
+          </li>
+      </ul>
+      <a href="/contato" class="botao botao-primario cta-menu" data-c-cabecalho>Diagnóstico gratuito <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+    </nav>
+
+    <button class="tema" type="button" data-trocar-tema aria-label="Mudar para o tema claro" data-c-cabecalho>
+      <svg viewBox="0 0 24 24" aria-hidden="true" data-c-cabecalho>
+        <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" data-c-cabecalho></circle>
+        <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" data-c-cabecalho></path>
+        <circle cx="12" cy="12" r="2.2" fill="var(--laranja)" data-c-cabecalho></circle>
+      </svg>
+    </button>
+
+    <button class="abrir" aria-expanded="false" aria-controls="menu-principal" data-abrir-menu data-c-cabecalho>
+      <span class="sr-only" data-c-cabecalho>Abrir menu</span>
+      <i data-c-cabecalho></i><i data-c-cabecalho></i>
+    </button>
+  </div>
+</header>
+    <main id="conteudo">
+
+  <section class="pj-topo" data-c-pagina-projeto>
+    <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
+      <canvas data-luz="topo" data-c-fundo-luz></canvas>
+    </div>
+    <div class="container" data-c-pagina-projeto>
+      <a href="/projetos#modelos" class="voltar" data-revelar data-c-pagina-projeto><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-c-pagina-projeto>
+  <path d="M20 12H5M10.5 6.5 5 12l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-c-pagina-projeto></path>
+</svg> Todos os projetos</a>
+      <p class="apoio" data-revelar data-c-pagina-projeto>Provedores de internet</p>
+      <h1 data-palavras="true" style="--atraso:150ms" aria-label="Vyra" class="palavras titulo-xl">
+      <span class="p" aria-hidden="true"><span style="--i:0">Vyra</span></span>
+    </h1>
+      <p class="resumo" data-revelar style="--atraso:450ms" data-c-pagina-projeto>Site de provedor de fibra com planos, comparativo, uma casa interativa e área do cliente.</p>
+      <dl class="ficha" data-revelar style="--atraso:600ms" data-c-pagina-projeto>
+        <div data-c-pagina-projeto><dt data-c-pagina-projeto>Segmento</dt><dd data-c-pagina-projeto>Provedores de internet</dd></div>
+        <div data-c-pagina-projeto><dt data-c-pagina-projeto>Projeto</dt><dd data-c-pagina-projeto>Modelo de site premium</dd></div>
+        <div data-c-pagina-projeto><dt data-c-pagina-projeto>Destaques</dt><dd data-c-pagina-projeto>Planos de fibra e assinatura online</dd></div>
+        <div data-c-pagina-projeto><dt data-c-pagina-projeto>Site</dt><dd data-c-pagina-projeto><a href="https://templates.nexusag.co/qhgs14nutd/" target="_blank" rel="noopener" data-c-pagina-projeto>Abrir o modelo</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pj-capa" data-c-pagina-projeto>
+    <div class="container" data-c-pagina-projeto>
+      <figure class="moldura" data-escala data-c-pagina-projeto>
+        <img src="/projetos/provedores/capa.webp" alt="Site Vyra, tela de abertura no computador" width="1800" height="1125" fetchpriority="high" decoding="async" data-c-pagina-projeto>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" data-c-pagina-projeto>
+    <div class="container visao" data-c-pagina-projeto>
+      <div data-c-pagina-projeto>
+        <p class="apoio" data-revelar data-c-pagina-projeto>Visão geral</p>
+        <h2 data-palavras="true" style="--atraso:0ms" aria-label="Mostrar a diferença da fibra dentro de casa." class="palavras titulo-md">
+      <span class="p" aria-hidden="true"><span style="--i:0">Mostrar</span></span> 
+      <span class="p" aria-hidden="true"><span style="--i:1">a</span></span> 
+      <span class="p" aria-hidden="true"><span style="--i:2">diferença</span></span> 
+      <span class="p" aria-hidden="true"><span style="--i:3">da</span></span> 
+      <span class="p" aria-hidden="true"><span style="--i:4">fibra</span></span> 
+      <span class="p" aria-hidden="true"><span style="--i:5">dentro</span></span> 
+      <span class="p" aria-hidden="true"><span style="--i:6">de</span></span> 
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:7">casa.</span></span>
+    </h2>
+      </div>
+      <div class="visao-texto" data-revelar data-c-pagina-projeto>
+        <p data-c-pagina-projeto>A Vyra é um provedor de internet por fibra óptica no interior. O site abre com a oferta de planos e os streamings incluídos, e o cliente escolhe o plano sem sair da página.</p>
+        <p data-c-pagina-projeto>Uma casa interativa mostra, ponto a ponto, o que muda com a fibra. O comparativo com a internet comum, os planos para empresas, as perguntas frequentes e a cobertura completam o site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-label="Telas do site" style="padding-top:0" data-c-pagina-projeto>
+    <div class="container galeria" data-c-pagina-projeto>
+      <figure class="moldura" data-revelar data-parallax-y="40" data-c-pagina-projeto>
+        <img src="/projetos/provedores/tela-1.webp" alt="Site Vyra, tela no computador" width="1600" height="1000" loading="lazy" decoding="async" data-c-pagina-projeto>
+      </figure>
+      <div class="dupla" data-c-pagina-projeto>
+        <figure class="moldura" data-revelar data-parallax-y="30" data-c-pagina-projeto>
+          <img src="/projetos/provedores/tela-2.webp" alt="Site Vyra, tela no computador" width="1600" height="1000" loading="lazy" decoding="async" data-c-pagina-projeto>
+        </figure>
+        <figure class="moldura" data-revelar style="--atraso:120ms" data-parallax-y="30" data-c-pagina-projeto>
+          <img src="/projetos/provedores/tela-3.webp" alt="Site Vyra, tela no computador" width="1600" height="1000" loading="lazy" decoding="async" data-c-pagina-projeto>
+        </figure>
+      </div>
+      <div class="celulares" data-revelar data-c-pagina-projeto>
+        <figure class="celular" data-parallax-y="40" data-c-pagina-projeto>
+          <img src="/projetos/provedores/celular-1.webp" alt="Site Vyra, tela no celular" width="640" height="1385" loading="lazy" decoding="async" data-c-pagina-projeto>
+        </figure>
+        <figure class="celular" data-parallax-y="-30" data-c-pagina-projeto>
+          <img src="/projetos/provedores/celular-2.webp" alt="Site Vyra, tela no celular" width="640" height="1385" loading="lazy" decoding="async" data-c-pagina-projeto>
+        </figure>
+        <figure class="celular" data-parallax-y="40" data-c-pagina-projeto>
+          <img src="/projetos/provedores/celular-3.webp" alt="Site Vyra, tela no celular" width="640" height="1385" loading="lazy" decoding="async" data-c-pagina-projeto>
+        </figure>
+      </div>
+      <figure class="moldura" data-revelar data-parallax-y="40" data-c-pagina-projeto>
+        <img src="/projetos/provedores/tela-4.webp" alt="Site Vyra, tela no computador" width="1600" height="1000" loading="lazy" decoding="async" data-c-pagina-projeto>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:0" data-c-pagina-projeto>
+    <div class="container secoes" data-c-pagina-projeto>
+      <div data-c-pagina-projeto>
+        <p class="apoio" data-revelar data-c-pagina-projeto>O que o site tem</p>
+      </div>
+      <div data-c-pagina-projeto>
+        <ul class="secoes-lista" data-revelar aria-label="Seções do site" data-c-pagina-projeto>
+          <li data-c-pagina-projeto>Residencial</li>
+          <li data-c-pagina-projeto>Planos</li>
+          <li data-c-pagina-projeto>Casa conectada</li>
+          <li data-c-pagina-projeto>Empresas</li>
+          <li data-c-pagina-projeto>Sobre nós</li>
+          <li data-c-pagina-projeto>Dúvidas</li>
+          <li data-c-pagina-projeto>Contato</li>
+        </ul>
+        <div class="acoes" data-revelar data-c-pagina-projeto>
+          <a href="https://templates.nexusag.co/qhgs14nutd/" target="_blank" rel="noopener" class="botao botao-primario" data-magnetico data-c-pagina-projeto>Abrir o site <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+          <a href="/contato" class="botao botao-contorno" data-c-pagina-projeto>Quero um site assim <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao mais" data-c-pagina-projeto>
+    <div class="container" data-c-pagina-projeto>
+      <h2 data-palavras="true" style="--atraso:0ms" aria-label="Mais projetos." class="palavras titulo-lg">
+      <span class="p" aria-hidden="true"><span style="--i:0">Mais</span></span> 
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:1">projetos.</span></span>
+    </h2>
+      <ul class="proximos" data-c-pagina-projeto>
+        <li data-revelar style="--atraso:0ms" data-c-pagina-projeto>
+          <a href="/projetos/marca-propria/" class="proximo" data-c-pagina-projeto>
+            <span class="moldura" data-c-pagina-projeto>
+              <img src="/modelos/marca-propria.webp" alt="" width="1000" height="625" loading="lazy" decoding="async" data-c-pagina-projeto>
+            </span>
+            <span class="proximo-nome" data-c-pagina-projeto>
+              <span data-c-pagina-projeto><strong data-c-pagina-projeto>Aura</strong><br data-c-pagina-projeto><span data-c-pagina-projeto>Marca própria</span></span>
+              <svg data-c-pagina-projeto viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+            </span>
+          </a>
+        </li><li data-revelar style="--atraso:120ms" data-c-pagina-projeto>
+          <a href="/projetos/turismo/" class="proximo" data-c-pagina-projeto>
+            <span class="moldura" data-c-pagina-projeto>
+              <img src="/modelos/turismo.webp" alt="" width="1000" height="625" loading="lazy" decoding="async" data-c-pagina-projeto>
+            </span>
+            <span class="proximo-nome" data-c-pagina-projeto>
+              <span data-c-pagina-projeto><strong data-c-pagina-projeto>Peakalika</strong><br data-c-pagina-projeto><span data-c-pagina-projeto>Turismo</span></span>
+              <svg data-c-pagina-projeto viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+    </main>
+    <footer class="rodape" data-c-rodape>
+  <div class="container" data-c-rodape>
+    <div class="grade" data-c-rodape>
+      <div class="marca" data-c-rodape>
+        <h2 data-c-rodape>Vamos construir algo <em class="destaque" data-c-rodape>grande</em> juntos.</h2>
+        <p class="suave" data-c-rodape>Agência digital que conecta identidade, sites, tráfego e conteúdo para marcas que querem crescer com consistência.</p>
+        <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></a>
+        <div class="redes" data-c-rodape><a class="rede" data-rede="instagram" href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" aria-label="Instagram da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.9"></circle><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor" stroke="none"></circle></svg></a><a class="rede" data-rede="linkedin" href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" aria-label="LinkedIn da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"></rect><path d="M8 10.5v6M8 7.6v.1M11.6 16.5v-6M11.6 13.2c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.4"></path></svg></a><a class="rede" data-rede="whatsapp" href="https://wa.me/556192985392" target="_blank" rel="noopener" aria-label="WhatsApp da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z"></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z"></path></svg></a><a class="rede" data-rede="email" href="mailto:contato@nexusag.co" aria-label="E-mail da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3" y="5.5" width="18" height="13" rx="3"></rect><path d="m4 7.5 8 6 8-6"></path></svg></a></div>
+      </div>
+      <nav aria-label="Rodapé" data-c-rodape>
+        <p class="rotulo" data-c-rodape>Navegação</p>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape><span class="rolar" data-texto="Início" data-c-rodape><span data-c-rodape>Início</span></span></a></li><li data-c-rodape><a href="/sobre" data-c-rodape><span class="rolar" data-texto="Sobre nós" data-c-rodape><span data-c-rodape>Sobre nós</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Serviços" data-c-rodape><span data-c-rodape>Serviços</span></span></a></li><li data-c-rodape><a href="/projetos" data-c-rodape><span class="rolar" data-texto="Projetos" data-c-rodape><span data-c-rodape>Projetos</span></span></a></li><li data-c-rodape><a href="/contato" data-c-rodape><span class="rolar" data-texto="Contato" data-c-rodape><span data-c-rodape>Contato</span></span></a></li></ul>
+      </nav>
+      <div data-c-rodape>
+        <p class="rotulo" data-c-rodape>Serviços</p>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Tráfego pago" data-c-rodape><span data-c-rodape>Tráfego pago</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Identidade visual" data-c-rodape><span data-c-rodape>Identidade visual</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criação de sites" data-c-rodape><span data-c-rodape>Criação de sites</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criativos" data-c-rodape><span data-c-rodape>Criativos</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Gestão de redes sociais" data-c-rodape><span data-c-rodape>Gestão de redes sociais</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Marketing digital" data-c-rodape><span data-c-rodape>Marketing digital</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Softwares e chatbots" data-c-rodape><span data-c-rodape>Softwares e chatbots</span></span></a></li></ul>
+      </div>
+      <div data-c-rodape>
+        <p class="rotulo" data-c-rodape>Contato</p>
+        <ul data-c-rodape><li data-c-rodape><a href="https://wa.me/556192985392" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="+55 61 9298-5392" data-c-rodape><span data-c-rodape>+55 61 9298-5392</span></span></a></li><li data-c-rodape><a href="mailto:contato@nexusag.co" data-c-rodape><span class="rolar" data-texto="contato@nexusag.co" data-c-rodape><span data-c-rodape>contato@nexusag.co</span></span></a></li><li data-c-rodape><a href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="@nexusag_co" data-c-rodape><span data-c-rodape>@nexusag_co</span></span></a></li><li data-c-rodape><a href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="LinkedIn" data-c-rodape><span data-c-rodape>LinkedIn</span></span></a></li></ul>
+      </div>
+    </div>
+
+    <div class="base suave" data-c-rodape>
+      <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="gigante" aria-hidden="true" data-revelar data-c-rodape>
+    <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="" width="689" height="246" loading="lazy" data-c-rodape>
+    <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="" width="689" height="246" loading="lazy" data-c-rodape>
+  </div>
+</footer>
+    <script type="module" src="/js/motion.js"></script>
+  </body>
+</html>

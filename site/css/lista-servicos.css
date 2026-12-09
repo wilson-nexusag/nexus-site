@@ -13,7 +13,7 @@ h3[data-c-lista-servicos] {
   font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem); letter-spacing: -0.03em;
   transition: transform 0.7s var(--ease), color 0.4s;
 }
-.linha[data-c-lista-servicos]:hover h3[data-c-lista-servicos], .linha[open][data-c-lista-servicos] h3[data-c-lista-servicos] { transform: translateX(16px); color: var(--destaque); font-style: italic; }
+.linha[data-c-lista-servicos]:hover h3[data-c-lista-servicos], .linha[open][data-c-lista-servicos] h3[data-c-lista-servicos] { transform: translateX(16px); color: var(--destaque); }
 .linha[data-c-lista-servicos]::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgb(138 92 255 / 0.12), transparent 70%);

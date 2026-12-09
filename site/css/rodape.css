@@ -7,15 +7,46 @@
 .marca[data-c-rodape] p[data-c-rodape] { max-width: 36ch; }
 .rotulo[data-c-rodape] { font-weight: 600; margin-bottom: 1.1rem; color: var(--texto); }
 ul[data-c-rodape] { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; color: var(--texto-suave); }
-ul[data-c-rodape] a[data-c-rodape] { transition: color 0.3s; }
-ul[data-c-rodape] a[data-c-rodape]:hover { color: var(--texto); }
+ul[data-c-rodape] a[data-c-rodape] { display: inline-block; }
+
+/* Texto que rola para cima no hover (igual ao menu): a cópia que entra por baixo vem na cor de destaque */
+.rolar[data-c-rodape] { display: inline-block; vertical-align: top; overflow: hidden; position: relative; height: 1.5em; line-height: 1.5em; white-space: nowrap; }
+.rolar[data-c-rodape] > span[data-c-rodape] { display: block; transition: transform 0.55s var(--ease); }
+.rolar[data-c-rodape]::after { content: attr(data-texto); position: absolute; left: 0; top: 100%; color: var(--destaque); transition: transform 0.55s var(--ease); }
+:is(a, button)[data-c-rodape]:is(:hover, :focus-visible) .rolar[data-c-rodape] > span[data-c-rodape],
+:is(a, button)[data-c-rodape]:is(:hover, :focus-visible) .rolar[data-c-rodape]::after { transform: translateY(-100%); }
+
+/* Botões das redes: ícone próprio, a cor do símbolo sobe por baixo no hover */
+.redes[data-c-rodape] { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.rede[data-c-rodape] {
+  --cor-rede: var(--destaque); --tinta-rede: var(--navy);
+  position: relative; isolation: isolate; overflow: hidden; width: 52px; height: 52px; display: grid; place-items: center;
+  border: 1px solid rgb(var(--tinta-rgb) / 0.14); border-radius: var(--raio); color: var(--texto);
+  transition: color 0.45s var(--ease), border-color 0.45s, transform 0.5s var(--ease);
+}
+.rede[data-c-rodape]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cor-rede); transform: translateY(101%); transition: transform 0.5s var(--ease); }
+.rede[data-c-rodape] svg[data-c-rodape] { width: 22px; height: 22px; transition: transform 0.5s var(--ease); }
+.rede[data-c-rodape]:is(:hover, :focus-visible) { color: var(--tinta-rede); border-color: var(--cor-rede); transform: translateY(-3px); }
+.rede[data-c-rodape]:is(:hover, :focus-visible)::before { transform: translateY(0); }
+.rede[data-c-rodape]:is(:hover, :focus-visible) svg[data-c-rodape] { transform: scale(1.08); }
+/* Cores na ordem do símbolo: roxo, lilás, verde, laranja */
+.rede[data-rede="instagram"][data-c-rodape] { --cor-rede: var(--roxo); --tinta-rede: #fff; }
+.rede[data-rede="linkedin"][data-c-rodape] { --cor-rede: var(--lilas); }
+.rede[data-rede="whatsapp"][data-c-rodape] { --cor-rede: var(--verde); }
+.rede[data-rede="email"][data-c-rodape] { --cor-rede: var(--laranja); }
 
 .base[data-c-rodape] { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 5rem); padding-block: 1.5rem; border-top: 1px solid var(--linha); font-size: 0.9rem; }
-.base[data-c-rodape] a[data-c-rodape]:hover { color: var(--texto); }
+/* Privacidade, preferências de cookies e voltar ao topo */
+.legal[data-c-rodape] { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+.legal[data-c-rodape] button[data-c-rodape] { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 
-/* Logo gigante saindo pela base, como na referência */
-.gigante[data-c-rodape] { margin-top: clamp(1rem, 3vw, 2rem); height: clamp(110px, 24vw, 360px); overflow: hidden; display: flex; justify-content: center; }
-.gigante[data-c-rodape] img[data-c-rodape] { width: min(108vw, 1600px); max-width: none; height: auto; flex: none; margin-top: -5%; opacity: 0.95; }
+/* Logo gigante na base: inteiro, sem cortar o símbolo */
+.gigante[data-c-rodape] { margin-top: clamp(1rem, 3vw, 2rem); overflow: hidden; display: flex; justify-content: center; }
+.gigante[data-c-rodape] img[data-c-rodape] { width: min(96vw, 1400px); max-width: none; height: auto; flex: none; opacity: 0.95; }
 
 @media (max-width: 960px) { .grade[data-c-rodape] { grid-template-columns: 1fr 1fr; } .marca[data-c-rodape] { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .grade[data-c-rodape] { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rolar[data-c-rodape] > span[data-c-rodape], .rolar[data-c-rodape]::after, .rede[data-c-rodape], .rede[data-c-rodape]::before, .rede[data-c-rodape] svg[data-c-rodape] { transition: none; }
+}

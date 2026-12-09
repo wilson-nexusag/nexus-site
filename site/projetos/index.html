@@ -7,7 +7,7 @@
     <meta name="description" content="Projetos de identidade visual, criativos para anúncios e sites feitos pela Nexus.">
     <link rel="canonical" href="https://nexusag.com.br/projetos/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#120d26">
+    <meta name="theme-color" content="#181817">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Projetos | Nexus">
     <meta property="og:description" content="Projetos de identidade visual, criativos para anúncios e sites feitos pela Nexus.">
@@ -20,14 +20,28 @@
         try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
         if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
         d.dataset.tema = t;
+        // Troca de página (site/js/transicao.js): se viemos de um link do site, a tela já nasce fechada com o nome da página
+        try {
+          var s = JSON.parse(sessionStorage.getItem('nexus-transicao') || 'null');
+          if (s && Date.now() - s.t < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('transicao-entrando');
+            d.dataset.transicaoRotulo = s.rotulo;
+          }
+        } catch (e) {}
         if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
       })();
     </script>
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/transicao.css">
+    <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <script src="/js/carregando.js"></script>
+    <link rel="stylesheet" href="/css/chatbot.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
     <link rel="stylesheet" href="/css/rodape.css">
     <link rel="stylesheet" href="/css/fundo-luz.css">
-    <link rel="stylesheet" href="/css/trilha-criativos.css">
+    <link rel="stylesheet" href="/css/ceu-estrelado.css">
     <link rel="stylesheet" href="/css/topo-pagina.css">
     <link rel="stylesheet" href="/css/identidade-visual.css">
     <link rel="stylesheet" href="/css/tunel-criativos.css">
@@ -89,10 +103,17 @@
     <main id="conteudo">
       
   <section class="topo" data-c-topo-pagina>
-  <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
-  <canvas data-luz="topo" data-c-fundo-luz></canvas>
-</div>
-  <div class="trilha" data-trilha-criativos data-imagens="[&quot;/criativos/provedores-card-1.jpg&quot;,&quot;/criativos/restaurantes-motion-1.jpg&quot;,&quot;/criativos/assessorias-carrossel-1.jpg&quot;,&quot;/criativos/assessorias-carrossel-2.jpg&quot;,&quot;/criativos/assessorias-carrossel-3.jpg&quot;,&quot;/criativos/assessorias-carrossel-4.jpg&quot;,&quot;/criativos/assessorias-carrossel-5.jpg&quot;,&quot;/criativos/provedores-carrossel-1.jpg&quot;,&quot;/criativos/provedores-carrossel-2.jpg&quot;,&quot;/criativos/provedores-carrossel-3.jpg&quot;,&quot;/criativos/restaurantes-card-1.jpg&quot;,&quot;/criativos/assessorias-motion-1.jpg&quot;,&quot;/criativos/provedores-motion-1.jpg&quot;,&quot;/criativos/restaurantes-carrossel-1.jpg&quot;,&quot;/criativos/restaurantes-carrossel-2.jpg&quot;,&quot;/criativos/restaurantes-carrossel-3.jpg&quot;,&quot;/criativos/restaurantes-carrossel-4.jpg&quot;,&quot;/criativos/restaurantes-carrossel-5.jpg&quot;,&quot;/criativos/assessorias-card-1.jpg&quot;]" aria-hidden="true" data-c-trilha-criativos></div>
+  <div class="ceu" aria-hidden="true" data-c-ceu-estrelado>
+    <div class="aurora" data-c-ceu-estrelado></div>
+    <div class="estrelas longe" data-c-ceu-estrelado></div>
+    <div class="estrelas meio" data-c-ceu-estrelado></div>
+    <div class="estrelas perto" data-c-ceu-estrelado></div>
+    <div class="estrelas cor-a" data-c-ceu-estrelado></div>
+    <div class="estrelas cor-b" data-c-ceu-estrelado></div>
+    <i class="cadente" style="--x:58%;--ciclo:13s;--atraso:2s" data-c-ceu-estrelado></i>
+    <i class="cadente" style="--x:24%;--ciclo:17s;--atraso:8s;--rastro:80px" data-c-ceu-estrelado></i>
+    <i class="cadente" style="--x:82%;--ciclo:21s;--atraso:14s;--rastro:140px" data-c-ceu-estrelado></i>
+  </div>
   <div class="container" data-c-topo-pagina>
     <p class="apoio" data-revelar data-c-topo-pagina>Projetos</p>
     <h1 data-palavras="true" style="--atraso:150ms" aria-label="Projetos criativos e casos reais." class="palavras titulo-xl">
@@ -112,7 +133,7 @@
 </section>
 
   
-  <section class="secao identidade" id="identidade-visual" data-c-identidade-visual>
+  <section class="secao identidade" data-tom="laranja" id="identidade-visual" data-c-identidade-visual>
   <div class="container cabeca" data-c-identidade-visual>
     <div data-c-identidade-visual>
       <p class="apoio" data-revelar data-c-identidade-visual>Identidade visual</p>
@@ -462,7 +483,7 @@
     </h2>
     </div>
     <p class="suave" data-revelar data-c-vitrine-modelos>
-      Clique em um modelo para abrir o site e navegar nele. A partir dele, adaptamos cores, textos, fotos e seções à sua marca.
+      Clique em um modelo para ver o projeto em detalhes. A partir dele, adaptamos cores, textos, fotos e seções à sua marca.
     </p>
   </div>
 
@@ -470,7 +491,7 @@
     <div class="faixa esquerda" data-c-vitrine-modelos>
         <ul class="trilho" data-c-vitrine-modelos>
           <li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/restaurantes/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/restaurantes/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/restaurantes.webp" alt="Site Siri na Lata, modelo para restaurantes e bares" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -480,7 +501,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/lanches/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/lanches/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/lanches.webp" alt="Site Fornalha, modelo para lanches e fast food" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -490,7 +511,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/bebidas/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/bebidas/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/bebidas.webp" alt="Site N3 Drinks, modelo para bebidas e conveniência" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -500,7 +521,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/saloes/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/saloes/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/saloes.webp" alt="Site Mecha, modelo para salões de beleza" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -510,7 +531,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/barbearias/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/barbearias/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/barbearias.webp" alt="Site Cobre, modelo para barbearias" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -520,7 +541,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/estetica/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/estetica/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/estetica.webp" alt="Site Camélia, modelo para estética" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -530,7 +551,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/clinicas/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/clinicas/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/clinicas.webp" alt="Site Salvi, modelo para clínicas" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -540,7 +561,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/restaurantes/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/restaurantes/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/restaurantes.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -550,7 +571,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/lanches/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/lanches/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/lanches.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -560,7 +581,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/bebidas/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/bebidas/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/bebidas.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -570,7 +591,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/saloes/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/saloes/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/saloes.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -580,7 +601,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/barbearias/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/barbearias/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/barbearias.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -590,7 +611,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/estetica/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/estetica/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/estetica.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -600,7 +621,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/clinicas/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/clinicas/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/clinicas.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -614,7 +635,7 @@
       </div><div class="faixa direita" data-c-vitrine-modelos>
         <ul class="trilho" data-c-vitrine-modelos>
           <li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/academias/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/academias/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/academias.webp" alt="Site Cerne, modelo para academias" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -624,7 +645,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/escritorios/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/escritorios/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/escritorios.webp" alt="Site Cotavia, modelo para escritórios" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -634,7 +655,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/automotivo/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/automotivo/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/automotivo.webp" alt="Site Pistão, modelo para automotivo" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -644,7 +665,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/provedores/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/provedores/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/provedores.webp" alt="Site Vyra, modelo para provedores de internet" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -654,7 +675,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/marca-propria/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/marca-propria/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/marca-propria.webp" alt="Site Aura, modelo para marca própria" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -664,7 +685,7 @@
                   </span>
                 </a>
               </li><li data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/turismo/" target="_blank" rel="noopener" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/turismo/" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/turismo.webp" alt="Site Peakalika, modelo para turismo" width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -674,7 +695,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/academias/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/academias/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/academias.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -684,7 +705,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/escritorios/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/escritorios/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/escritorios.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -694,7 +715,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/automotivo/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/automotivo/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/automotivo.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -704,7 +725,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/provedores/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/provedores/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/provedores.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -714,7 +735,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/marca-propria/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/marca-propria/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/marca-propria.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -724,7 +745,7 @@
                   </span>
                 </a>
               </li><li aria-hidden="true" data-c-vitrine-modelos>
-                <a href="https://portfolio-modelos.web.app/turismo/" target="_blank" rel="noopener" tabindex="-1" class="cartao" data-c-vitrine-modelos>
+                <a href="/projetos/turismo/" tabindex="-1" class="cartao" data-c-vitrine-modelos>
                   <span class="capa" data-c-vitrine-modelos>
                     <img src="/modelos/turismo.webp" alt width="1000" height="625" loading="lazy" decoding="async" draggable="false" data-c-vitrine-modelos>
                   </span>
@@ -780,28 +801,29 @@
         <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></a>
+        <div class="redes" data-c-rodape><a class="rede" data-rede="instagram" href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" aria-label="Instagram da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.9"></circle><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor" stroke="none"></circle></svg></a><a class="rede" data-rede="linkedin" href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" aria-label="LinkedIn da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"></rect><path d="M8 10.5v6M8 7.6v.1M11.6 16.5v-6M11.6 13.2c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.4"></path></svg></a><a class="rede" data-rede="whatsapp" href="https://wa.me/556192985392" target="_blank" rel="noopener" aria-label="WhatsApp da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z"></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z"></path></svg></a><a class="rede" data-rede="email" href="mailto:contato@nexusag.co" aria-label="E-mail da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3" y="5.5" width="18" height="13" rx="3"></rect><path d="m4 7.5 8 6 8-6"></path></svg></a></div>
       </div>
       <nav aria-label="Rodapé" data-c-rodape>
         <p class="rotulo" data-c-rodape>Navegação</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape>Início</a></li><li data-c-rodape><a href="/sobre" data-c-rodape>Sobre nós</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Serviços</a></li><li data-c-rodape><a href="/projetos" data-c-rodape>Projetos</a></li><li data-c-rodape><a href="/contato" data-c-rodape>Contato</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape><span class="rolar" data-texto="Início" data-c-rodape><span data-c-rodape>Início</span></span></a></li><li data-c-rodape><a href="/sobre" data-c-rodape><span class="rolar" data-texto="Sobre nós" data-c-rodape><span data-c-rodape>Sobre nós</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Serviços" data-c-rodape><span data-c-rodape>Serviços</span></span></a></li><li data-c-rodape><a href="/projetos" data-c-rodape><span class="rolar" data-texto="Projetos" data-c-rodape><span data-c-rodape>Projetos</span></span></a></li><li data-c-rodape><a href="/contato" data-c-rodape><span class="rolar" data-texto="Contato" data-c-rodape><span data-c-rodape>Contato</span></span></a></li></ul>
       </nav>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Serviços</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape>Tráfego pago</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Identidade visual</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criação de sites</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criativos</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Gestão de redes sociais</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Marketing digital</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Softwares e chatbots</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Tráfego pago" data-c-rodape><span data-c-rodape>Tráfego pago</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Identidade visual" data-c-rodape><span data-c-rodape>Identidade visual</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criação de sites" data-c-rodape><span data-c-rodape>Criação de sites</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criativos" data-c-rodape><span data-c-rodape>Criativos</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Gestão de redes sociais" data-c-rodape><span data-c-rodape>Gestão de redes sociais</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Marketing digital" data-c-rodape><span data-c-rodape>Marketing digital</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Softwares e chatbots" data-c-rodape><span data-c-rodape>Softwares e chatbots</span></span></a></li></ul>
       </div>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Contato</p>
-        <ul data-c-rodape>
-          <li data-c-rodape>WhatsApp: [preencher]</li>
-          <li data-c-rodape>E-mail: [preencher]</li>
-          <li data-c-rodape>Instagram: [preencher]</li>
-        </ul>
+        <ul data-c-rodape><li data-c-rodape><a href="https://wa.me/556192985392" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="+55 61 9298-5392" data-c-rodape><span data-c-rodape>+55 61 9298-5392</span></span></a></li><li data-c-rodape><a href="mailto:contato@nexusag.co" data-c-rodape><span class="rolar" data-texto="contato@nexusag.co" data-c-rodape><span data-c-rodape>contato@nexusag.co</span></span></a></li><li data-c-rodape><a href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="@nexusag_co" data-c-rodape><span data-c-rodape>@nexusag_co</span></span></a></li><li data-c-rodape><a href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="LinkedIn" data-c-rodape><span data-c-rodape>LinkedIn</span></span></a></li></ul>
       </div>
     </div>
 
     <div class="base suave" data-c-rodape>
       <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
-      <a href="#topo" data-c-rodape>Voltar ao topo</a>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
     </div>
   </div>
 

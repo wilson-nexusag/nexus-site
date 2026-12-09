@@ -1,0 +1,229 @@
+/* chatbot-vendas: seção "Softwares e chatbots" da página Serviços. Valem só para os elementos com o atributo data-c-chatbot-vendas.
+   Texto à esquerda e, à direita, um celular grande desenhado em CSS com uma conversa de exemplo que se escreve sozinha
+   (js/chatbot-vendas.js). Um robô espia por cima do aparelho e mexe a boca quando "fala". Atrás, os anéis do símbolo da
+   Nexus; em volta, quatro notas nas cores do símbolo (roxo em cima, laranja à direita, verde embaixo, lilás à esquerda)
+   que acendem quando a conversa chega na etapa delas. Sem JS ou com "reduzir movimento", a conversa aparece inteira
+   e as notas acesas. O celular é sempre escuro (modo noturno), nos dois temas. */
+
+.cv-grade[data-c-chatbot-vendas] {
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
+}
+
+/* Texto */
+.cv-texto[data-c-chatbot-vendas] { display: grid; justify-items: start; gap: 1.25rem; }
+.cv-texto[data-c-chatbot-vendas] h2 { max-width: 11ch; }
+.cv-lead[data-c-chatbot-vendas] { max-width: 42ch; font-size: 1.1rem; }
+.cv-inclui[data-c-chatbot-vendas] { list-style: none; margin: 0.5rem 0 0; padding: 0; width: 100%; max-width: 30rem; }
+.cv-inclui[data-c-chatbot-vendas] li[data-c-chatbot-vendas] { padding: 0.8rem 0; border-top: 1px solid var(--linha); font-weight: 500; }
+.cv-inclui[data-c-chatbot-vendas] li[data-c-chatbot-vendas]:last-child { border-bottom: 1px solid var(--linha); }
+.cv-acoes[data-c-chatbot-vendas] { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+
+/* Arte: as medidas saem da largura do palco (cqi), para o desenho inteiro crescer e encolher junto */
+.cv-arte[data-c-chatbot-vendas] { margin: 0; width: 100%; max-width: 640px; justify-self: center; container-type: inline-size; }
+.cv-palco[data-c-chatbot-vendas] {
+  --cel: 50cqi;                     /* largura do celular */
+  --alt: calc(var(--cel) * 2.05);   /* altura do celular */
+  --topo: calc(var(--cel) * 0.42);  /* espaço para a cabeça do robô */
+  --centro: calc(var(--topo) + var(--alt) / 2);
+  position: relative;
+  padding: var(--topo) 0 4cqi;
+}
+
+/* Anéis e luz atrás do celular, centrados nele */
+.cv-aneis[data-c-chatbot-vendas], .cv-luz[data-c-chatbot-vendas] {
+  position: absolute; left: 50%; top: var(--centro); translate: -50% -50%; pointer-events: none;
+}
+.cv-aneis[data-c-chatbot-vendas] { width: 96cqi; overflow: visible; }
+.cv-anel[data-c-chatbot-vendas] { fill: none; stroke: rgb(var(--tinta-rgb) / 0.16); stroke-width: 0.7; }
+.cv-anel-tracejado[data-c-chatbot-vendas] { stroke-dasharray: 2 4; }
+.cv-giro[data-c-chatbot-vendas] { transform-origin: 0 0; animation: cv-girar 60s linear infinite; }
+@keyframes cv-girar { to { rotate: 360deg; } }
+.cv-no[data-c-chatbot-vendas] {
+  fill: var(--cor); stroke: var(--fundo); stroke-width: 2.5;
+  transform-box: fill-box; transform-origin: center; transition: fill 0.5s, scale 0.6s var(--ease);
+}
+.cv-luz[data-c-chatbot-vendas] {
+  width: 74cqi; aspect-ratio: 1; border-radius: 50%; opacity: 0.4; filter: blur(clamp(30px, 8cqi, 60px));
+  background: conic-gradient(from -45deg, var(--ponto-topo), var(--laranja), var(--ponto-base), var(--ponto-esq), var(--ponto-topo));
+}
+[data-tema='claro'] .cv-luz[data-c-chatbot-vendas] { opacity: 0.28; }
+
+/* Robô: cabeça atrás do aparelho, mãos na frente da borda de cima */
+.cv-robo[data-c-chatbot-vendas], .cv-maos[data-c-chatbot-vendas] {
+  position: absolute; left: calc(50% + var(--cel) * 0.04); width: calc(var(--cel) * 0.62); overflow: visible;
+}
+.cv-robo[data-c-chatbot-vendas] { top: calc(var(--topo) - var(--cel) * 0.43); z-index: 0; }
+.cv-maos[data-c-chatbot-vendas] { top: calc(var(--topo) - var(--cel) * 0.045); z-index: 2; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.35)); }
+.cv-robo-corpo[data-c-chatbot-vendas] { transform-box: view-box; transform-origin: 60px 100px; transition: rotate 0.6s var(--ease); }
+.cv-robo[data-c-chatbot-vendas] .cv-olhos[data-c-chatbot-vendas] { transition: translate 0.45s var(--ease); translate: 0 3px; }
+.cv-palco[data-olhar='cliente'] .cv-robo[data-c-chatbot-vendas] .cv-olhos[data-c-chatbot-vendas] { translate: 4px 5px; }
+.cv-palco[data-olhar='bot'] .cv-robo[data-c-chatbot-vendas] .cv-olhos[data-c-chatbot-vendas] { translate: -4px 5px; }
+.cv-palco[data-olhar='cliente'] .cv-robo-corpo[data-c-chatbot-vendas] { rotate: 4deg; }
+.cv-palco[data-olhar='bot'] .cv-robo-corpo[data-c-chatbot-vendas] { rotate: -3deg; }
+
+.cv-olho[data-c-chatbot-vendas] { fill: var(--papel); transform-box: fill-box; transform-origin: center; animation: cv-piscar 5s infinite; }
+.cv-boca[data-c-chatbot-vendas] { fill: var(--laranja); transform-box: fill-box; transform-origin: center; }
+.cv-antena[data-c-chatbot-vendas] { fill: var(--ponto-topo); animation: cv-antena 4s steps(1) infinite; }
+@keyframes cv-piscar { 0%, 93%, 100% { scale: 1 1; } 95.5% { scale: 1 0.12; } }
+@keyframes cv-antena {
+  0% { fill: #8a5cff; } 25% { fill: #ff8a3d; } 50% { fill: #3fbf7f; } 75% { fill: #b79cff; }
+}
+/* Falando: a boca abre e fecha e a cabeça balança de leve. Pensando: a antena troca de cor mais rápido */
+.cv-palco.cv-falando[data-c-chatbot-vendas] .cv-boca[data-c-chatbot-vendas] { animation: cv-falar 0.26s ease-in-out infinite alternate; }
+.cv-palco.cv-falando[data-c-chatbot-vendas] .cv-robo-corpo[data-c-chatbot-vendas] { animation: cv-balancar 0.9s ease-in-out infinite alternate; }
+.cv-palco.cv-pensando[data-c-chatbot-vendas] .cv-antena[data-c-chatbot-vendas] { animation-duration: 1s; }
+@keyframes cv-falar { from { scale: 0.7 0.6; } to { scale: 1.05 2.6; } }
+@keyframes cv-balancar { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+
+/* Celular: aro metálico, borda preta e tela */
+.cv-celular[data-c-chatbot-vendas] {
+  position: relative; z-index: 1; width: var(--cel); height: var(--alt); margin-inline: auto;
+  padding: calc(var(--cel) * 0.022); border-radius: calc(var(--cel) * 0.16);
+  background: linear-gradient(135deg, #8d8b93 0%, #3a3940 18%, #6e6c74 50%, #2c2b31 82%, #8d8b93 100%);
+  box-shadow: 0 50px 80px -30px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.cv-corpo[data-c-chatbot-vendas] { height: 100%; padding: calc(var(--cel) * 0.028); border-radius: calc(var(--cel) * 0.14); background: #050506; }
+.cv-tela[data-c-chatbot-vendas] {
+  position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--cel) * 0.115);
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+  font-size: calc(var(--cel) * 0.043); line-height: 1.35; color: #f4f0e8;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgb(109 61 242 / 0.28), transparent 60%),
+    radial-gradient(90% 50% at 0% 100%, rgb(63 191 127 / 0.12), transparent 60%),
+    #120d22;
+}
+.cv-ilha[data-c-chatbot-vendas] {
+  position: absolute; z-index: 2; top: 1.6%; left: 50%; width: 32%; height: 3.4%;
+  translate: -50% 0; border-radius: 100px; background: #000;
+}
+.cv-status[data-c-chatbot-vendas] {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.95em 1.7em 0.5em; font-size: 0.82em; font-weight: 700; letter-spacing: 0.02em;
+}
+.cv-status[data-c-chatbot-vendas] svg { width: 3.4em; height: auto; }
+
+.cv-topo[data-c-chatbot-vendas] {
+  display: flex; align-items: center; gap: 0.7em; padding: 0.55em 1em 0.75em;
+  border-bottom: 1px solid rgb(244 240 232 / 0.08); background: rgb(18 13 34 / 0.6); backdrop-filter: blur(8px);
+}
+.cv-avatar[data-c-chatbot-vendas] {
+  width: 2.7em; flex: none; padding: 0.3em; border-radius: 0.9em; overflow: visible;
+  background: linear-gradient(160deg, #2a2050, #170f30); box-shadow: inset 0 0 0 1px rgb(244 240 232 / 0.12);
+}
+.cv-quem[data-c-chatbot-vendas] { display: grid; line-height: 1.2; }
+.cv-quem[data-c-chatbot-vendas] strong { font-size: 0.95em; font-weight: 700; }
+.cv-estado[data-c-chatbot-vendas] { font-size: 0.8em; color: #3fbf7f; transition: color 0.3s; }
+.cv-palco.cv-pensando[data-c-chatbot-vendas] .cv-estado[data-c-chatbot-vendas] { color: #b79cff; }
+
+/* Conversa: alinhada embaixo; as mensagens antigas sobem e somem pela borda de cima */
+.cv-conversa[data-c-chatbot-vendas] {
+  list-style: none; margin: 0; padding: 0 0.85em 0.6em;
+  display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 2.5em); mask-image: linear-gradient(transparent, #000 2.5em);
+  transition: opacity 0.6s var(--ease-suave);
+}
+.cv-conversa.cv-saindo[data-c-chatbot-vendas] { opacity: 0; }
+.cv-msg[data-c-chatbot-vendas] {
+  display: grid; grid-template-rows: 1fr;
+  transition: grid-template-rows 0.55s var(--ease), opacity 0.45s var(--ease-suave);
+}
+.cv-dentro[data-c-chatbot-vendas] { min-height: 0; overflow: hidden; display: grid; padding-top: 0.55em; }
+.cv-cliente[data-c-chatbot-vendas] .cv-dentro[data-c-chatbot-vendas] { justify-items: end; }
+.cv-bot[data-c-chatbot-vendas] .cv-dentro[data-c-chatbot-vendas] { justify-items: start; }
+.cv-sistema[data-c-chatbot-vendas] .cv-dentro[data-c-chatbot-vendas] { justify-items: center; }
+
+.cv-balao[data-c-chatbot-vendas] {
+  max-width: 82%; padding: 0.55em 0.8em 0.5em; border-radius: 1.1em;
+  transform-origin: left bottom; transition: scale 0.5s var(--ease), translate 0.5s var(--ease);
+}
+.cv-bot[data-c-chatbot-vendas] .cv-balao[data-c-chatbot-vendas] { background: #2a2145; border-bottom-left-radius: 0.3em; }
+.cv-cliente[data-c-chatbot-vendas] .cv-balao[data-c-chatbot-vendas] {
+  background: #ff8a3d; color: #1e1240; font-weight: 500; border-bottom-right-radius: 0.3em; transform-origin: right bottom;
+}
+.cv-hora[data-c-chatbot-vendas] { display: inline-block; margin-left: 0.45em; font-size: 0.7em; opacity: 0.6; white-space: nowrap; }
+
+.cv-opcoes[data-c-chatbot-vendas] { display: flex; gap: 0.4em; margin-top: 0.4em; }
+.cv-opcao[data-c-chatbot-vendas] {
+  padding: 0.35em 0.75em; border-radius: 0.7em; font-size: 0.88em; font-weight: 600;
+  border: 1px solid rgb(183 156 255 / 0.45); color: #b79cff;
+  transition: background-color 0.3s, color 0.3s, scale 0.3s var(--ease);
+}
+.cv-opcao.cv-tocada[data-c-chatbot-vendas] { background: #b79cff; color: #1e1240; scale: 0.93; }
+
+.cv-dia[data-c-chatbot-vendas] { font-size: 0.72em; opacity: 0.55; padding: 0.2em 0 0.3em; }
+.cv-aviso[data-c-chatbot-vendas] {
+  margin-top: 0.3em; padding: 0.4em 0.8em; border-radius: 0.7em; font-size: 0.78em; font-weight: 600;
+  color: #b79cff; background: rgb(183 156 255 / 0.12);
+}
+
+/* Cartão de confirmação */
+.cv-cartao[data-c-chatbot-vendas] {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 0.65em; align-items: center;
+  max-width: 88%; padding: 0.7em 0.85em; border-radius: 1.1em; border-bottom-left-radius: 0.3em;
+  background: linear-gradient(150deg, #33285a, #241c3f); box-shadow: inset 0 0 0 1px rgb(63 191 127 / 0.45);
+  transform-origin: left bottom; transition: scale 0.5s var(--ease), translate 0.5s var(--ease);
+}
+.cv-cartao[data-c-chatbot-vendas] svg { grid-row: span 2; width: 2.3em; color: #3fbf7f; }
+.cv-cartao[data-c-chatbot-vendas] strong { font-weight: 700; color: #3fbf7f; }
+.cv-cartao[data-c-chatbot-vendas] span { font-size: 0.88em; opacity: 0.85; }
+
+/* "Digitando": os quatro pontos do símbolo em losango, acendendo na ordem da marca */
+.cv-digitando[data-c-chatbot-vendas] { grid-template-rows: 0fr; opacity: 0; }
+.cv-digitando.cv-ativo[data-c-chatbot-vendas] { grid-template-rows: 1fr; opacity: 1; }
+.cv-digitando[data-c-chatbot-vendas] .cv-balao[data-c-chatbot-vendas] {
+  display: grid; grid-template-columns: repeat(3, 0.42em); grid-template-rows: repeat(3, 0.42em);
+  gap: 0.05em; padding: 0.6em 0.9em;
+}
+.cv-digitando[data-c-chatbot-vendas] i { border-radius: 50%; animation: cv-ponto 1.2s ease-in-out infinite; }
+.cv-digitando[data-c-chatbot-vendas] i:nth-child(1) { grid-area: 1 / 2; background: #8a5cff; }
+.cv-digitando[data-c-chatbot-vendas] i:nth-child(2) { grid-area: 2 / 3; background: #ff8a3d; animation-delay: 0.3s; }
+.cv-digitando[data-c-chatbot-vendas] i:nth-child(3) { grid-area: 3 / 2; background: #3fbf7f; animation-delay: 0.6s; }
+.cv-digitando[data-c-chatbot-vendas] i:nth-child(4) { grid-area: 2 / 1; background: #b79cff; animation-delay: 0.9s; }
+@keyframes cv-ponto { 0%, 60%, 100% { opacity: 0.3; scale: 0.7; } 25% { opacity: 1; scale: 1.1; } }
+
+.cv-campo[data-c-chatbot-vendas] {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 0.2em 0.8em 1.3em; padding: 0.6em 0.6em 0.6em 1em; border-radius: 1.1em;
+  background: rgb(244 240 232 / 0.07); color: rgb(244 240 232 / 0.45); font-size: 0.9em;
+}
+.cv-campo[data-c-chatbot-vendas] svg { width: 1.9em; padding: 0.35em; border-radius: 0.6em; background: #6d3df2; color: #fff; }
+
+/* Notas em volta do celular, nas posições das cores do símbolo */
+.cv-nota[data-c-chatbot-vendas] {
+  position: absolute; z-index: 3; width: 31cqi; display: grid; gap: 0.2em;
+  padding: 0.85em 1em; border-radius: var(--raio); font-size: clamp(0.72rem, 2.3cqi, 0.95rem); line-height: 1.3;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--cor) 24%, var(--superficie)), var(--superficie) 70%);
+  border: 1px solid color-mix(in srgb, var(--cor) 55%, transparent);
+  box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.55), 0 0 30px -10px color-mix(in srgb, var(--cor) 60%, transparent);
+  transition: opacity 0.6s var(--ease-suave), scale 0.7s var(--ease), translate 0.7s var(--ease), filter 0.6s var(--ease-suave);
+}
+.cv-nota[data-c-chatbot-vendas] strong { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: 1.15em; letter-spacing: -0.01em; color: var(--texto); }
+.cv-nota[data-c-chatbot-vendas] span { color: var(--texto-suave); }
+.cv-nota[data-nota='responde'][data-c-chatbot-vendas] { left: 0; top: calc(var(--topo) + 16cqi); rotate: -3deg; }
+.cv-nota[data-nota='qualifica'][data-c-chatbot-vendas] { right: 0; top: calc(var(--topo) + 33cqi); rotate: 2.5deg; }
+.cv-nota[data-nota='agenda'][data-c-chatbot-vendas] { right: 2cqi; top: calc(var(--topo) + 80cqi); rotate: -2deg; }
+.cv-nota[data-nota='equipe'][data-c-chatbot-vendas] { left: 0; top: calc(var(--topo) + 60cqi); rotate: 2deg; }
+
+/* Animando (js/chatbot-vendas.js): mensagens escondidas até chegar a vez, notas e nós apagados até acender */
+.cv-animando[data-c-chatbot-vendas] .cv-msg.cv-oculta[data-c-chatbot-vendas] { grid-template-rows: 0fr; opacity: 0; }
+.cv-animando[data-c-chatbot-vendas] .cv-msg.cv-oculta[data-c-chatbot-vendas] :is(.cv-balao, .cv-cartao) { scale: 0.85; translate: 0 0.6em; }
+.cv-animando[data-c-chatbot-vendas] .cv-nota[data-c-chatbot-vendas]:not(.cv-acesa) { opacity: 0.35; scale: 0.92; translate: 0 8px; filter: saturate(0); }
+.cv-animando[data-c-chatbot-vendas] .cv-no[data-c-chatbot-vendas]:not(.cv-acesa) { fill: rgb(var(--tinta-rgb) / 0.25); scale: 0.7; }
+.cv-animando.cv-sem-transicao[data-c-chatbot-vendas] * { transition: none !important; }
+
+@media (max-width: 900px) {
+  .cv-grade[data-c-chatbot-vendas] { grid-template-columns: 1fr; }
+  .cv-arte[data-c-chatbot-vendas] { max-width: 560px; }
+}
+/* Celular estreito: o aparelho ocupa mais a largura e as notas descem para baixo dele, duas por linha */
+@media (max-width: 560px) {
+  .cv-palco[data-c-chatbot-vendas] { --cel: 70cqi; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .cv-celular[data-c-chatbot-vendas] { grid-column: 1 / -1; margin-bottom: 1.5rem; }
+  .cv-nota[data-c-chatbot-vendas] { position: relative; inset: auto !important; width: auto; rotate: none !important; font-size: 0.78rem; }
+  .cv-aneis[data-c-chatbot-vendas] { width: 100cqi; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-giro[data-c-chatbot-vendas], .cv-olho[data-c-chatbot-vendas], .cv-antena[data-c-chatbot-vendas],
+  .cv-digitando[data-c-chatbot-vendas] i { animation: none; }
+}

@@ -1,0 +1,30 @@
+/* pagina-privacidade: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-privacidade.
+   Texto longo de leitura: coluna estreita à direita e, ao lado, a data da versão e o botão das preferências de cookies. */
+
+.politica[data-c-pagina-privacidade] { padding-top: clamp(1rem, 3vw, 2.5rem); }
+.politica-grade[data-c-pagina-privacidade] {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start;
+}
+.politica-lado[data-c-pagina-privacidade] { position: sticky; top: 7.5rem; display: grid; gap: 1.25rem; justify-items: start; font-size: 0.95rem; }
+
+.politica-texto[data-c-pagina-privacidade] { max-width: 68ch; }
+.politica-texto[data-c-pagina-privacidade] h2[data-c-pagina-privacidade] { font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.politica-texto[data-c-pagina-privacidade] h2[data-c-pagina-privacidade]:first-child { margin-top: 0; }
+.politica-texto[data-c-pagina-privacidade] p[data-c-pagina-privacidade] { margin-top: 1rem; font-size: 1.05rem; line-height: 1.7; color: rgb(var(--tinta-rgb) / 0.8); }
+.politica-texto[data-c-pagina-privacidade] a[data-c-pagina-privacidade] {
+  color: var(--texto); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--destaque);
+}
+
+.politica-lista[data-c-pagina-privacidade] { margin: 1.4rem 0 0; border-top: 1px solid var(--linha); }
+.politica-lista[data-c-pagina-privacidade] > div[data-c-pagina-privacidade] {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: 0.4rem 1.5rem;
+  padding-block: 1rem; border-bottom: 1px solid var(--linha);
+}
+.politica-lista[data-c-pagina-privacidade] dt[data-c-pagina-privacidade] { font-weight: 700; }
+.politica-lista[data-c-pagina-privacidade] dd[data-c-pagina-privacidade] { margin: 0; line-height: 1.6; color: var(--texto-suave); }
+
+@media (max-width: 900px) {
+  .politica-grade[data-c-pagina-privacidade] { grid-template-columns: 1fr; }
+  .politica-lado[data-c-pagina-privacidade] { position: static; }
+  .politica-lista[data-c-pagina-privacidade] > div[data-c-pagina-privacidade] { grid-template-columns: 1fr; }
+}

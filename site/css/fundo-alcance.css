@@ -1,0 +1,11 @@
+/* fundo-alcance: estilos desta parte do site. Valem só para os elementos com o atributo data-c-fundo-alcance.
+   Fundo das seções de conteúdo: ondas de alcance saindo dos quatro pontos do símbolo, público que acende
+   quando a onda passa e liga os alcançados entre si (desenhado por js/alcance.js num canvas).
+   Use como primeiro filho de uma seção com a classe "com-alcance". Sem JS, a seção fica com o fundo liso. */
+
+.alcance[data-c-fundo-alcance] {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 50%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 50%, #000 45%, transparent 100%);
+}
+.alcance[data-c-fundo-alcance] canvas[data-c-fundo-alcance] { display: block; width: 100%; height: 100%; }

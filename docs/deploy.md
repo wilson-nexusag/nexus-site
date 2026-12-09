@@ -24,7 +24,9 @@ Repositório: [preencher]. Branch principal: `main`.
 - Variável de ambiente: `NODE_VERSION` = `22` (ou superior)
 
 ## Formulário
-O destino está vazio de propósito. Enquanto estiver vazio, o envio mostra "Formulário em configuração". O formulário aparece em três páginas: `site/index.html`, `site/servicos/index.html` e `site/contato/index.html`. Quando o backend existir, em cada uma delas, na tag `<form class="formulario" ...>`, coloque a URL em `data-endpoint="..."` e acrescente `action="..."` com a mesma URL. O script envia um `POST` com `FormData` (campos `nome`, `whatsapp`, `empresa`, `servicos`).
+O formulário envia para o Formspree: `https://formspree.io/f/xrpkbwpp` (os envios aparecem no painel do Formspree). Ele aparece em duas páginas: `site/index.html` e `site/contato/index.html`. Em cada uma, a URL está em `data-endpoint` e em `action` da tag `<form class="formulario" ...>` (para trocar, mude nas 4 posições).
+
+Com JS, o script (`site/js/motion.js`) envia um `POST` em JSON com os campos `nome`, `whatsapp`, `empresa_projeto` e `servicos` (os serviços marcados numa linha só, separados por vírgula). Todos os campos são obrigatórios: nome, WhatsApp completo (DDD e número, 10 ou 11 dígitos), empresa ou projeto e pelo menos um serviço. Se faltar algo, o envio é bloqueado: cada campo com problema fica destacado, ganha uma mensagem logo abaixo e treme de leve; abaixo do botão aparece "Não foi possível enviar. Preencha todos os campos destacados." e o cursor vai para o primeiro campo a corrigir. As mensagens somem conforme a pessoa corrige. Sem JS, vale o `required` do HTML (o navegador não exige serviço marcado nesse caso). Durante o envio mostra "Enviando…" e trava o botão. No erro, mostra a mensagem abaixo do botão e os dados continuam preenchidos. No sucesso, roda a animação de envio concluído: os campos saem um a um, o formulário encolhe e o símbolo da Nexus se monta com duas ondas saindo dele, seguido da mensagem e do botão "Enviar outra solicitação", que traz o formulário de volta. O painel é o bloco `[data-sucesso]` dentro do `<form>` (copiado nas duas páginas) e o estilo fica no fim de `site/css/formulario.css`. Com "reduzir movimento" ligado no sistema, o painel aparece sem animação. Sem JS, o `action` faz o POST normal e o Formspree mostra a própria página de confirmação. Se `data-endpoint` ficar vazio, o envio mostra "Formulário em configuração".
 
 ## Onde editar cada coisa
 Os textos ficam direto no HTML das páginas. Alguns blocos se repetem em várias páginas: ao mudar um deles, mude em todas as cópias (a busca do editor em `site/` acha todas).
@@ -34,7 +36,7 @@ Os textos ficam direto no HTML das páginas. Alguns blocos se repetem em várias
 | Texto de uma página | O `index.html` da pasta dela em `site/` (Início: `site/index.html`) |
 | Menu, botão "Diagnóstico gratuito" | Cabeçalho (`<header class="cabecalho"`), copiado nas 6 páginas |
 | Contatos, lista de serviços e links do rodapé | Rodapé (`<footer class="rodape"`), copiado nas 6 páginas |
-| Serviços | Lista da Início, página Serviços, rodapé e opções do formulário |
+| Serviços | Lista da Início, espiral da página Serviços (criativos, sites e identidade visual), rodapé e opções do formulário |
 | Opções do formulário | Nas 3 páginas com formulário |
 | FAQ | `site/servicos/index.html` |
 | Marcas de identidade visual | `site/projetos/index.html` (cada marca é um `<article>`; imagens em `site/identidade/`) |
@@ -42,3 +44,4 @@ Os textos ficam direto no HTML das páginas. Alguns blocos se repetem em várias
 | Estilo de uma parte | `site/css/<parte>.css` (ex.: `faq.css`, `rodape.css`) |
 | Animações e comportamento | `site/js/` (a entrada é `motion.js`) |
 | Domínio final | `<link rel="canonical">` no `<head>` de cada página |
+| Chat da Nexus (textos, respostas, número do WhatsApp) | `site/js/chatbot.js`: listas `SERVICOS` e `DUVIDAS`, passos em `PASSOS` e o número em `WHATSAPP` (o mesmo do rodapé: ao trocar um, troque o outro). As respostas de dúvidas repetem o FAQ de `site/servicos/index.html` |

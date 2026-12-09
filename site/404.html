@@ -7,7 +7,7 @@
     <meta name="description" content="Agência digital que conecta identidade, sites, tráfego e conteúdo para marcas que querem crescer com consistência.">
     <link rel="canonical" href="https://nexusag.com.br/404/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#120d26">
+    <meta name="theme-color" content="#181817">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Página não encontrada | Nexus">
     <meta property="og:description" content="Agência digital que conecta identidade, sites, tráfego e conteúdo para marcas que querem crescer com consistência.">
@@ -20,10 +20,24 @@
         try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
         if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
         d.dataset.tema = t;
+        // Troca de página (site/js/transicao.js): se viemos de um link do site, a tela já nasce fechada com o nome da página
+        try {
+          var s = JSON.parse(sessionStorage.getItem('nexus-transicao') || 'null');
+          if (s && Date.now() - s.t < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('transicao-entrando');
+            d.dataset.transicaoRotulo = s.rotulo;
+          }
+        } catch (e) {}
         if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
       })();
     </script>
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/transicao.css">
+    <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <script src="/js/carregando.js"></script>
+    <link rel="stylesheet" href="/css/chatbot.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
     <link rel="stylesheet" href="/css/rodape.css">
     <link rel="stylesheet" href="/css/fundo-luz.css">
@@ -84,28 +98,71 @@
 </header>
     <main id="conteudo">
       
-  <section class="topo" data-c-topo-pagina>
+  <section class="topo erro" data-c-topo-pagina data-c-pagina-404>
   <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
   <canvas data-luz="topo" data-c-fundo-luz></canvas>
 </div>
-  
-  <div class="container" data-c-topo-pagina>
-    <p class="apoio" data-revelar data-c-topo-pagina>Erro 404</p>
-    <h1 data-palavras="true" style="--atraso:150ms" aria-label="Essa conexão se perdeu." class="palavras titulo-xl">
-      <span class="p" aria-hidden="true"><span style="--i:0">Essa</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:1">conexão</span></span> 
-    
-      <span class="p" aria-hidden="true"><span class="destaque" style="--i:2">se</span></span> 
-    
-      <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">perdeu.</span></span> 
-    </h1>
-    <p class="texto" data-revelar style="--atraso:450ms" data-c-topo-pagina>A página que você procura não existe ou mudou de endereço.</p>
-    
-    <a href="/" class="botao botao-primario voltar" data-c-pagina-404>Voltar para o início <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+  <div class="container erro-grade" data-c-topo-pagina data-c-pagina-404>
+    <div class="erro-texto" data-c-pagina-404>
+      <p class="apoio" data-revelar data-c-topo-pagina>Erro 404</p>
+      <h1 data-palavras="true" style="--atraso:150ms" aria-label="Essa conexão se perdeu." class="palavras titulo-xl">
+        <span class="p" aria-hidden="true"><span style="--i:0">Essa</span></span>
+        <span class="p" aria-hidden="true"><span style="--i:1">conexão</span></span>
+        <span class="p" aria-hidden="true"><span class="destaque" style="--i:2">se</span></span>
+        <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">perdeu.</span></span>
+      </h1>
+      <p class="texto" data-revelar style="--atraso:450ms" data-c-topo-pagina>A página que você procura não existe ou mudou de endereço. O resto do site continua ligado: escolha um caminho e siga em frente.</p>
+
+      <div class="acoes" data-revelar style="--atraso:600ms" data-c-pagina-404>
+        <a href="/" class="botao botao-primario" data-c-pagina-404>Voltar para o início <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></a>
-  
+        <a href="/contato" class="botao botao-contorno" data-c-pagina-404>Falar com a Nexus</a>
+      </div>
+
+      <nav class="caminhos" aria-label="Páginas do site" data-revelar style="--atraso:750ms" data-c-pagina-404>
+        <p class="suave" data-c-pagina-404>Ou vá direto para</p>
+        <ul data-c-pagina-404>
+          <li data-c-pagina-404><a href="/sobre" class="link-seta" data-c-pagina-404>Sobre nós</a></li>
+          <li data-c-pagina-404><a href="/servicos" class="link-seta" data-c-pagina-404>Serviços</a></li>
+          <li data-c-pagina-404><a href="/projetos" class="link-seta" data-c-pagina-404>Projetos</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <figure class="solto" data-religar data-revelar style="--atraso:300ms" data-c-pagina-404>
+      <svg viewBox="-135 -125 270 250" role="group" aria-labelledby="solto-titulo" data-c-pagina-404>
+        <title id="solto-titulo">Símbolo da Nexus com o ponto laranja solto, longe do seu lugar</title>
+        <mask id="solto-furo" maskUnits="userSpaceOnUse" x="-135" y="-125" width="270" height="250" data-c-pagina-404>
+          <rect x="-135" y="-125" width="270" height="250" fill="#fff" data-c-pagina-404></rect>
+          <circle r="7" fill="#000" data-c-pagina-404></circle>
+        </mask>
+        <g class="aneis" data-c-pagina-404>
+          <circle r="60" data-c-pagina-404></circle>
+          <circle r="90" data-c-pagina-404></circle>
+          <circle class="onda" r="60" data-c-pagina-404></circle>
+        </g>
+        <path class="ligacoes" d="M-43.8 -43.8L0 -84M43.8 -43.8L0 -84M43.8 43.8L0 72M-43.8 43.8L0 72M-43.8 43.8L-46 0M-43.8 -43.8L-46 0" data-c-pagina-404></path>
+        <path class="fios" d="M43.8 -43.8L112 56M43.8 43.8L112 56" data-c-pagina-404></path>
+        <g mask="url(#solto-furo)" data-c-pagina-404>
+          <path class="x" d="M-43.8 -43.8C-3.07 -3.07 3.07 -3.07 43.8 -43.8C3.07 -3.07 3.07 3.07 43.8 43.8C3.07 3.07 -3.07 3.07 -43.8 43.8C-3.07 3.07 -3.07 -3.07 -43.8 -43.8Z" data-c-pagina-404></path>
+        </g>
+        <g class="nos" data-c-pagina-404>
+          <circle cx="-43.8" cy="-43.8" r="6" data-c-pagina-404></circle><circle cx="43.8" cy="-43.8" r="6" data-c-pagina-404></circle><circle cx="43.8" cy="43.8" r="6" data-c-pagina-404></circle><circle cx="-43.8" cy="43.8" r="6" data-c-pagina-404></circle>
+        </g>
+        <circle class="vaga" cx="62" cy="0" r="12" data-c-pagina-404></circle>
+        <circle class="ponto" cx="0" cy="-84" r="12" style="--cor:var(--ponto-topo)" data-c-pagina-404></circle>
+        <circle class="ponto" cx="0" cy="72" r="12" style="--cor:var(--ponto-base)" data-c-pagina-404></circle>
+        <circle class="ponto" cx="-46" cy="0" r="12" style="--cor:var(--ponto-esq)" data-c-pagina-404></circle>
+        <g class="ponto-solto" transform="translate(112 56)" style="--cor:var(--laranja)" data-c-pagina-404>
+          <circle class="aura" r="24" data-c-pagina-404></circle>
+          <circle class="nucleo" r="12" data-c-pagina-404></circle>
+          <circle class="alvo" r="26" data-c-pagina-404></circle>
+        </g>
+      </svg>
+      <figcaption class="dica" aria-live="polite" data-c-pagina-404>Arraste o ponto laranja de volta para o lugar.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -119,28 +176,29 @@
         <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></a>
+        <div class="redes" data-c-rodape><a class="rede" data-rede="instagram" href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" aria-label="Instagram da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.9"></circle><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor" stroke="none"></circle></svg></a><a class="rede" data-rede="linkedin" href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" aria-label="LinkedIn da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"></rect><path d="M8 10.5v6M8 7.6v.1M11.6 16.5v-6M11.6 13.2c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.4"></path></svg></a><a class="rede" data-rede="whatsapp" href="https://wa.me/556192985392" target="_blank" rel="noopener" aria-label="WhatsApp da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z"></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z"></path></svg></a><a class="rede" data-rede="email" href="mailto:contato@nexusag.co" aria-label="E-mail da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3" y="5.5" width="18" height="13" rx="3"></rect><path d="m4 7.5 8 6 8-6"></path></svg></a></div>
       </div>
       <nav aria-label="Rodapé" data-c-rodape>
         <p class="rotulo" data-c-rodape>Navegação</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape>Início</a></li><li data-c-rodape><a href="/sobre" data-c-rodape>Sobre nós</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Serviços</a></li><li data-c-rodape><a href="/projetos" data-c-rodape>Projetos</a></li><li data-c-rodape><a href="/contato" data-c-rodape>Contato</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape><span class="rolar" data-texto="Início" data-c-rodape><span data-c-rodape>Início</span></span></a></li><li data-c-rodape><a href="/sobre" data-c-rodape><span class="rolar" data-texto="Sobre nós" data-c-rodape><span data-c-rodape>Sobre nós</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Serviços" data-c-rodape><span data-c-rodape>Serviços</span></span></a></li><li data-c-rodape><a href="/projetos" data-c-rodape><span class="rolar" data-texto="Projetos" data-c-rodape><span data-c-rodape>Projetos</span></span></a></li><li data-c-rodape><a href="/contato" data-c-rodape><span class="rolar" data-texto="Contato" data-c-rodape><span data-c-rodape>Contato</span></span></a></li></ul>
       </nav>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Serviços</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape>Tráfego pago</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Identidade visual</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criação de sites</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criativos</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Gestão de redes sociais</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Marketing digital</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Softwares e chatbots</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Tráfego pago" data-c-rodape><span data-c-rodape>Tráfego pago</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Identidade visual" data-c-rodape><span data-c-rodape>Identidade visual</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criação de sites" data-c-rodape><span data-c-rodape>Criação de sites</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criativos" data-c-rodape><span data-c-rodape>Criativos</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Gestão de redes sociais" data-c-rodape><span data-c-rodape>Gestão de redes sociais</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Marketing digital" data-c-rodape><span data-c-rodape>Marketing digital</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Softwares e chatbots" data-c-rodape><span data-c-rodape>Softwares e chatbots</span></span></a></li></ul>
       </div>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Contato</p>
-        <ul data-c-rodape>
-          <li data-c-rodape>WhatsApp: [preencher]</li>
-          <li data-c-rodape>E-mail: [preencher]</li>
-          <li data-c-rodape>Instagram: [preencher]</li>
-        </ul>
+        <ul data-c-rodape><li data-c-rodape><a href="https://wa.me/556192985392" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="+55 61 9298-5392" data-c-rodape><span data-c-rodape>+55 61 9298-5392</span></span></a></li><li data-c-rodape><a href="mailto:contato@nexusag.co" data-c-rodape><span class="rolar" data-texto="contato@nexusag.co" data-c-rodape><span data-c-rodape>contato@nexusag.co</span></span></a></li><li data-c-rodape><a href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="@nexusag_co" data-c-rodape><span data-c-rodape>@nexusag_co</span></span></a></li><li data-c-rodape><a href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="LinkedIn" data-c-rodape><span data-c-rodape>LinkedIn</span></span></a></li></ul>
       </div>
     </div>
 
     <div class="base suave" data-c-rodape>
       <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
-      <a href="#topo" data-c-rodape>Voltar ao topo</a>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
     </div>
   </div>
 

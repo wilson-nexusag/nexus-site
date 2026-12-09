@@ -7,6 +7,8 @@
 // Posições de repouso, tiradas do logo oficial (viewBox -100 a 100)
 // X estático (o mesmo desenho do logo), usado antes do JS assumir
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Chamado pelo motion.js
+export function iniciarSimboloVivo() {
 document.querySelectorAll("[data-simbolo-vivo]").forEach((raiz) => {
   const svg = raiz.querySelector("svg");
   const restNos = JSON.parse(raiz.dataset.nos);
@@ -246,3 +248,4 @@ document.querySelectorAll("[data-simbolo-vivo]").forEach((raiz) => {
   }).observe(svg);
   desenhar();
 });
+}

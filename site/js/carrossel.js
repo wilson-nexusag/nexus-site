@@ -16,8 +16,13 @@ export function iniciarCarrosselCriativos(lenis, reduzido, podeHover) {
     let larguraJanela = 0;
     let pos = [];
     let raio = 600;
+    let inicioCurvaFrac = .4;
+    // No celular o ponto em que os quadros se acumulam (fim do arco) caía dentro da tela e a troca
+    // aparecia; ali a curva começa 20% mais à direita para essa pilha ficar fora da vista.
+    const celular = matchMedia("(max-width: 900px)");
     const medir = () => {
       larguraJanela = janela.clientWidth;
+      inicioCurvaFrac = celular.matches ? .6 : .4;
       // curva e câmera proporcionais à largura, para o efeito ser o mesmo em qualquer tela
       raio = larguraJanela * .38;
       janela.style.perspective = `${Math.round(larguraJanela * .52)}px`;
@@ -51,7 +56,7 @@ export function iniciarCarrosselCriativos(lenis, reduzido, podeHover) {
       const x = larguraCopia + deslocamento;
       trilho.style.transform = `translate3d(${-x}px,0,0)`;
       const meio = larguraJanela / 2;
-      const inicioCurva = meio - larguraJanela * .1;
+      const inicioCurva = larguraJanela * inicioCurvaFrac;
       for (let k = 0; k < itens.length; k++) {
         const cx = pos[k].centro - x;
         const n = (cx - meio) / meio;

@@ -2,7 +2,7 @@
    Capa da Início: o logotipo nexusag em tamanho de tela com um anel 3D de modelos de site em volta.
    Três camadas: metade de trás do anel (cinza), logotipo, metade da frente (colorida).
    O anel é montado e girado por js/anel.js. Sem JS, aparece só o logotipo.
-   Arranjo novo do logotipo: símbolo à esquerda e "nexusag" inteiro, com o "x" desenhado como letra.
+   Logotipo só com o "nexusag" (sem o símbolo): claro no tema escuro, escuro no tema claro.
    As letras vêm de brand/logo/logotipo-colorido-claro.svg, separadas para subirem uma a uma. */
 
 .anel[data-c-anel-modelos] { --centro: 46%; position: absolute; inset: 0; z-index: 0; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -26,6 +26,19 @@
 .anel[data-c-anel-modelos] .fatia.acesa { opacity: 1; }
 .frente[data-c-anel-modelos] .fatia { cursor: pointer; }
 .frente[data-c-anel-modelos] .fatia.apagada { filter: grayscale(1) brightness(0.45); }
+
+/* Metade da frente translúcida, como vidro: o logotipo aparece por trás dos modelos.
+   A opacidade vai na camada inteira (uma conta só, sem riscos entre as fatias);
+   backdrop-filter nas fatias travava o giro. Com um modelo sob o cursor, a camada fica opaca. */
+.frente[data-c-anel-modelos] { opacity: 0.58; transition: opacity 0.5s; will-change: opacity; }
+.frente[data-c-anel-modelos]:has(.sob) { opacity: 1; }
+.frente[data-c-anel-modelos] .fatia { box-shadow: inset 0 1px rgb(255 255 255 / 0.5), inset 0 -1px rgb(255 255 255 / 0.25); }
+/* Reflexo de luz que corre do "n" ao "g" a cada 5s */
+.brilho[data-c-anel-modelos] { transform: translateX(60px); animation: reflexo 5s cubic-bezier(0.45, 0, 0.3, 1) 2.2s infinite; }
+@keyframes reflexo {
+  0% { transform: translateX(60px); }
+  28%, 100% { transform: translateX(840px); }
+}
 .anel[data-c-anel-modelos] .fatia img { position: absolute; top: 0; max-width: none; object-fit: cover; object-position: top; pointer-events: none; transition: transform 0.6s var(--ease); }
 .anel[data-c-anel-modelos] .fatia.sob img { transform: scale(1.08); }
 .anel[data-c-anel-modelos].arrastando, .anel[data-c-anel-modelos].arrastando .fatia { cursor: grabbing; }
@@ -33,5 +46,6 @@
 @media (max-width: 700px) { .anel[data-c-anel-modelos] { --centro: 43%; } }
 @media (prefers-reduced-motion: reduce) {
   .letra[data-c-anel-modelos] { animation: none; }
+  .brilho[data-c-anel-modelos] { animation: none; }
   .anel[data-c-anel-modelos] .fatia, .anel[data-c-anel-modelos] .fatia img { transition: none; }
 }

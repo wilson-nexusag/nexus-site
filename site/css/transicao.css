@@ -1,0 +1,90 @@
+/* transicao: troca de página "Maré" (site/js/transicao.js). Valem só para os elementos com o atributo data-c-transicao.
+   Uma cortina da cor do fundo sobe com a borda em curva suave, que se achata ao cobrir a tela, enquanto o conteúdo
+   desliza um pouco para cima. Com a tela coberta, o nome da página de destino sobe no meio. Na página nova a
+   cortina continua subindo, com a curva na borda de trás, e o conteúdo novo sobe até o lugar. */
+
+.transicao[data-c-transicao] { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+.transicao.ativa[data-c-transicao] { pointer-events: auto; cursor: progress; }
+
+.cortina[data-c-transicao] { position: absolute; top: 0; left: 0; right: 0; will-change: transform; }
+.miolo[data-c-transicao] { height: 100vh; height: 100lvh; background: var(--fundo); }
+/* as curvas são mais largas que a tela, para o arco ficar aberto e calmo */
+.curva[data-c-transicao] {
+  position: relative; left: -25vw; width: 150vw; height: var(--curva, 20vh);
+  background: var(--fundo); will-change: transform;
+}
+.curva.frente[data-c-transicao] { border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: 50% 100%; margin-bottom: -1px; }
+.curva.atras[data-c-transicao] { border-radius: 0 0 50% 50% / 0 0 100% 100%; transform-origin: 50% 0; margin-top: -1px; }
+/* sombra macia na borda curva: a cortina tem a cor do fundo, então é a sombra que desenha o movimento */
+.transicao[data-c-transicao] { --sombra: rgb(0 0 0 / 0.42); }
+[data-tema='claro'] .transicao[data-c-transicao] { --sombra: rgb(30 18 64 / 0.16); }
+.curva.frente[data-c-transicao] { box-shadow: 0 -36px 90px -18px var(--sombra); }
+.curva.atras[data-c-transicao] { box-shadow: 0 36px 90px -18px var(--sombra); }
+
+/* Fio de cor na borda curva: as cores do símbolo na ordem dele, da esquerda para a direita
+   (lilás, roxo, laranja, verde). É a borda da própria curva, então afina sozinho nas pontas. */
+.curva[data-c-transicao] {
+  --fio: linear-gradient(90deg, transparent 12%, var(--ponto-esq) 30%, var(--roxo) 45%, var(--laranja) 62%, var(--ponto-base) 78%, transparent 92%);
+  background: linear-gradient(var(--fundo), var(--fundo)) padding-box, var(--fio) border-box;
+  border: 0 solid transparent;
+}
+.curva.frente[data-c-transicao] { border-top-width: 2px; }
+.curva.atras[data-c-transicao] { border-bottom-width: 2px; }
+/* no papel o fio precisa de um pouco mais de corpo para aparecer */
+[data-tema='claro'] .curva.frente[data-c-transicao] { border-top-width: 4px; }
+[data-tema='claro'] .curva.atras[data-c-transicao] { border-bottom-width: 4px; }
+
+/* Quatro luzes fracas atrás do nome, nas posições do símbolo, enquanto a tela está coberta.
+   No escuro, as cores do símbolo de leve; no papel, as variações mais fortes (as do tema claro) com mais força,
+   porque cor clara sobre papel quase não aparece. */
+.transicao[data-c-transicao],
+html.transicao-entrando {
+  --luz-topo: 109 61 242; --luz-dir: 255 138 61; --luz-base: 63 191 127; --luz-esq: 183 156 255;
+  --forca: 0.14; --raio-luz: 1;
+}
+[data-tema='claro'] .transicao[data-c-transicao],
+html[data-tema='claro'].transicao-entrando {
+  --luz-topo: 109 61 242; --luz-dir: 255 138 61; --luz-base: 21 128 61; --luz-esq: 138 92 255;
+  --forca: 0.45; --raio-luz: 1.25;
+}
+.brilho[data-c-transicao],
+html.transicao-entrando::before {
+  --brilho:
+    radial-gradient(ellipse calc(38% * var(--raio-luz)) calc(30% * var(--raio-luz)) at 50% 0%, rgb(var(--luz-topo) / var(--forca)), transparent 70%),
+    radial-gradient(ellipse calc(30% * var(--raio-luz)) calc(40% * var(--raio-luz)) at 100% 50%, rgb(var(--luz-dir) / var(--forca)), transparent 70%),
+    radial-gradient(ellipse calc(38% * var(--raio-luz)) calc(30% * var(--raio-luz)) at 50% 100%, rgb(var(--luz-base) / var(--forca)), transparent 70%),
+    radial-gradient(ellipse calc(30% * var(--raio-luz)) calc(40% * var(--raio-luz)) at 0% 50%, rgb(var(--luz-esq) / var(--forca)), transparent 70%);
+}
+.brilho[data-c-transicao] { position: absolute; inset: 0; background: var(--brilho); opacity: 0; }
+
+/* O nome grande da página de destino, no meio da tela coberta */
+.transicao[data-c-transicao] .rotulo[data-c-transicao],
+html.transicao-entrando::after {
+  position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%;
+  margin: 0; padding-inline: var(--gutter); text-align: center;
+  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo);
+  font-size: clamp(2.6rem, 9vw, 8.5rem); line-height: 1; letter-spacing: -0.045em;
+  color: var(--texto); white-space: nowrap;
+  /* sem kerning nem ligaduras: o nome em letras separadas (JS) e o nome inteiro (CSS, na página nova antes do JS)
+     ficam com o mesmo espaçamento, e a troca de uma página para a outra não mexe nas letras */
+  font-kerning: none; font-variant-ligatures: none; font-feature-settings: 'kern' 0, 'liga' 0, 'calt' 0;
+}
+/* cada letra sobe de dentro de uma janela */
+.transicao[data-c-transicao] .rotulo[data-c-transicao] { overflow: hidden; padding-block: 0.12em; }
+.transicao[data-c-transicao] .letra[data-c-transicao] { display: inline-block; white-space: pre; will-change: transform; }
+
+/* Página nova, antes do JS: o <head> marca o <html> (sessionStorage "nexus-transicao") e a tela já nasce coberta,
+   com o nome no meio. O transicao.js troca isso pela cortina animada. Se o JS falhar, a tela some sozinha. */
+html.transicao-entrando::before {
+  content: ''; position: fixed; inset: 0; z-index: 9998; background: var(--brilho), var(--fundo);
+  animation: transicao-soltar 0.4s ease 2.5s forwards;
+}
+html.transicao-entrando::after {
+  content: attr(data-transicao-rotulo); position: fixed; z-index: 9999; padding-block: 0.12em;
+  animation: transicao-soltar 0.4s ease 2.5s forwards;
+}
+@keyframes transicao-soltar { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.transicao-entrando::before, html.transicao-entrando::after { display: none; }
+}

@@ -7,7 +7,7 @@
     <meta name="description" content="Conheça a Nexus, a agência que conecta estratégia, design e tecnologia.">
     <link rel="canonical" href="https://nexusag.com.br/sobre/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#120d26">
+    <meta name="theme-color" content="#181817">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sobre nós | Nexus">
     <meta property="og:description" content="Conheça a Nexus, a agência que conecta estratégia, design e tecnologia.">
@@ -20,17 +20,31 @@
         try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
         if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
         d.dataset.tema = t;
+        // Troca de página (site/js/transicao.js): se viemos de um link do site, a tela já nasce fechada com o nome da página
+        try {
+          var s = JSON.parse(sessionStorage.getItem('nexus-transicao') || 'null');
+          if (s && Date.now() - s.t < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('transicao-entrando');
+            d.dataset.transicaoRotulo = s.rotulo;
+          }
+        } catch (e) {}
         if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
       })();
     </script>
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/transicao.css">
+    <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <script src="/js/carregando.js"></script>
+    <link rel="stylesheet" href="/css/chatbot.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
     <link rel="stylesheet" href="/css/rodape.css">
     <link rel="stylesheet" href="/css/fundo-luz.css">
-    <link rel="stylesheet" href="/css/fundo-rede.css">
-    <link rel="stylesheet" href="/css/arte-projeto.css">
+    <link rel="stylesheet" href="/css/ceu-estrelado.css">
+    <link rel="stylesheet" href="/css/fundo-alcance.css">
     <link rel="stylesheet" href="/css/topo-pagina.css">
-    <link rel="stylesheet" href="/css/processo.css">
+    <link rel="stylesheet" href="/css/percurso.css">
     <link rel="stylesheet" href="/css/simbolo.css">
     <link rel="stylesheet" href="/css/pagina-sobre.css">
     <link rel="stylesheet" href="/css/chamada.css">
@@ -90,9 +104,17 @@
     <main id="conteudo">
       
   <section class="topo" data-c-topo-pagina>
-  <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
-  <canvas data-luz="topo" data-c-fundo-luz></canvas>
-</div>
+  <div class="ceu" aria-hidden="true" data-c-ceu-estrelado>
+    <div class="aurora" data-c-ceu-estrelado></div>
+    <div class="estrelas longe" data-c-ceu-estrelado></div>
+    <div class="estrelas meio" data-c-ceu-estrelado></div>
+    <div class="estrelas perto" data-c-ceu-estrelado></div>
+    <div class="estrelas cor-a" data-c-ceu-estrelado></div>
+    <div class="estrelas cor-b" data-c-ceu-estrelado></div>
+    <i class="cadente" style="--x:58%;--ciclo:13s;--atraso:2s" data-c-ceu-estrelado></i>
+    <i class="cadente" style="--x:24%;--ciclo:17s;--atraso:8s;--rastro:80px" data-c-ceu-estrelado></i>
+    <i class="cadente" style="--x:82%;--ciclo:21s;--atraso:14s;--rastro:140px" data-c-ceu-estrelado></i>
+  </div>
   
   <div class="container" data-c-topo-pagina>
     <p class="apoio" data-revelar data-c-topo-pagina>Sobre nós</p>
@@ -115,23 +137,25 @@
 </section>
 
   <section class="imagem-topo container" data-revelar data-c-pagina-sobre>
-    <div class="arte arte-identidade" style="--f:#6d3df2;--a:#b79cff;--b:#ff8a3d" data-c-arte-projeto>
-  <div class="comp" aria-hidden="true" data-c-arte-projeto>
-      
-      <div class="marca" data-c-arte-projeto>
-          <div class="mono" data-c-arte-projeto>N</div>
-          <div class="amostras" data-c-arte-projeto><i data-c-arte-projeto></i><i data-c-arte-projeto></i><i data-c-arte-projeto></i><i data-c-arte-projeto></i></div>
-        </div>
-      
-      
-      
+    <div class="video" data-video="oAzFiR77jYY" data-c-pagina-sobre>
+      <a class="video-capa" href="https://www.youtube.com/watch?v=oAzFiR77jYY" target="_blank" rel="noopener" aria-label="Assistir ao vídeo institucional da Nexus" data-c-pagina-sobre>
+        <picture data-c-pagina-sobre>
+          <source srcset="/sobre/video-capa.webp" type="image/webp" data-c-pagina-sobre>
+          <img class="video-quadro" src="/sobre/video-capa.jpg" alt="" width="1791" height="941" loading="lazy" decoding="async" data-c-pagina-sobre>
+        </picture>
+        <span class="video-acao" data-c-pagina-sobre>
+          <span class="video-play" aria-hidden="true" data-c-pagina-sobre>
+            <svg viewBox="0 0 24 24" width="24" height="24" data-c-pagina-sobre><path d="M8 5.6c0-.8.9-1.3 1.6-.9l9.2 5.6c.7.4.7 1.4 0 1.8l-9.2 5.6c-.7.4-1.6-.1-1.6-.9z" fill="currentColor" data-c-pagina-sobre/></svg>
+          </span>
+          <span class="video-rotulo" aria-hidden="true" data-c-pagina-sobre>Assistir ao vídeo</span>
+        </span>
+      </a>
     </div>
-</div>
-    <p class="legenda" data-c-pagina-sobre>Espaço reservado para foto da equipe</p>
+    <p class="legenda" data-c-pagina-sobre>Vídeo institucional da Nexus</p>
   </section>
 
   
-  <section class="secao" data-c-pagina-sobre>
+  <section class="secao" data-tom="verde" data-c-pagina-sobre>
     <div class="container historia" data-c-pagina-sobre>
       <h2 data-palavras="true" style="--atraso:0ms" aria-label="Começamos juntando o que estava separado." class="palavras titulo-md">
       <span class="p" aria-hidden="true"><span style="--i:0">Começamos</span></span> 
@@ -159,27 +183,23 @@
       </div>
     </div>
 
-    <div class="container numeros" data-c-pagina-sobre>
+    <div class="container numeros" data-grafico data-c-pagina-sobre>
       <div data-revelar style="--atraso:0ms" data-c-pagina-sobre>
-          <strong data-c-pagina-sobre>[00]</strong>
+          <strong data-c-pagina-sobre>+<span data-contar="200" data-c-pagina-sobre>200</span></strong>
           <span class="suave" data-c-pagina-sobre>projetos entregues</span>
         </div><div data-revelar style="--atraso:100ms" data-c-pagina-sobre>
-          <strong data-c-pagina-sobre>[00]</strong>
+          <strong data-c-pagina-sobre>+<span data-contar="200" data-c-pagina-sobre>200</span></strong>
           <span class="suave" data-c-pagina-sobre>clientes atendidos</span>
         </div><div data-revelar style="--atraso:200ms" data-c-pagina-sobre>
-          <strong data-c-pagina-sobre>[00]</strong>
+          <strong data-c-pagina-sobre><span data-contar="4" data-c-pagina-sobre>4</span></strong>
           <span class="suave" data-c-pagina-sobre>anos de experiência</span>
         </div>
     </div>
   </section>
 
   
-  <section class="secao secao-clara com-rede" data-c-pagina-sobre>
-    <div class="rede" aria-hidden="true" data-rede data-c-fundo-rede>
-  <div class="malha" data-c-fundo-rede></div>
-  <div class="malha acesa" data-c-fundo-rede></div>
-  <span class="sinal h" style="--pos:2;--cor:var(--laranja);--dur:11s;--atraso:-3s" data-c-fundo-rede></span><span class="sinal h" style="--pos:5;--cor:var(--roxo-medio);--dur:15s;--atraso:-9s" data-c-fundo-rede></span><span class="sinal h" style="--pos:8;--cor:var(--verde);--dur:13s;--atraso:-1s" data-c-fundo-rede></span><span class="sinal v" style="--pos:4;--cor:var(--lilas);--dur:12s;--atraso:-6s" data-c-fundo-rede></span><span class="sinal v" style="--pos:11;--cor:var(--laranja);--dur:16s;--atraso:-12s" data-c-fundo-rede></span><span class="sinal v" style="--pos:17;--cor:var(--verde);--dur:10s;--atraso:-4s" data-c-fundo-rede></span>
-</div>
+  <section class="secao secao-clara com-alcance" data-c-pagina-sobre>
+    <div class="alcance" aria-hidden="true" data-c-fundo-alcance><canvas data-alcance data-c-fundo-alcance></canvas></div>
     <div class="container mvv" data-c-pagina-sobre>
       <div class="mvv-topo" data-c-pagina-sobre>
         <h2 data-palavras="true" style="--atraso:0ms" aria-label="O que nos move." class="palavras titulo-lg">
@@ -232,7 +252,54 @@
   </section>
 
   
-  <section class="secao" data-c-pagina-sobre>
+  <section class="secao" aria-labelledby="titulo-socios" data-c-pagina-sobre>
+    <div class="container socios" data-c-pagina-sobre>
+      <div class="socios-texto" data-c-pagina-sobre>
+        <p class="apoio" data-revelar data-c-pagina-sobre>Quem conduz a Nexus</p>
+        <h2 id="titulo-socios" data-palavras="true" style="--atraso:0ms" aria-label="Dados e marketing na mesma mesa." class="palavras titulo-lg">
+      <span class="p" aria-hidden="true"><span style="--i:0">Dados</span></span>
+
+      <span class="p" aria-hidden="true"><span style="--i:1">e</span></span>
+
+      <span class="p" aria-hidden="true"><span style="--i:2">marketing</span></span>
+
+      <span class="p" aria-hidden="true"><span style="--i:3">na</span></span>
+
+      <span class="p" aria-hidden="true"><span style="--i:4">mesma</span></span>
+
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:5">mesa.</span></span>
+    </h2>
+        <p class="suave" data-revelar style="--atraso:150ms" data-c-pagina-sobre>
+          Wallace vem da engenharia de dados e Bianca, do marketing de performance. A Nexus nasce dessa soma: cada projeto passa pelas duas visões, do número que orienta a decisão à campanha que leva o cliente até você.
+        </p>
+      </div>
+
+      <figure class="socio" data-revelar style="--atraso:0ms" data-c-pagina-sobre>
+        <div class="socio-foto" data-c-pagina-sobre>
+          <img src="/sobre/wallace-neander.jpg" alt="Wallace Neander, CEO da Nexus" width="900" height="1200" loading="lazy" decoding="async" style="--foco:50% 22%" data-c-pagina-sobre>
+        </div>
+        <figcaption data-c-pagina-sobre>
+          <h3 data-c-pagina-sobre>Wallace Neander</h3>
+          <p class="suave" data-c-pagina-sobre>Engenheiro de Dados</p>
+          <p class="cargo" data-c-pagina-sobre>CEO</p>
+        </figcaption>
+      </figure>
+
+      <figure class="socio socio-desce" data-revelar style="--atraso:150ms" data-c-pagina-sobre>
+        <div class="socio-foto" data-c-pagina-sobre>
+          <img src="/sobre/bianca-lima.jpg" alt="Bianca Lima, CEO da Nexus" width="691" height="1131" loading="lazy" decoding="async" style="--foco:50% 28%" data-c-pagina-sobre>
+        </div>
+        <figcaption data-c-pagina-sobre>
+          <h3 data-c-pagina-sobre>Bianca Lima</h3>
+          <p class="suave" data-c-pagina-sobre>Especialista em Marketing de Performance</p>
+          <p class="cargo" data-c-pagina-sobre>CEO</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="secao" data-tom="laranja" data-c-pagina-sobre>
     <div class="container cabeca" data-c-pagina-sobre>
       <p class="apoio" data-revelar data-c-pagina-sobre>Como trabalhamos</p>
       <h2 data-palavras="true" style="--atraso:0ms" aria-label="Do diagnóstico ao resultado." class="palavras titulo-lg">
@@ -245,41 +312,135 @@
       <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">resultado.</span></span> 
     </h2>
     </div>
-    <div class="processo" data-arrastar tabindex="0" aria-label="Etapas do processo, role para os lados" data-c-processo>
-  <ol data-c-processo>
-    <li class="cartao" data-revelar style="--atraso:0ms" data-c-processo>
-        <p class="fase" data-c-processo>Diagnóstico</p>
-        <h3 data-c-processo>Entendemos o negócio, o público e onde a sua marca está hoje.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:110ms" data-c-processo>
-        <p class="fase" data-c-processo>Estratégia</p>
-        <h3 data-c-processo>Definimos objetivo, canais e o que vai ser feito primeiro.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:220ms" data-c-processo>
-        <p class="fase" data-c-processo>Criação</p>
-        <h3 data-c-processo>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:330ms" data-c-processo>
-        <p class="fase" data-c-processo>Lançamento</p>
-        <h3 data-c-processo>Colocamos tudo no ar com campanhas e medição configuradas.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:440ms" data-c-processo>
-        <p class="fase" data-c-processo>Otimização</p>
-        <h3 data-c-processo>Acompanhamos os números e ajustamos o que pode render mais.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i>
-        </div>
-      </li>
-  </ol>
-</div>
+    <div class="container percurso-palco" data-revelar data-c-percurso>
+      <ol class="percurso" data-percurso aria-label="Etapas do processo, do diagnóstico à otimização" data-c-percurso>
+        <li class="etapa" data-cor="roxo" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-diagnostico" aria-controls="pc-corpo-diagnostico" aria-expanded="true" data-c-percurso><span data-c-percurso>Diagnóstico</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-diagnostico" role="region" aria-labelledby="pc-aba-diagnostico" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Entendemos o negócio, o público e onde a sua marca está hoje.</p>
+              <svg class="arte arte-diagnostico" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <g class="rede">
+                  <path d="M160 81.67L186.95 101.25L176.65 132.92L143.35 132.92L133.05 101.25Z" pathLength="1" style="--d:0.1s"/>
+                  <path d="M160 53.33L213.9 92.49L193.31 155.85L126.69 155.85L106.1 92.49Z" pathLength="1" style="--d:0.3s"/>
+                  <path d="M160 25L240.84 83.74L209.96 178.77L110.04 178.77L79.16 83.74Z" pathLength="1" style="--d:0.5s"/>
+                </g>
+                <g class="eixos">
+                  <line x1="160" y1="110" x2="160" y2="25" pathLength="1"/><line x1="160" y1="110" x2="240.84" y2="83.74" pathLength="1"/>
+                  <line x1="160" y1="110" x2="209.96" y2="178.77" pathLength="1"/><line x1="160" y1="110" x2="110.04" y2="178.77" pathLength="1"/>
+                  <line x1="160" y1="110" x2="79.16" y2="83.74" pathLength="1"/>
+                </g>
+                <path class="area" d="M160 42L204.46 95.55L204.97 171.89L142.51 134.07L107.45 92.93Z"/>
+                <path class="contorno" d="M160 42L204.46 95.55L204.97 171.89L142.51 134.07L107.45 92.93Z" pathLength="1"/>
+                <g class="medidas">
+                  <circle cx="160" cy="42" r="4.5" style="--d:1.3s;--dx:0px;--dy:68px"/>
+                  <circle cx="204.46" cy="95.55" r="4.5" style="--d:1.6s;--dx:-44.46px;--dy:14.45px"/>
+                  <circle cx="204.97" cy="171.89" r="4.5" style="--d:1.9s;--dx:-44.97px;--dy:-61.89px"/>
+                  <circle cx="142.51" cy="134.07" r="4.5" style="--d:2.2s;--dx:17.49px;--dy:-24.07px"/>
+                  <circle cx="107.45" cy="92.93" r="4.5" style="--d:2.5s;--dx:52.55px;--dy:17.07px"/>
+                </g>
+                <circle class="aqui" cx="142.51" cy="134.07" r="11"/>
+                <circle class="aqui-pulso" cx="142.51" cy="134.07" r="11"/>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="laranja" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-estrategia" aria-controls="pc-corpo-estrategia" aria-expanded="true" data-c-percurso><span data-c-percurso>Estratégia</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-estrategia" role="region" aria-labelledby="pc-aba-estrategia" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Definimos objetivo, canais e o que vai ser feito primeiro.</p>
+              <svg class="arte arte-estrategia" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <path class="opcoes" d="M30 175L62 105L90 40L170 60L290 40M62 105L120 150L170 60M170 60L195 125M120 150L245 180L250 90M170 60L250 90M195 125L245 180"/>
+                <path class="rota" d="M30 175L120 150L195 125L250 90L290 40" pathLength="1"/>
+                <g class="pontos">
+                  <circle cx="62" cy="105" r="5"/><circle cx="90" cy="40" r="5"/><circle cx="170" cy="60" r="5"/><circle cx="245" cy="180" r="5"/>
+                  <circle class="escolhido" cx="30" cy="175" r="6" style="--d:0.8s"/><circle class="escolhido" cx="120" cy="150" r="6" style="--d:1.6s"/>
+                  <circle class="escolhido" cx="195" cy="125" r="6" style="--d:2.28s"/><circle class="escolhido" cx="250" cy="90" r="6" style="--d:2.84s"/>
+                  <circle class="escolhido" cx="290" cy="40" r="6" style="--d:3.4s"/>
+                </g>
+                <circle class="chegada" cx="290" cy="40" r="13"/>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="verde" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-criacao" aria-controls="pc-corpo-criacao" aria-expanded="true" data-c-percurso><span data-c-percurso>Criação</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-criacao" role="region" aria-labelledby="pc-aba-criacao" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</p>
+              <svg class="arte arte-criacao" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <g class="peca" style="--dx:-40px;--dy:30px;--r:-9deg;--d:0.2s">
+                  <rect class="moldura" x="20" y="24" width="170" height="112" rx="10"/><path class="moldura" d="M20 42H190"/>
+                  <rect class="tinta" x="34" y="56" width="80" height="36" rx="6"/>
+                  <rect class="neutro" x="34" y="102" width="120" height="6" rx="3"/><rect class="neutro" x="34" y="114" width="90" height="6" rx="3"/>
+                </g>
+                <g class="peca" style="--dx:50px;--dy:-24px;--r:12deg;--d:0.5s">
+                  <rect class="moldura" x="210" y="24" width="90" height="90" rx="10"/>
+                  <circle class="tinta" cx="255" cy="62" r="20"/><rect class="neutro" x="224" y="96" width="62" height="6" rx="3"/>
+                </g>
+                <g class="peca" style="--dx:30px;--dy:40px;--r:-20deg;--d:0.8s">
+                  <circle class="moldura" cx="250" cy="170" r="30"/><circle class="tinta" cx="250" cy="170" r="12"/>
+                </g>
+                <g class="peca" style="--dx:-30px;--dy:44px;--r:7deg;--d:1.1s">
+                  <rect class="tinta" x="20" y="158" width="150" height="10" rx="5"/>
+                  <rect class="neutro" x="20" y="176" width="170" height="6" rx="3"/><rect class="neutro" x="20" y="190" width="130" height="6" rx="3"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="lilas" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-lancamento" aria-controls="pc-corpo-lancamento" aria-expanded="true" data-c-percurso><span data-c-percurso>Lançamento</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-lancamento" role="region" aria-labelledby="pc-aba-lancamento" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Colocamos tudo no ar com campanhas e medição configuradas.</p>
+              <svg class="arte arte-lancamento" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <g class="ondas"><circle cx="160" cy="110" r="10"/><circle cx="160" cy="110" r="10" style="--d:1s"/><circle cx="160" cy="110" r="10" style="--d:2s"/></g>
+                <g class="publico">
+                  <circle cx="190" cy="140" r="4" style="--d:0.88s"/><circle cx="120" cy="130" r="4" style="--d:0.95s"/><circle cx="110" cy="90" r="4" style="--d:1.2s"/>
+                  <circle cx="230" cy="110" r="4" style="--d:1.64s"/><circle cx="150" cy="40" r="4" style="--d:1.66s"/><circle cx="220" cy="60" r="4" style="--d:1.86s"/>
+                  <circle cx="160" cy="190" r="4" style="--d:1.91s"/><circle cx="200" cy="180" r="4" style="--d:1.93s"/><circle cx="100" cy="170" r="4" style="--d:2.04s"/>
+                  <circle cx="70" cy="110" r="4" style="--d:2.18s"/><circle cx="270" cy="140" r="4" style="--d:2.84s"/><circle cx="60" cy="50" r="4" style="--d:2.91s"/>
+                  <circle cx="275" cy="75" r="4" style="--d:3s"/><circle cx="250" cy="30" r="4" style="--d:3s"/><circle cx="40" cy="130" r="4" style="--d:3.05s"/>
+                </g>
+                <circle class="origem-anel" cx="160" cy="110" r="15"/><circle class="origem" cx="160" cy="110" r="7"/>
+              </svg>
+            </div>
+          </div>
+        </li>
+        <li class="etapa" data-cor="ciclo" data-c-percurso>
+          <span class="no" aria-hidden="true" data-c-percurso></span>
+          <h3 class="etapa-nome" data-c-percurso><button type="button" class="etapa-aba" id="pc-aba-otimizacao" aria-controls="pc-corpo-otimizacao" aria-expanded="true" data-c-percurso><span data-c-percurso>Otimização</span></button></h3>
+          <div class="etapa-corpo" id="pc-corpo-otimizacao" role="region" aria-labelledby="pc-aba-otimizacao" data-c-percurso>
+            <div class="etapa-dentro" data-c-percurso>
+              <p class="etapa-texto" data-c-percurso>Acompanhamos os números e ajustamos o que pode render mais.</p>
+              <svg class="arte arte-otimizacao" viewBox="0 0 320 220" aria-hidden="true" focusable="false" data-c-percurso>
+                <defs>
+                  <linearGradient id="pc-ciclo" x1="0" x2="1"><stop offset="0" stop-color="#6d3df2"/><stop offset="0.38" stop-color="#ff8a3d"/><stop offset="0.7" stop-color="#15803d"/><stop offset="1" stop-color="#8a5cff"/></linearGradient>
+                </defs>
+                <path class="base" d="M20 195H300"/>
+                <g class="barras">
+                  <rect x="30" y="125" width="22" height="70" rx="4" style="--a:0.86;--d:0s"/><rect x="70" y="110" width="22" height="85" rx="4" style="--a:0.47;--d:0.08s"/>
+                  <rect x="110" y="100" width="22" height="95" rx="4" style="--a:0.95;--d:0.16s"/><rect x="150" y="85" width="22" height="110" rx="4" style="--a:0.5;--d:0.24s"/>
+                  <rect x="190" y="75" width="22" height="120" rx="4" style="--a:0.58;--d:0.32s"/><rect x="230" y="55" width="22" height="140" rx="4" style="--a:0.46;--d:0.4s"/>
+                  <rect x="270" y="35" width="22" height="160" rx="4" style="--a:0.56;--d:0.48s"/>
+                </g>
+                <polyline class="tendencia" points="41,125 81,110 121,100 161,85 201,75 241,55 281,35" pathLength="1"/>
+                <circle class="topo" cx="281" cy="35" r="6"/>
+              </svg>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div class="percurso-rodape" data-c-percurso>
+        <button type="button" class="percurso-controle" data-percurso-controle hidden data-c-percurso>Pausar</button>
+      </div>
+    </div>
   </section>
 
   <section class="secao chamada" data-c-chamada>
@@ -325,28 +486,29 @@
         <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></a>
+        <div class="redes" data-c-rodape><a class="rede" data-rede="instagram" href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" aria-label="Instagram da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.9"></circle><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor" stroke="none"></circle></svg></a><a class="rede" data-rede="linkedin" href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" aria-label="LinkedIn da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"></rect><path d="M8 10.5v6M8 7.6v.1M11.6 16.5v-6M11.6 13.2c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.4"></path></svg></a><a class="rede" data-rede="whatsapp" href="https://wa.me/556192985392" target="_blank" rel="noopener" aria-label="WhatsApp da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z"></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z"></path></svg></a><a class="rede" data-rede="email" href="mailto:contato@nexusag.co" aria-label="E-mail da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3" y="5.5" width="18" height="13" rx="3"></rect><path d="m4 7.5 8 6 8-6"></path></svg></a></div>
       </div>
       <nav aria-label="Rodapé" data-c-rodape>
         <p class="rotulo" data-c-rodape>Navegação</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape>Início</a></li><li data-c-rodape><a href="/sobre" data-c-rodape>Sobre nós</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Serviços</a></li><li data-c-rodape><a href="/projetos" data-c-rodape>Projetos</a></li><li data-c-rodape><a href="/contato" data-c-rodape>Contato</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape><span class="rolar" data-texto="Início" data-c-rodape><span data-c-rodape>Início</span></span></a></li><li data-c-rodape><a href="/sobre" data-c-rodape><span class="rolar" data-texto="Sobre nós" data-c-rodape><span data-c-rodape>Sobre nós</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Serviços" data-c-rodape><span data-c-rodape>Serviços</span></span></a></li><li data-c-rodape><a href="/projetos" data-c-rodape><span class="rolar" data-texto="Projetos" data-c-rodape><span data-c-rodape>Projetos</span></span></a></li><li data-c-rodape><a href="/contato" data-c-rodape><span class="rolar" data-texto="Contato" data-c-rodape><span data-c-rodape>Contato</span></span></a></li></ul>
       </nav>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Serviços</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape>Tráfego pago</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Identidade visual</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criação de sites</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criativos</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Gestão de redes sociais</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Marketing digital</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Softwares e chatbots</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Tráfego pago" data-c-rodape><span data-c-rodape>Tráfego pago</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Identidade visual" data-c-rodape><span data-c-rodape>Identidade visual</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criação de sites" data-c-rodape><span data-c-rodape>Criação de sites</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criativos" data-c-rodape><span data-c-rodape>Criativos</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Gestão de redes sociais" data-c-rodape><span data-c-rodape>Gestão de redes sociais</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Marketing digital" data-c-rodape><span data-c-rodape>Marketing digital</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Softwares e chatbots" data-c-rodape><span data-c-rodape>Softwares e chatbots</span></span></a></li></ul>
       </div>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Contato</p>
-        <ul data-c-rodape>
-          <li data-c-rodape>WhatsApp: [preencher]</li>
-          <li data-c-rodape>E-mail: [preencher]</li>
-          <li data-c-rodape>Instagram: [preencher]</li>
-        </ul>
+        <ul data-c-rodape><li data-c-rodape><a href="https://wa.me/556192985392" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="+55 61 9298-5392" data-c-rodape><span data-c-rodape>+55 61 9298-5392</span></span></a></li><li data-c-rodape><a href="mailto:contato@nexusag.co" data-c-rodape><span class="rolar" data-texto="contato@nexusag.co" data-c-rodape><span data-c-rodape>contato@nexusag.co</span></span></a></li><li data-c-rodape><a href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="@nexusag_co" data-c-rodape><span data-c-rodape>@nexusag_co</span></span></a></li><li data-c-rodape><a href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="LinkedIn" data-c-rodape><span data-c-rodape>LinkedIn</span></span></a></li></ul>
       </div>
     </div>
 
     <div class="base suave" data-c-rodape>
       <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
-      <a href="#topo" data-c-rodape>Voltar ao topo</a>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
     </div>
   </div>
 

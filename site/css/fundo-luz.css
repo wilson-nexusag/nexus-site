@@ -23,7 +23,8 @@
     radial-gradient(45% 60% at 60% 95%, rgb(63 191 127 / 0.6), transparent 70%),
     radial-gradient(40% 55% at 10% 85%, rgb(183 156 255 / 0.55), transparent 70%);
 }
-.luz[data-c-fundo-luz].com-webgl::before { display: none; }
+/* quando o WebGL liga, o degradê reserva some aos poucos enquanto o canvas aparece (sem piscar) */
+.luz[data-c-fundo-luz].com-webgl::before { opacity: 0; visibility: hidden; transition: opacity 1.6s var(--ease-suave), visibility 0s 1.6s; }
 .luz-topo[data-c-fundo-luz]::before { opacity: 0.7; }
 @keyframes deriva { to { transform: translate3d(-4%, 3%, 0) rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .luz[data-c-fundo-luz]::before { animation: none; } }

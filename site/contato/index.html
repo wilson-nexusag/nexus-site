@@ -7,7 +7,7 @@
     <meta name="description" content="Fale com a Nexus e peça o seu diagnóstico gratuito.">
     <link rel="canonical" href="https://nexusag.com.br/contato/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#120d26">
+    <meta name="theme-color" content="#181817">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Contato | Nexus">
     <meta property="og:description" content="Fale com a Nexus e peça o seu diagnóstico gratuito.">
@@ -20,14 +20,28 @@
         try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
         if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
         d.dataset.tema = t;
+        // Troca de página (site/js/transicao.js): se viemos de um link do site, a tela já nasce fechada com o nome da página
+        try {
+          var s = JSON.parse(sessionStorage.getItem('nexus-transicao') || 'null');
+          if (s && Date.now() - s.t < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('transicao-entrando');
+            d.dataset.transicaoRotulo = s.rotulo;
+          }
+        } catch (e) {}
         if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
       })();
     </script>
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/transicao.css">
+    <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <script src="/js/carregando.js"></script>
+    <link rel="stylesheet" href="/css/chatbot.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
     <link rel="stylesheet" href="/css/rodape.css">
     <link rel="stylesheet" href="/css/fundo-luz.css">
-    <link rel="stylesheet" href="/css/fundo-rede.css">
+    <link rel="stylesheet" href="/css/fundo-alcance.css">
     <link rel="stylesheet" href="/css/simbolo.css">
     <link rel="stylesheet" href="/css/topo-pagina.css">
     <link rel="stylesheet" href="/css/pagina-contato.css">
@@ -104,26 +118,22 @@
   </div>
 </section>
 
-  <section class="secao contato com-rede" data-c-pagina-contato>
-    <div class="rede densa" aria-hidden="true" data-rede data-c-fundo-rede>
-  <div class="malha" data-c-fundo-rede></div>
-  <div class="malha acesa" data-c-fundo-rede></div>
-  <span class="sinal h" style="--pos:2;--cor:var(--laranja);--dur:11s;--atraso:-3s" data-c-fundo-rede></span><span class="sinal h" style="--pos:5;--cor:var(--roxo-medio);--dur:15s;--atraso:-9s" data-c-fundo-rede></span><span class="sinal h" style="--pos:8;--cor:var(--verde);--dur:13s;--atraso:-1s" data-c-fundo-rede></span><span class="sinal v" style="--pos:4;--cor:var(--lilas);--dur:12s;--atraso:-6s" data-c-fundo-rede></span><span class="sinal v" style="--pos:11;--cor:var(--laranja);--dur:16s;--atraso:-12s" data-c-fundo-rede></span><span class="sinal v" style="--pos:17;--cor:var(--verde);--dur:10s;--atraso:-4s" data-c-fundo-rede></span>
-</div>
+  <section class="secao contato com-alcance" data-tom="laranja" data-c-pagina-contato>
+    <div class="alcance" aria-hidden="true" data-c-fundo-alcance><canvas data-alcance data-c-fundo-alcance></canvas></div>
     <div class="container grade" data-c-pagina-contato>
       <div class="form-caixa" data-revelar data-c-pagina-contato>
-        <form class="formulario" method="post" data-formulario data-endpoint data-c-formulario>
+        <form class="formulario" method="post" action="https://formspree.io/f/xrpkbwpp" data-formulario data-endpoint="https://formspree.io/f/xrpkbwpp" data-c-formulario>
   <div class="campo" data-c-formulario>
     <label for="fp4mbh-nome" data-c-formulario>Nome</label>
     <input id="fp4mbh-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required data-c-formulario>
   </div>
   <div class="campo" data-c-formulario>
     <label for="fp4mbh-whats" data-c-formulario>WhatsApp</label>
-    <input id="fp4mbh-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(DDD) 99999-9999" required data-mascara-tel data-c-formulario>
+    <input id="fp4mbh-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(DDD) 99999-9999" required minlength="14" data-mascara-tel data-c-formulario>
   </div>
   <div class="campo" data-c-formulario>
     <label for="fp4mbh-empresa" data-c-formulario>Empresa ou projeto</label>
-    <input id="fp4mbh-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nome da sua empresa" data-c-formulario>
+    <input id="fp4mbh-empresa" name="empresa_projeto" type="text" autocomplete="organization" placeholder="Nome da sua empresa" required data-c-formulario>
   </div>
 
   <fieldset data-c-formulario>
@@ -169,6 +179,41 @@
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></button>
   <p class="aviso" role="status" aria-live="polite" data-aviso data-c-formulario></p>
+  <div class="sucesso" hidden data-sucesso data-c-formulario>
+    <div class="sucesso-simbolo" aria-hidden="true" data-c-formulario>
+      <span class="onda" data-c-formulario></span>
+      <span class="onda" data-c-formulario></span>
+      <svg class="simbolo animado" viewBox="-100 -100 200 200" data-c-simbolo>
+        <g class="aneis" fill="none" style="stroke: var(--simbolo-traco)" stroke-opacity=".28" stroke-width="2.4" data-c-simbolo>
+          <circle r="60" data-c-simbolo></circle>
+          <circle r="90" data-c-simbolo></circle>
+        </g>
+        <mask id="msucesso" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200" data-c-simbolo>
+          <rect x="-100" y="-100" width="200" height="200" fill="#fff" data-c-simbolo></rect>
+          <circle r="7" fill="#000" data-c-simbolo></circle>
+        </mask>
+        <path class="conexoes" pathLength="1" d="M-43.8 -43.8L0 -84M43.8 -43.8L0 -84M43.8 -43.8L62 0M43.8 43.8L62 0M43.8 43.8L0 72M-43.8 43.8L0 72M-43.8 43.8L-46 0M-43.8 -43.8L-46 0" fill="none" style="stroke: var(--simbolo-traco)" stroke-width="3.6" stroke-linecap="round" stroke-opacity=".85" data-c-simbolo></path>
+        <g class="nos" style="fill: var(--simbolo-traco)" data-c-simbolo>
+          <circle cx="-43.8" cy="-43.8" r="6" data-c-simbolo></circle><circle cx="43.8" cy="-43.8" r="6" data-c-simbolo></circle>
+          <circle cx="43.8" cy="43.8" r="6" data-c-simbolo></circle><circle cx="-43.8" cy="43.8" r="6" data-c-simbolo></circle>
+        </g>
+        <g mask="url(#msucesso)" data-c-simbolo>
+          <g class="x" transform="rotate(45)" data-c-simbolo>
+            <path d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" style="fill: var(--simbolo-traco); stroke: var(--simbolo-traco)" stroke-width="8" stroke-linejoin="round" data-c-simbolo></path>
+          </g>
+        </g>
+        <circle class="ponto" cx="0" cy="-84" r="12" style="--d:0; fill: var(--ponto-topo)" data-c-simbolo></circle>
+        <circle class="ponto" cx="62" cy="0" r="12" style="--d:1; fill: var(--laranja)" data-c-simbolo></circle>
+        <circle class="ponto" cx="0" cy="72" r="12" style="--d:2; fill: var(--ponto-base)" data-c-simbolo></circle>
+        <circle class="ponto" cx="-46" cy="0" r="12" style="--d:3; fill: var(--ponto-esq)" data-c-simbolo></circle>
+      </svg>
+    </div>
+    <p class="sucesso-titulo" tabindex="-1" data-c-formulario>Solicitação <em class="destaque" data-c-formulario>enviada</em> com sucesso!</p>
+    <p class="sucesso-texto" data-c-formulario>Nossa equipe entrará em contato com você em breve.</p>
+    <button type="button" class="link-seta sucesso-outra" data-enviar-outra data-c-formulario>Enviar outra solicitação <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></button>
+  </div>
 </form>
       </div>
       <aside class="info" data-revelar style="--atraso:150ms" data-c-pagina-contato>
@@ -197,10 +242,10 @@
   <circle class="ponto" cx="-46" cy="0" r="12" style="--d:3; fill: var(--ponto-esq)" data-c-simbolo></circle>
 </svg>
         <dl data-c-pagina-contato>
-          <div data-c-pagina-contato><dt data-c-pagina-contato>WhatsApp</dt><dd data-c-pagina-contato>[preencher]</dd></div>
-          <div data-c-pagina-contato><dt data-c-pagina-contato>E-mail</dt><dd data-c-pagina-contato>[preencher]</dd></div>
-          <div data-c-pagina-contato><dt data-c-pagina-contato>Instagram</dt><dd data-c-pagina-contato>[preencher]</dd></div>
-          <div data-c-pagina-contato><dt data-c-pagina-contato>Atendimento</dt><dd data-c-pagina-contato>Remoto, para todo o Brasil</dd></div>
+          <div data-c-pagina-contato><dt data-c-pagina-contato>Nome</dt><dd class="vazio" data-espelho="nome" data-vazio="Seu nome" data-c-pagina-contato>Seu nome</dd></div>
+          <div data-c-pagina-contato><dt data-c-pagina-contato>WhatsApp</dt><dd class="vazio" data-espelho="whatsapp" data-vazio="(DDD) 99999-9999" data-c-pagina-contato>(DDD) 99999-9999</dd></div>
+          <div data-c-pagina-contato><dt data-c-pagina-contato>Empresa ou projeto</dt><dd class="vazio" data-espelho="empresa_projeto" data-vazio="Sua empresa" data-c-pagina-contato>Sua empresa</dd></div>
+          <div data-c-pagina-contato><dt data-c-pagina-contato>Serviços</dt><dd class="vazio lista" data-espelho="servicos" data-vazio="Escolha no formulário" data-c-pagina-contato>Escolha no formulário</dd></div>
         </dl>
       </aside>
     </div>
@@ -216,28 +261,29 @@
         <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></a>
+        <div class="redes" data-c-rodape><a class="rede" data-rede="instagram" href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" aria-label="Instagram da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.9"></circle><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor" stroke="none"></circle></svg></a><a class="rede" data-rede="linkedin" href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" aria-label="LinkedIn da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"></rect><path d="M8 10.5v6M8 7.6v.1M11.6 16.5v-6M11.6 13.2c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.4"></path></svg></a><a class="rede" data-rede="whatsapp" href="https://wa.me/556192985392" target="_blank" rel="noopener" aria-label="WhatsApp da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z"></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z"></path></svg></a><a class="rede" data-rede="email" href="mailto:contato@nexusag.co" aria-label="E-mail da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3" y="5.5" width="18" height="13" rx="3"></rect><path d="m4 7.5 8 6 8-6"></path></svg></a></div>
       </div>
       <nav aria-label="Rodapé" data-c-rodape>
         <p class="rotulo" data-c-rodape>Navegação</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape>Início</a></li><li data-c-rodape><a href="/sobre" data-c-rodape>Sobre nós</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Serviços</a></li><li data-c-rodape><a href="/projetos" data-c-rodape>Projetos</a></li><li data-c-rodape><a href="/contato" data-c-rodape>Contato</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape><span class="rolar" data-texto="Início" data-c-rodape><span data-c-rodape>Início</span></span></a></li><li data-c-rodape><a href="/sobre" data-c-rodape><span class="rolar" data-texto="Sobre nós" data-c-rodape><span data-c-rodape>Sobre nós</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Serviços" data-c-rodape><span data-c-rodape>Serviços</span></span></a></li><li data-c-rodape><a href="/projetos" data-c-rodape><span class="rolar" data-texto="Projetos" data-c-rodape><span data-c-rodape>Projetos</span></span></a></li><li data-c-rodape><a href="/contato" data-c-rodape><span class="rolar" data-texto="Contato" data-c-rodape><span data-c-rodape>Contato</span></span></a></li></ul>
       </nav>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Serviços</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape>Tráfego pago</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Identidade visual</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criação de sites</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criativos</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Gestão de redes sociais</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Marketing digital</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Softwares e chatbots</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Tráfego pago" data-c-rodape><span data-c-rodape>Tráfego pago</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Identidade visual" data-c-rodape><span data-c-rodape>Identidade visual</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criação de sites" data-c-rodape><span data-c-rodape>Criação de sites</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criativos" data-c-rodape><span data-c-rodape>Criativos</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Gestão de redes sociais" data-c-rodape><span data-c-rodape>Gestão de redes sociais</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Marketing digital" data-c-rodape><span data-c-rodape>Marketing digital</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Softwares e chatbots" data-c-rodape><span data-c-rodape>Softwares e chatbots</span></span></a></li></ul>
       </div>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Contato</p>
-        <ul data-c-rodape>
-          <li data-c-rodape>WhatsApp: [preencher]</li>
-          <li data-c-rodape>E-mail: [preencher]</li>
-          <li data-c-rodape>Instagram: [preencher]</li>
-        </ul>
+        <ul data-c-rodape><li data-c-rodape><a href="https://wa.me/556192985392" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="+55 61 9298-5392" data-c-rodape><span data-c-rodape>+55 61 9298-5392</span></span></a></li><li data-c-rodape><a href="mailto:contato@nexusag.co" data-c-rodape><span class="rolar" data-texto="contato@nexusag.co" data-c-rodape><span data-c-rodape>contato@nexusag.co</span></span></a></li><li data-c-rodape><a href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="@nexusag_co" data-c-rodape><span data-c-rodape>@nexusag_co</span></span></a></li><li data-c-rodape><a href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="LinkedIn" data-c-rodape><span data-c-rodape>LinkedIn</span></span></a></li></ul>
       </div>
     </div>
 
     <div class="base suave" data-c-rodape>
       <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
-      <a href="#topo" data-c-rodape>Voltar ao topo</a>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
     </div>
   </div>
 

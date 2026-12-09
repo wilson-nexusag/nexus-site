@@ -1,6 +1,6 @@
 # Serviços da Nexus
 
-No site, os serviços aparecem na lista da Início, na página Serviços, no rodapé e nas opções do formulário: ao mudar um, mude em todos (ver [deploy.md](deploy.md)). Os textos atuais são **provisórios**.
+No site, os serviços aparecem na lista da Início, na espiral da página Serviços (só Criativos, Criação de sites e Identidade visual, com descrição e o que inclui), no rodapé e nas opções do formulário: ao mudar um, mude em todos (ver [deploy.md](deploy.md)). Os textos atuais são **provisórios**.
 
 | Serviço | Subtítulo (provisório) |
 |---|---|
@@ -18,5 +18,5 @@ Múltipla escolha com os 7 serviços acima, mais **Pacote completo**.
 ## Categorias de Projetos (filtro do portfólio)
 Identidade visual, Sites, Tráfego pago, Marketing digital, Softwares e chatbots.
 
-## Modelos de site (página Serviços)
-Os 13 segmentos do portfólio de modelos (https://portfolio-modelos.web.app), na roda de `site/servicos/index.html` e na vitrine de `site/index.html` e `site/projetos/index.html`. As capas ficam em `site/modelos/<segmento>.webp`.
+## Modelos de site
+Os 13 segmentos do portfólio de modelos (cada um no seu link em https://templates.nexusag.co/<id>/), na vitrine de `site/index.html` e `site/projetos/index.html`; três deles (restaurantes, academias e bebidas) entram na espiral de `site/servicos/index.html`. As capas ficam em `site/modelos/<segmento>.webp`.

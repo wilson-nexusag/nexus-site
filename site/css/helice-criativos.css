@@ -1,0 +1,141 @@
+/* helice-criativos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-helice-criativos.
+   Hélice de criativos, capa da página Serviços: os posts do Instagram sobem numa espiral 3D presa na tela, girada
+   pela rolagem. Texto da capa à esquerda, espiral no meio, títulos dos posts à direita (no celular: texto em cima,
+   títulos embaixo). O comportamento e a geometria moram em js/helice.js. Sem JS, os posts viram uma grade comum.
+   A espiral é desenhada em WebGL (js/helice.js); aqui só o palco, o texto, os títulos e a tela cheia. */
+
+.hx-capa-secao[data-c-helice-criativos] { position: relative; }
+
+/* o trilho: uma tela inteira mais um terço de tela por post */
+.hx-trilho[data-c-helice-criativos] { position: relative; }
+.hx-trilho.pronta[data-c-helice-criativos] { height: calc(100svh + var(--passos, 9) * 30svh); }
+.hx-fixa[data-c-helice-criativos] { position: relative; }
+.hx-trilho.pronta .hx-fixa[data-c-helice-criativos] {
+  position: sticky; top: 0; height: 100svh; overflow: hidden; contain: layout paint;
+}
+
+/* Texto da capa */
+.hx-capa[data-c-helice-criativos] {
+  position: relative; z-index: 3;
+  width: min(100% - 2 * var(--gutter), var(--largura)); margin-inline: auto;
+  padding-block: clamp(8rem, 18svh, 11rem) clamp(2.5rem, 5vw, 4rem);
+  display: grid; gap: 1.25rem; justify-items: start;
+}
+.hx-capa[data-c-helice-criativos] h1 { font-size: clamp(2.5rem, 1.3rem + 3.6vw, 5rem); letter-spacing: -0.035em; line-height: 1; max-width: 14ch; }
+.hx-capa[data-c-helice-criativos] .texto { max-width: 34ch; font-size: 1.05rem; }
+.hx-trilho.pronta .hx-capa[data-c-helice-criativos] {
+  position: absolute; left: clamp(24px, 4vw, 64px); top: 50%; transform: translateY(-46%);
+  width: clamp(300px, 27vw, 420px); margin: 0; padding: 0; pointer-events: none;
+}
+.hx-trilho.pronta .hx-capa[data-c-helice-criativos] h1 { font-size: clamp(2.5rem, 1rem + 2.6vw, 4.1rem); }
+.hx-capa[data-c-helice-criativos] a { pointer-events: auto; }
+
+/* Sem JS: grade de posts quadrados */
+.hx-fonte[data-c-helice-criativos] {
+  list-style: none; margin: 0 auto; padding: 0 0 clamp(4rem, 8vw, 7rem);
+  width: min(100% - 2 * var(--gutter), var(--largura));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+.hx-peca[data-c-helice-criativos] {
+  display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: var(--superficie-2);
+  aspect-ratio: 1; overflow: hidden; border-radius: 12px;
+}
+.hx-peca[data-c-helice-criativos] img { width: 100%; height: 100%; object-fit: cover; }
+/* Com JS: a lista continua no HTML para leitores de tela */
+.hx-trilho.pronta .hx-fonte[data-c-helice-criativos] {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Palco e cena */
+.hx-palco[data-c-helice-criativos] { display: none; }
+.hx-trilho.pronta .hx-palco[data-c-helice-criativos] {
+  display: block; position: absolute; inset: 0; outline: none; cursor: grab;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.hx-palco.arrastando[data-c-helice-criativos] { cursor: grabbing; }
+.hx-palco[data-c-helice-criativos]:focus-visible { outline: 2px solid var(--foco); outline-offset: -10px; border-radius: var(--raio-grande); }
+
+/* A espiral: um canvas WebGL do tamanho do palco */
+.hx-canvas[data-c-helice-criativos] { position: absolute; left: 0; top: 0; z-index: 0; display: block; }
+
+/* Bordas de cima e de baixo: a espiral some no fundo */
+.hx-veu[data-c-helice-criativos] { position: absolute; left: 0; right: 0; height: 24%; z-index: 1; pointer-events: none; }
+.hx-veu-topo[data-c-helice-criativos] { top: 0; background: linear-gradient(to bottom, var(--fundo) 8%, rgb(var(--fundo-rgb) / 0.7) 45%, rgb(var(--fundo-rgb) / 0)); }
+.hx-veu-base[data-c-helice-criativos] { bottom: 0; background: linear-gradient(to top, var(--fundo) 8%, rgb(var(--fundo-rgb) / 0.7) 45%, rgb(var(--fundo-rgb) / 0)); }
+
+/* Coluna de títulos à direita: o post da frente em destaque, os vizinhos sobem e descem */
+.hx-titulos[data-c-helice-criativos] {
+  position: absolute; right: clamp(24px, 4vw, 64px); top: 50%; width: 300px; height: 0; z-index: 2;
+  pointer-events: none;
+}
+.hx-titulo[data-c-helice-criativos] { position: absolute; left: 0; right: 0; top: 0; padding: 1.1rem 1.25rem; text-align: center; transform-origin: 50% 50%; will-change: transform, opacity; }
+.hx-titulo-fundo[data-c-helice-criativos] {
+  position: absolute; inset: 0; z-index: -1; opacity: 0; border-radius: var(--raio);
+  background: rgb(var(--fundo-rgb) / 0.88); border: 1px solid var(--linha);
+}
+.hx-meta[data-c-helice-criativos] { font-size: 0.88rem; font-weight: 600; color: var(--cor-apoio); margin-bottom: 0.35rem; }
+.hx-nome[data-c-helice-criativos] {
+  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2.1rem); line-height: 1.05; letter-spacing: -0.025em;
+  transition: color 0.45s var(--ease);
+}
+.hx-titulo.ativo .hx-nome[data-c-helice-criativos] { color: var(--destaque); }
+.hx-sub[data-c-helice-criativos] { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.45; color: var(--texto-suave); }
+/* o que o serviço inclui: linhas simples, separadas por um fio */
+.hx-lista[data-c-helice-criativos] { list-style: none; margin: 0.9rem 0 0; padding: 0; text-align: left; font-size: 0.88rem; }
+.hx-lista[data-c-helice-criativos] li { padding: 0.45rem 0.1rem; border-top: 1px solid var(--linha); }
+
+/* Tela cheia */
+.hx-ampliado[data-c-helice-criativos] {
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(1rem, 4vw, 3rem);
+  border: 0; background: transparent; color: var(--texto);
+  display: grid; place-items: center;
+}
+.hx-ampliado[data-c-helice-criativos]:not([open]) { display: none; }
+.hx-ampliado[data-c-helice-criativos]::backdrop { background: rgb(var(--fundo-rgb) / 0.92); }
+.hx-ampliado[open][data-c-helice-criativos] .hx-amp-quadro { animation: hx-entrar 0.55s var(--ease); }
+@keyframes hx-entrar { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+.hx-amp-quadro[data-c-helice-criativos] { position: relative; margin: 0; display: grid; gap: 1rem; justify-items: center; }
+.hx-amp-midia[data-c-helice-criativos] {
+  --prop: 1;
+  width: min(88vw, calc(74svh * var(--prop)), calc(680px * var(--prop))); aspect-ratio: var(--prop); overflow: hidden; border-radius: 16px; background: var(--superficie-2);
+  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(var(--tinta-rgb) / 0.08);
+}
+.hx-amp-midia[data-c-helice-criativos] img,
+.hx-amp-midia[data-c-helice-criativos] video { width: 100%; height: 100%; object-fit: cover; }
+.hx-amp-legenda[data-c-helice-criativos] { display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; justify-content: center; }
+.hx-amp-legenda[data-c-helice-criativos] strong { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: 1.5rem; color: var(--destaque); }
+.hx-amp-legenda[data-c-helice-criativos] span { color: var(--texto-suave); }
+.hx-amp-legenda[data-c-helice-criativos] .hx-amp-link { margin-left: 0.5rem; padding: 0.8rem 1.2rem; font-size: 0.95rem; }
+.hx-amp-botao[data-c-helice-criativos] {
+  position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; cursor: pointer;
+  border-radius: var(--raio); border: 1px solid rgb(var(--tinta-rgb) / 0.16); background: var(--superficie); color: var(--texto);
+  transition: background 0.3s, color 0.3s, opacity 0.3s;
+}
+.hx-amp-botao[data-c-helice-criativos]:hover:not(:disabled) { background: var(--texto); color: var(--fundo); }
+.hx-amp-botao[data-c-helice-criativos]:disabled { opacity: 0.3; cursor: default; }
+.hx-amp-botao[data-c-helice-criativos][hidden] { display: none; }
+.hx-amp-botao[data-c-helice-criativos] svg { width: 20px; height: 20px; }
+.hx-amp-fechar[data-c-helice-criativos] { top: -14px; right: -14px; }
+.hx-amp-anterior[data-c-helice-criativos] { left: -66px; top: calc(50% - 40px); }
+.hx-amp-proxima[data-c-helice-criativos] { right: -66px; top: calc(50% - 40px); }
+
+/* Telas estreitas: texto da capa em cima, espiral no meio, títulos embaixo */
+@media (max-width: 959.98px) {
+  .hx-trilho.pronta .hx-capa[data-c-helice-criativos] {
+    left: var(--gutter); right: var(--gutter); top: clamp(84px, 12svh, 110px); transform: none; width: auto; gap: 0.75rem;
+  }
+  .hx-trilho.pronta .hx-capa[data-c-helice-criativos] h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3rem); max-width: 16ch; }
+  .hx-trilho.pronta .hx-capa[data-c-helice-criativos] .texto,
+  .hx-trilho.pronta .hx-capa[data-c-helice-criativos] .botao { display: none; }
+  .hx-veu-topo[data-c-helice-criativos] { height: 50%; background: linear-gradient(to bottom, var(--fundo) 52%, rgb(var(--fundo-rgb) / 0.75) 72%, rgb(var(--fundo-rgb) / 0)); }
+  .hx-titulos[data-c-helice-criativos] { left: 0; right: 0; top: auto; bottom: clamp(18px, 4svh, 40px); width: auto; }
+  .hx-titulo[data-c-helice-criativos] { left: 50%; right: auto; top: auto; bottom: 0; width: min(100% - 32px, 420px); }
+  .hx-lista[data-c-helice-criativos] { display: none; }
+  .hx-amp-anterior[data-c-helice-criativos] { left: 8px; }
+  .hx-amp-proxima[data-c-helice-criativos] { right: 8px; }
+  .hx-amp-fechar[data-c-helice-criativos] { top: 8px; right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-ampliado[open][data-c-helice-criativos] .hx-amp-quadro { animation: none; }
+}

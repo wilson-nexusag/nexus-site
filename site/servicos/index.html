@@ -7,7 +7,7 @@
     <meta name="description" content="Tráfego pago, identidade visual, sites, criativos, redes sociais, marketing digital, softwares e chatbots.">
     <link rel="canonical" href="https://nexusag.com.br/servicos/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#120d26">
+    <meta name="theme-color" content="#181817">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Serviços | Nexus">
     <meta property="og:description" content="Tráfego pago, identidade visual, sites, criativos, redes sociais, marketing digital, softwares e chatbots.">
@@ -20,24 +20,31 @@
         try { t = localStorage.getItem('nexus-tema'); } catch (e) {}
         if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
         d.dataset.tema = t;
+        // Troca de página (site/js/transicao.js): se viemos de um link do site, a tela já nasce fechada com o nome da página
+        try {
+          var s = JSON.parse(sessionStorage.getItem('nexus-transicao') || 'null');
+          if (s && Date.now() - s.t < 5000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('transicao-entrando');
+            d.dataset.transicaoRotulo = s.rotulo;
+          }
+        } catch (e) {}
         if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#f3eee4');
       })();
     </script>
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/transicao.css">
+    <link rel="stylesheet" href="/css/carregando.css">
+    <link rel="stylesheet" href="/css/cookies.css">
+    <script src="/js/carregando.js"></script>
+    <link rel="stylesheet" href="/css/chatbot.css">
     <link rel="stylesheet" href="/css/cabecalho.css">
     <link rel="stylesheet" href="/css/rodape.css">
-    <link rel="stylesheet" href="/css/fundo-luz.css">
-    <link rel="stylesheet" href="/css/fundo-rede.css">
-    <link rel="stylesheet" href="/css/topo-pagina.css">
-    <link rel="stylesheet" href="/css/arte-projeto.css">
-    <link rel="stylesheet" href="/css/letreiro.css">
-    <link rel="stylesheet" href="/css/lista-servicos.css">
-    <link rel="stylesheet" href="/css/processo.css">
-    <link rel="stylesheet" href="/css/roda-modelos.css">
-    <link rel="stylesheet" href="/css/secao-modelos.css">
+    <link rel="stylesheet" href="/css/etapas.css">
     <link rel="stylesheet" href="/css/faq.css">
+    <link rel="stylesheet" href="/css/chatbot-vendas.css">
     <link rel="stylesheet" href="/css/pagina-servicos.css">
-    <link rel="stylesheet" href="/css/formulario.css">
+    <link rel="stylesheet" href="/css/helice-criativos.css">
   </head>
   <body id="topo">
     <a href="#conteudo" class="pular">Pular para o conteúdo</a>
@@ -92,15 +99,13 @@
   </div>
 </header>
     <main id="conteudo">
-      
-  <section class="topo" data-c-topo-pagina>
-  <div class="luz luz-topo" aria-hidden="true" data-c-fundo-luz>
-  <canvas data-luz="topo" data-c-fundo-luz></canvas>
-</div>
-  
-  <div class="container" data-c-topo-pagina>
-    <p class="apoio" data-revelar data-c-topo-pagina>Serviços</p>
-    <h1 data-palavras="true" style="--atraso:150ms" aria-label="Serviços digitais para marcas que querem crescer." class="palavras titulo-xl">
+  <section class="hx-capa-secao" aria-label="Serviços" data-c-helice-criativos>
+    <div class="hx-trilho" data-helice data-c-helice-criativos>
+      <div class="hx-fixa" data-c-helice-criativos>
+        <div class="hx-palco" data-helice-palco tabindex="0" role="group" aria-roledescription="espiral" aria-label="Criativos, sites e identidades visuais. Use as setas para girar e Enter para ver em tela cheia." data-c-helice-criativos></div>
+        <div class="hx-capa" data-helice-capa data-c-helice-criativos>
+          <p class="apoio" data-revelar data-c-helice-criativos>Serviços</p>
+          <h1 data-palavras="true" style="--atraso:150ms" aria-label="Serviços digitais para marcas que querem crescer." class="palavras titulo-xl">
       <span class="p" aria-hidden="true"><span style="--i:0">Serviços</span></span> 
     
       <span class="p" aria-hidden="true"><span style="--i:1">digitais</span></span> 
@@ -115,328 +120,83 @@
     
       <span class="p" aria-hidden="true"><span class="destaque" style="--i:6">crescer.</span></span> 
     </h1>
-    <p class="texto" data-revelar style="--atraso:450ms" data-c-topo-pagina>Escolha um serviço ou conecte todos. Cada entrega é pensada para funcionar junto com as outras.</p>
-    
-  </div>
-</section>
-
-  <section class="secao lista" data-c-pagina-servicos>
-    <div class="container" data-c-pagina-servicos>
-      <div class="lista completo" data-lista-previa data-c-lista-servicos>
-  <details class="linha" data-revelar style="--cor:var(--laranja)" name="servicos" data-c-lista-servicos>
-        <summary data-c-lista-servicos>
-          <h3 data-c-lista-servicos>Tráfego pago</h3>
-          <p class="sub suave" data-c-lista-servicos>Anúncios que encontram quem já está procurando por você.</p>
-          <span class="abre" aria-hidden="true" data-c-lista-servicos></span>
-        </summary>
-        <div class="detalhe" data-c-lista-servicos>
-          <p data-c-lista-servicos>Planejamos, criamos e otimizamos campanhas no Meta Ads e no Google Ads com foco em contatos e vendas, não em curtidas.</p>
-          <ul data-c-lista-servicos><li data-c-lista-servicos>Planejamento de campanhas</li><li data-c-lista-servicos>Configuração de pixel e conversões</li><li data-c-lista-servicos>Otimização contínua</li><li data-c-lista-servicos>Relatórios claros</li></ul>
+          <p class="texto suave" data-revelar style="--atraso:450ms" data-c-helice-criativos>Criativos, sites e identidades visuais. Role para girar a espiral e conhecer cada serviço pelo que já entregamos.</p>
+          <a href="#processo" class="botao botao-contorno" data-revelar style="--atraso:600ms" data-c-helice-criativos>Como trabalhamos <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15M6.5 13.5 12 19l5.5-5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
         </div>
-        <div class="previa" aria-hidden="true" data-c-lista-servicos><div class="arte arte-trafego" style="--f:#6d3df2;--a:#b79cff;--b:#ff8a3d" data-c-arte-projeto>
-  <img src="/previas/trafego-pago.webp" alt loading="lazy" data-c-arte-projeto>
-</div></div>
-      </details><details class="linha" data-revelar style="--cor:var(--lilas)" name="servicos" data-c-lista-servicos>
-        <summary data-c-lista-servicos>
-          <h3 data-c-lista-servicos>Identidade visual</h3>
-          <p class="sub suave" data-c-lista-servicos>Uma marca que se reconhece de longe e se lembra depois.</p>
-          <span class="abre" aria-hidden="true" data-c-lista-servicos></span>
-        </summary>
-        <div class="detalhe" data-c-lista-servicos>
-          <p data-c-lista-servicos>Do conceito ao manual de marca: logo, paleta, tipografia e aplicações pensadas para funcionar no digital e no impresso.</p>
-          <ul data-c-lista-servicos><li data-c-lista-servicos>Conceito e logotipo</li><li data-c-lista-servicos>Paleta e tipografia</li><li data-c-lista-servicos>Manual de marca</li><li data-c-lista-servicos>Aplicações principais</li></ul>
-        </div>
-        <div class="previa" aria-hidden="true" data-c-lista-servicos><div class="arte arte-identidade" style="--f:#261a50;--a:#ff8a3d;--b:#b79cff" data-c-arte-projeto>
-  <img src="/identidade/pixel-forge.jpg" alt loading="lazy" data-c-arte-projeto>
-</div></div>
-      </details><details class="linha" data-revelar style="--cor:var(--roxo-medio)" name="servicos" data-c-lista-servicos>
-        <summary data-c-lista-servicos>
-          <h3 data-c-lista-servicos>Criação de sites</h3>
-          <p class="sub suave" data-c-lista-servicos>Sites rápidos, bonitos e feitos para converter.</p>
-          <span class="abre" aria-hidden="true" data-c-lista-servicos></span>
-        </summary>
-        <div class="detalhe" data-c-lista-servicos>
-          <p data-c-lista-servicos>Sites institucionais e landing pages com design próprio, carregamento rápido e estrutura pronta para anúncios e SEO.</p>
-          <ul data-c-lista-servicos><li data-c-lista-servicos>Site institucional</li><li data-c-lista-servicos>Landing page</li><li data-c-lista-servicos>Otimização de velocidade</li><li data-c-lista-servicos>Estrutura para SEO</li></ul>
-        </div>
-        <div class="previa" aria-hidden="true" data-c-lista-servicos><div class="arte arte-sites" style="--f:#8a5cff;--a:#3fbf7f;--b:#ffffff" data-c-arte-projeto>
-  <img src="/modelos/bebidas.webp" alt loading="lazy" data-c-arte-projeto>
-</div></div>
-      </details><details class="linha" data-revelar style="--cor:var(--verde)" name="servicos" data-c-lista-servicos>
-        <summary data-c-lista-servicos>
-          <h3 data-c-lista-servicos>Criativos</h3>
-          <p class="sub suave" data-c-lista-servicos>Peças que param o scroll e contam a sua história.</p>
-          <span class="abre" aria-hidden="true" data-c-lista-servicos></span>
-        </summary>
-        <div class="detalhe" data-c-lista-servicos>
-          <p data-c-lista-servicos>Artes e vídeos curtos para anúncios e redes sociais, criados a partir de testes e do que realmente gera resultado.</p>
-          <ul data-c-lista-servicos><li data-c-lista-servicos>Artes para anúncios</li><li data-c-lista-servicos>Vídeos curtos</li><li data-c-lista-servicos>Carrosséis</li><li data-c-lista-servicos>Variações para teste</li></ul>
-        </div>
-        <div class="previa" aria-hidden="true" data-c-lista-servicos><div class="arte arte-marketing" style="--f:#160c32;--a:#b79cff;--b:#3fbf7f" data-c-arte-projeto>
-  <img src="/criativos/provedores-card-1.jpg" alt loading="lazy" data-c-arte-projeto>
-</div></div>
-      </details><details class="linha" data-revelar style="--cor:var(--lilas)" name="servicos" data-c-lista-servicos>
-        <summary data-c-lista-servicos>
-          <h3 data-c-lista-servicos>Gestão de redes sociais</h3>
-          <p class="sub suave" data-c-lista-servicos>Presença constante, com cara de marca e não de improviso.</p>
-          <span class="abre" aria-hidden="true" data-c-lista-servicos></span>
-        </summary>
-        <div class="detalhe" data-c-lista-servicos>
-          <p data-c-lista-servicos>Calendário editorial, produção de conteúdo e acompanhamento das redes para manter a sua marca ativa e coerente.</p>
-          <ul data-c-lista-servicos><li data-c-lista-servicos>Calendário editorial</li><li data-c-lista-servicos>Produção de posts</li><li data-c-lista-servicos>Legendas e roteiros</li><li data-c-lista-servicos>Acompanhamento mensal</li></ul>
-        </div>
-        <div class="previa" aria-hidden="true" data-c-lista-servicos><div class="arte arte-marketing" style="--f:#6d3df2;--a:#b79cff;--b:#ff8a3d" data-c-arte-projeto>
-  <img src="/previas/gestao-de-redes-sociais.webp" alt loading="lazy" data-c-arte-projeto>
-</div></div>
-      </details><details class="linha" data-revelar style="--cor:var(--laranja)" name="servicos" data-c-lista-servicos>
-        <summary data-c-lista-servicos>
-          <h3 data-c-lista-servicos>Marketing digital</h3>
-          <p class="sub suave" data-c-lista-servicos>Estratégia que liga todos os canais num só objetivo.</p>
-          <span class="abre" aria-hidden="true" data-c-lista-servicos></span>
-        </summary>
-        <div class="detalhe" data-c-lista-servicos>
-          <p data-c-lista-servicos>Diagnóstico, posicionamento e plano de ação integrando conteúdo, anúncios, site e atendimento.</p>
-          <ul data-c-lista-servicos><li data-c-lista-servicos>Diagnóstico de presença digital</li><li data-c-lista-servicos>Posicionamento</li><li data-c-lista-servicos>Plano de ação</li><li data-c-lista-servicos>Acompanhamento de resultados</li></ul>
-        </div>
-        <div class="previa" aria-hidden="true" data-c-lista-servicos><div class="arte arte-marketing" style="--f:#261a50;--a:#ff8a3d;--b:#b79cff" data-c-arte-projeto>
-  <img src="/previas/marketing-digital.webp" alt loading="lazy" data-c-arte-projeto>
-</div></div>
-      </details><details class="linha" data-revelar style="--cor:var(--verde)" name="servicos" data-c-lista-servicos>
-        <summary data-c-lista-servicos>
-          <h3 data-c-lista-servicos>Softwares e chatbots</h3>
-          <p class="sub suave" data-c-lista-servicos>Automação que atende, qualifica e organiza por você.</p>
-          <span class="abre" aria-hidden="true" data-c-lista-servicos></span>
-        </summary>
-        <div class="detalhe" data-c-lista-servicos>
-          <p data-c-lista-servicos>Chatbots para WhatsApp e Instagram, automações de atendimento e sistemas sob medida para o dia a dia da sua empresa.</p>
-          <ul data-c-lista-servicos><li data-c-lista-servicos>Chatbot para WhatsApp</li><li data-c-lista-servicos>Automação de atendimento</li><li data-c-lista-servicos>Integrações</li><li data-c-lista-servicos>Sistemas sob medida</li></ul>
-        </div>
-        <div class="previa" aria-hidden="true" data-c-lista-servicos><div class="arte arte-softwares" style="--f:#8a5cff;--a:#3fbf7f;--b:#ffffff" data-c-arte-projeto>
-  <img src="/previas/softwares-e-chatbots.webp" alt loading="lazy" data-c-arte-projeto>
-</div></div>
-      </details>
-</div>
+      </div>
+      <ul class="hx-fonte" data-helice-fonte aria-label="Criativos, sites e identidades visuais" data-c-helice-criativos>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/criativos/nexus-fastfood-1.jpg&quot;]" data-proporcao="1" data-nicho="Post para hamburgueria" data-tipo="Criativos" data-sub="Artes e carrosséis para anúncios e redes sociais, criados a partir de testes e do que realmente gera resultado." data-lista="[&quot;Artes para anúncios&quot;,&quot;Carrosséis&quot;,&quot;Posts para o feed&quot;,&quot;Variações para teste&quot;]" aria-label="Ver em tela cheia: Post para o feed de hamburgueria" data-c-helice-criativos><img src="/criativos/nexus-fastfood-1.jpg" alt="Post para o feed de hamburgueria" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/criativos/assessorias-carrossel-1.jpg&quot;,&quot;/criativos/assessorias-carrossel-2.jpg&quot;,&quot;/criativos/assessorias-carrossel-3.jpg&quot;,&quot;/criativos/assessorias-carrossel-4.jpg&quot;,&quot;/criativos/assessorias-carrossel-5.jpg&quot;]" data-proporcao="1" data-nicho="Carrossel para assessoria" data-tipo="Criativos" data-sub="Artes e carrosséis para anúncios e redes sociais, criados a partir de testes e do que realmente gera resultado." data-lista="[&quot;Artes para anúncios&quot;,&quot;Carrosséis&quot;,&quot;Posts para o feed&quot;,&quot;Variações para teste&quot;]" aria-label="Ver em tela cheia: Carrossel para assessoria" data-c-helice-criativos><img src="/criativos/assessorias-carrossel-1.jpg" alt="Carrossel para assessoria" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/criativos/nexus-salao-1.jpg&quot;]" data-proporcao="1" data-nicho="Post para salão de beleza" data-tipo="Criativos" data-sub="Artes e carrosséis para anúncios e redes sociais, criados a partir de testes e do que realmente gera resultado." data-lista="[&quot;Artes para anúncios&quot;,&quot;Carrosséis&quot;,&quot;Posts para o feed&quot;,&quot;Variações para teste&quot;]" aria-label="Ver em tela cheia: Post para o feed de salão de beleza" data-c-helice-criativos><img src="/criativos/nexus-salao-1.jpg" alt="Post para o feed de salão de beleza" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/modelos/restaurantes.webp&quot;]" data-proporcao="1.6" data-link="https://templates.nexusag.co/5ztok9o0hw/" data-nicho="Site para restaurante" data-tipo="Criação de sites" data-sub="Sites institucionais e landing pages com design próprio, carregamento rápido e estrutura pronta para anúncios e SEO." data-lista="[&quot;Site institucional&quot;,&quot;Landing page&quot;,&quot;Otimização de velocidade&quot;,&quot;Estrutura para SEO&quot;]" aria-label="Ver em tela cheia: Modelo de site para restaurantes" data-c-helice-criativos><img src="/modelos/restaurantes.webp" alt="Modelo de site para restaurantes" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/modelos/academias.webp&quot;]" data-proporcao="1.6" data-link="https://templates.nexusag.co/nckeg68ri1/" data-nicho="Site para academia" data-tipo="Criação de sites" data-sub="Sites institucionais e landing pages com design próprio, carregamento rápido e estrutura pronta para anúncios e SEO." data-lista="[&quot;Site institucional&quot;,&quot;Landing page&quot;,&quot;Otimização de velocidade&quot;,&quot;Estrutura para SEO&quot;]" aria-label="Ver em tela cheia: Modelo de site para academias" data-c-helice-criativos><img src="/modelos/academias.webp" alt="Modelo de site para academias" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/modelos/bebidas.webp&quot;]" data-proporcao="1.6" data-link="https://templates.nexusag.co/p2za6qa6bd/" data-nicho="Site para distribuidora de bebidas" data-tipo="Criação de sites" data-sub="Sites institucionais e landing pages com design próprio, carregamento rápido e estrutura pronta para anúncios e SEO." data-lista="[&quot;Site institucional&quot;,&quot;Landing page&quot;,&quot;Otimização de velocidade&quot;,&quot;Estrutura para SEO&quot;]" aria-label="Ver em tela cheia: Modelo de site para bebidas" data-c-helice-criativos><img src="/modelos/bebidas.webp" alt="Modelo de site para bebidas" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/identidade/brasa-lenha.jpg&quot;]" data-proporcao="1.5" data-nicho="Brasa &amp; Lenha" data-tipo="Identidade visual" data-sub="Do conceito ao manual de marca: logo, paleta, tipografia e aplicações pensadas para funcionar no digital e no impresso." data-lista="[&quot;Conceito e logotipo&quot;,&quot;Paleta e tipografia&quot;,&quot;Manual de marca&quot;,&quot;Aplicações principais&quot;]" aria-label="Ver em tela cheia: Identidade visual Brasa &amp; Lenha" data-c-helice-criativos><img src="/identidade/brasa-lenha.jpg" alt="Identidade visual Brasa &amp; Lenha" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/identidade/mare-alta.jpg&quot;]" data-proporcao="1.5" data-nicho="Maré Alta" data-tipo="Identidade visual" data-sub="Do conceito ao manual de marca: logo, paleta, tipografia e aplicações pensadas para funcionar no digital e no impresso." data-lista="[&quot;Conceito e logotipo&quot;,&quot;Paleta e tipografia&quot;,&quot;Manual de marca&quot;,&quot;Aplicações principais&quot;]" aria-label="Ver em tela cheia: Identidade visual Maré Alta" data-c-helice-criativos><img src="/identidade/mare-alta.jpg" alt="Identidade visual Maré Alta" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+          <li data-c-helice-criativos><button type="button" class="hx-peca" data-imagens="[&quot;/identidade/tupa-cafe.jpg&quot;]" data-proporcao="1.5" data-nicho="Tupã Café" data-tipo="Identidade visual" data-sub="Do conceito ao manual de marca: logo, paleta, tipografia e aplicações pensadas para funcionar no digital e no impresso." data-lista="[&quot;Conceito e logotipo&quot;,&quot;Paleta e tipografia&quot;,&quot;Manual de marca&quot;,&quot;Aplicações principais&quot;]" aria-label="Ver em tela cheia: Identidade visual Tupã Café" data-c-helice-criativos><img src="/identidade/tupa-cafe.jpg" alt="Identidade visual Tupã Café" loading="lazy" decoding="async" data-c-helice-criativos></button></li>
+      </ul>
     </div>
   </section>
-
-  <div class="letreiro reverso" aria-label="Institucional, Landing page, Portfólio, Catálogo" data-c-letreiro>
-  <div class="faixa" data-c-letreiro>
-    <div class="trilho" aria-hidden="true" data-c-letreiro>
-      <div class="grupo" data-c-letreiro>
-          
-              <span class="t" data-c-letreiro>Institucional</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Landing page</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Portfólio</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Catálogo</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Institucional</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Landing page</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Portfólio</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Catálogo</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-        </div><div class="grupo" data-c-letreiro>
-          
-              <span class="t" data-c-letreiro>Institucional</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Landing page</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Portfólio</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Catálogo</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Institucional</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Landing page</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Portfólio</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-              <span class="t" data-c-letreiro>Catálogo</span>
-              <svg class="sep" viewBox="-70 -70 140 140" data-c-letreiro><path transform="rotate(45)" d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" data-c-letreiro></path></svg>
-            
-        </div>
-    </div>
-  </div>
-</div>
-
-  
-  <section class="secao modelos" id="modelos" data-c-secao-modelos>
-  <div class="container cabeca" data-c-secao-modelos>
-    <div data-c-secao-modelos>
-      <p class="apoio" data-revelar data-c-secao-modelos>Criação e desenvolvimento</p>
-      <h2 data-palavras="true" style="--atraso:0ms" aria-label="Um modelo pronto para cada segmento." class="palavras titulo-lg">
-      <span class="p" aria-hidden="true"><span style="--i:0">Um</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:1">modelo</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:2">pronto</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:3">para</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:4">cada</span></span> 
-    
-      <span class="p" aria-hidden="true"><span class="destaque" style="--i:5">segmento.</span></span> 
-    </h2>
-    </div>
-    <p class="suave" data-revelar data-c-secao-modelos>
-      Role para girar a roda e ver os modelos de cada área. Clique na capa da frente para abrir o site e navegar nele. A partir dele, adaptamos cores, textos, fotos e seções à sua marca.
-    </p>
-  </div>
-  <div class="ww-trilho" data-roda style="--passos:14" data-c-roda-modelos>
-  <div class="ww-fixa" data-c-roda-modelos>
-    <div class="container ww-moldura" data-c-roda-modelos>
-      <section class="ww-root" aria-label="Sites por segmento" data-c-roda-modelos>
-        <div class="ww-stage" tabindex="0" role="listbox" aria-label="Sites por segmento" data-c-roda-modelos>
-          <div class="ww-wheel" data-c-roda-modelos>
-            <a id="roda-0" class="ww-card" role="option" aria-selected="true" href="https://portfolio-modelos.web.app/restaurantes/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Restaurantes" data-descricao="Cardápio, porções e reservas" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/restaurantes.webp" alt="Modelo de site para restaurantes" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-1" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/lanches/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Lanches" data-descricao="Hamburguerias e pizzarias com pedido" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/lanches.webp" alt="Modelo de site para lanches" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-2" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/bebidas/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Bebidas" data-descricao="Distribuidoras com carrinho no WhatsApp" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/bebidas.webp" alt="Modelo de site para bebidas" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-3" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/saloes/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Salões" data-descricao="Agenda por profissional e área do cliente" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/saloes.webp" alt="Modelo de site para salões" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-4" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/barbearias/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Barbearias" data-descricao="Serviços, equipe e agendamento" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/barbearias.webp" alt="Modelo de site para barbearias" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-5" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/estetica/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Estética" data-descricao="Procedimentos faciais e corporais" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/estetica.webp" alt="Modelo de site para estética" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-6" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/clinicas/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Clínicas" data-descricao="Odontologia e nutrição" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/clinicas.webp" alt="Modelo de site para clínicas" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-7" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/academias/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Academias" data-descricao="Planos, modalidades e portal do aluno" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/academias.webp" alt="Modelo de site para academias" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-8" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/escritorios/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Escritórios" data-descricao="Advocacia, contabilidade e consultoria" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/escritorios.webp" alt="Modelo de site para escritórios" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-9" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/automotivo/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Automotivo" data-descricao="Oficinas, auto centers e lava car" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/automotivo.webp" alt="Modelo de site para automotivo" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-10" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/provedores/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Provedores" data-descricao="Planos de fibra e assinatura online" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/provedores.webp" alt="Modelo de site para provedores" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-11" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/marca-propria/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Marca própria" data-descricao="Loja de produto com clube de assinatura" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/marca-propria.webp" alt="Modelo de site para marca própria" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a><a id="roda-12" class="ww-card" role="option" aria-selected="false" href="https://portfolio-modelos.web.app/turismo/" target="_blank" rel="noopener" tabindex="-1" draggable="false" data-titulo="Turismo" data-descricao="Agência de viagens e vistos" data-c-roda-modelos>
-                <span class="ww-face" data-c-roda-modelos>
-                  <img src="/modelos/turismo.webp" alt="Modelo de site para turismo" width="1000" height="625" decoding="async" draggable="false" class="ww-img" data-c-roda-modelos>
-                  <span class="ww-action" aria-hidden="true" data-c-roda-modelos>
-                    Abrir site
-                    <svg viewBox="0 0 24 24" fill="none" data-c-roda-modelos><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-c-roda-modelos></path></svg>
-                  </span>
-                </span>
-              </a>
+  <section class="secao secao-processo" data-tom="verde" id="processo" data-c-pagina-servicos>
+    <div class="et-trilho" data-etapas data-c-etapas>
+      <div class="et-fixa" data-c-etapas>
+        <div class="container et-palco" data-c-etapas>
+          <div class="et-figura" data-c-etapas>
+            <svg class="et-simbolo" viewBox="-110 -110 220 220" aria-hidden="true" data-c-etapas>
+              <g class="et-aneis" fill="none" stroke-width="2.4" data-c-etapas>
+                <circle r="60" data-c-etapas></circle>
+                <circle r="90" data-c-etapas></circle>
+              </g>
+              <g class="et-trechos" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" data-c-etapas>
+                <path class="et-trecho" pathLength="1" d="M0 -84L43.8 -43.8L62 0" data-c-etapas></path>
+                <path class="et-trecho" pathLength="1" d="M62 0L43.8 43.8L0 72" data-c-etapas></path>
+                <path class="et-trecho" pathLength="1" d="M0 72L-43.8 43.8L-46 0" data-c-etapas></path>
+                <path class="et-trecho" pathLength="1" d="M-46 0L-43.8 -43.8L0 -84" data-c-etapas></path>
+              </g>
+              <g class="et-nos" data-c-etapas>
+                <circle class="et-no" cx="43.8" cy="-43.8" r="6" data-c-etapas></circle>
+                <circle class="et-no" cx="43.8" cy="43.8" r="6" data-c-etapas></circle>
+                <circle class="et-no" cx="-43.8" cy="43.8" r="6" data-c-etapas></circle>
+                <circle class="et-no" cx="-43.8" cy="-43.8" r="6" data-c-etapas></circle>
+              </g>
+              <mask id="et-mascara" maskUnits="userSpaceOnUse" x="-110" y="-110" width="220" height="220" data-c-etapas>
+                <rect x="-110" y="-110" width="220" height="220" fill="#fff" data-c-etapas></rect>
+                <circle r="7" fill="#000" data-c-etapas></circle>
+              </mask>
+              <g mask="url(#et-mascara)" data-c-etapas>
+                <g class="et-x" data-c-etapas>
+                  <path d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" stroke-width="8" stroke-linejoin="round" data-c-etapas></path>
+                </g>
+              </g>
+              <g class="et-orbita" data-c-etapas>
+                <circle r="3.6" style="fill: var(--ponto-topo)" data-c-etapas><animateMotion dur="7s" begin="0s" repeatCount="indefinite" path="M0 -84L43.8 -43.8L62 0L43.8 43.8L0 72L-43.8 43.8L-46 0L-43.8 -43.8Z"></animateMotion></circle>
+                <circle r="3.6" style="fill: var(--laranja)" data-c-etapas><animateMotion dur="7s" begin="-2.3333333333333335s" repeatCount="indefinite" path="M0 -84L43.8 -43.8L62 0L43.8 43.8L0 72L-43.8 43.8L-46 0L-43.8 -43.8Z"></animateMotion></circle>
+                <circle r="3.6" style="fill: var(--ponto-base)" data-c-etapas><animateMotion dur="7s" begin="-4.666666666666667s" repeatCount="indefinite" path="M0 -84L43.8 -43.8L62 0L43.8 43.8L0 72L-43.8 43.8L-46 0L-43.8 -43.8Z"></animateMotion></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--ponto-topo)" data-c-etapas>
+                <circle class="et-halo" cx="0" cy="-84" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="0" cy="-84" r="12" data-c-etapas></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--laranja)" data-c-etapas>
+                <circle class="et-halo" cx="62" cy="0" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="62" cy="0" r="12" data-c-etapas></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--ponto-base)" data-c-etapas>
+                <circle class="et-halo" cx="0" cy="72" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="0" cy="72" r="12" data-c-etapas></circle>
+              </g>
+              <g class="et-ponto" style="--cor: var(--ponto-esq)" data-c-etapas>
+                <circle class="et-halo" cx="-46" cy="0" r="21" data-c-etapas></circle>
+                <circle class="et-miolo" cx="-46" cy="0" r="12" data-c-etapas></circle>
+              </g>
+              <circle class="et-sinal" r="5" data-c-etapas></circle>
+            </svg>
+            <p class="et-legenda suave" data-c-etapas>Cinco etapas, uma marca conectada.</p>
           </div>
-        </div>
-
-        <div class="ww-label" aria-hidden="true" data-c-roda-modelos>Sites por segmento</div>
-        <div class="ww-title" aria-live="polite" data-c-roda-modelos>
-          <span class="ww-title-nome" data-roda-titulo data-c-roda-modelos>Restaurantes</span>
-          <span class="ww-title-desc" data-roda-descricao data-c-roda-modelos>Cardápio, porções e reservas</span>
-        </div>
-
-        <ol class="ww-index" data-c-roda-modelos>
-          <li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/restaurantes/" target="_blank" rel="noopener" data-roda-ir="0" aria-current="true" data-c-roda-modelos>Restaurantes</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/lanches/" target="_blank" rel="noopener" data-roda-ir="1" data-c-roda-modelos>Lanches</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/bebidas/" target="_blank" rel="noopener" data-roda-ir="2" data-c-roda-modelos>Bebidas</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/saloes/" target="_blank" rel="noopener" data-roda-ir="3" data-c-roda-modelos>Salões</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/barbearias/" target="_blank" rel="noopener" data-roda-ir="4" data-c-roda-modelos>Barbearias</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/estetica/" target="_blank" rel="noopener" data-roda-ir="5" data-c-roda-modelos>Estética</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/clinicas/" target="_blank" rel="noopener" data-roda-ir="6" data-c-roda-modelos>Clínicas</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/academias/" target="_blank" rel="noopener" data-roda-ir="7" data-c-roda-modelos>Academias</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/escritorios/" target="_blank" rel="noopener" data-roda-ir="8" data-c-roda-modelos>Escritórios</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/automotivo/" target="_blank" rel="noopener" data-roda-ir="9" data-c-roda-modelos>Automotivo</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/provedores/" target="_blank" rel="noopener" data-roda-ir="10" data-c-roda-modelos>Provedores</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/marca-propria/" target="_blank" rel="noopener" data-roda-ir="11" data-c-roda-modelos>Marca própria</a></li><li data-c-roda-modelos><a href="https://portfolio-modelos.web.app/turismo/" target="_blank" rel="noopener" data-roda-ir="12" data-c-roda-modelos>Turismo</a></li>
-        </ol>
-      </section>
-    </div>
-  </div>
-</div>
-</section>
-
-  
-  <section class="secao secao-processo" data-c-pagina-servicos>
-    <div class="container cabeca" data-c-pagina-servicos>
-      <div data-c-pagina-servicos>
-        <p class="apoio" data-revelar data-c-pagina-servicos>Como trabalhamos</p>
-        <h2 data-palavras="true" style="--atraso:0ms" aria-label="Cada etapa conectada à próxima." class="palavras titulo-lg">
+          <div class="et-texto" data-c-etapas>
+            <div class="et-cabeca" data-c-etapas>
+              <p class="apoio" data-revelar data-c-etapas>Como trabalhamos</p>
+              <h2 data-palavras="true" style="--atraso:0ms" aria-label="Cada etapa conectada à próxima." class="palavras titulo-lg">
       <span class="p" aria-hidden="true"><span style="--i:0">Cada</span></span> 
     
       <span class="p" aria-hidden="true"><span style="--i:1">etapa</span></span> 
@@ -447,47 +207,180 @@
     
       <span class="p" aria-hidden="true"><span style="--i:4">próxima.</span></span> 
     </h2>
+            </div>
+            <ol class="et-lista" data-c-etapas>
+            <li class="et-etapa" style="--cor: var(--ponto-topo)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Diagnóstico</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Entendemos o negócio, o público e onde a sua marca está hoje.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--laranja)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Estratégia</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Definimos objetivo, canais e o que vai ser feito primeiro.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--ponto-base)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Criação</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--ponto-esq)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Lançamento</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Colocamos tudo no ar com campanhas e medição configuradas.</p></div>
+            </li>
+            <li class="et-etapa" style="--cor: var(--destaque)" data-c-etapas>
+              <h3 class="et-nome" data-c-etapas><button type="button" data-c-etapas>Otimização</button></h3>
+              <div class="et-corpo" data-c-etapas><p data-c-etapas>Acompanhamos os números e ajustamos o que pode render mais. E o ciclo recomeça.</p></div>
+            </li>
+          </ol>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="processo" data-arrastar tabindex="0" aria-label="Etapas do processo, role para os lados" data-c-processo>
-  <ol data-c-processo>
-    <li class="cartao" data-revelar style="--atraso:0ms" data-c-processo>
-        <p class="fase" data-c-processo>Diagnóstico</p>
-        <h3 data-c-processo>Entendemos o negócio, o público e onde a sua marca está hoje.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:110ms" data-c-processo>
-        <p class="fase" data-c-processo>Estratégia</p>
-        <h3 data-c-processo>Definimos objetivo, canais e o que vai ser feito primeiro.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:220ms" data-c-processo>
-        <p class="fase" data-c-processo>Criação</p>
-        <h3 data-c-processo>Marca, site, criativos e conteúdo saem do papel com a mesma linguagem.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:330ms" data-c-processo>
-        <p class="fase" data-c-processo>Lançamento</p>
-        <h3 data-c-processo>Colocamos tudo no ar com campanhas e medição configuradas.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i data-c-processo></i>
-        </div>
-      </li><li class="cartao" data-revelar style="--atraso:440ms" data-c-processo>
-        <p class="fase" data-c-processo>Otimização</p>
-        <h3 data-c-processo>Acompanhamos os números e ajustamos o que pode render mais.</h3>
-        <div class="trilha" aria-hidden="true" data-c-processo>
-          <i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i><i class="feito" data-c-processo></i>
-        </div>
-      </li>
-  </ol>
-</div>
   </section>
 
   
-  <section class="secao" data-c-pagina-servicos>
+  <section class="secao cv-secao" data-tom="roxo" id="chatbots" aria-labelledby="cv-titulo" data-c-chatbot-vendas>
+    <div class="container cv-grade" data-c-chatbot-vendas>
+      <div class="cv-texto" data-c-chatbot-vendas>
+        <p class="apoio" data-revelar data-c-chatbot-vendas>Softwares e chatbots</p>
+        <h2 id="cv-titulo" data-palavras="true" style="--atraso:0ms" aria-label="Um vendedor que nunca dorme." class="palavras titulo-lg">
+      <span class="p" aria-hidden="true"><span style="--i:0">Um</span></span>
+      <span class="p" aria-hidden="true"><span style="--i:1">vendedor</span></span>
+      <span class="p" aria-hidden="true"><span style="--i:2">que</span></span>
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:3">nunca</span></span>
+      <span class="p" aria-hidden="true"><span class="destaque" style="--i:4">dorme.</span></span>
+    </h2>
+        <p class="suave cv-lead" data-revelar style="--atraso:150ms" data-c-chatbot-vendas>Criamos chatbots que atendem os seus clientes a qualquer hora. Ele tira as dúvidas, entende o que cada pessoa procura, fecha o horário ou o pedido e entrega a venda pronta para a sua equipe.</p>
+        <ul class="cv-inclui" data-revelar style="--atraso:250ms" data-c-chatbot-vendas>
+          <li data-c-chatbot-vendas>Roteiro de conversa escrito para o seu negócio</li>
+          <li data-c-chatbot-vendas>Atendimento no WhatsApp, no Instagram e no site</li>
+          <li data-c-chatbot-vendas>Qualificação de clientes, pedidos e agendamentos</li>
+          <li data-c-chatbot-vendas>Passa para uma pessoa da equipe quando precisa</li>
+        </ul>
+        <div class="cv-acoes" data-revelar style="--atraso:350ms" data-c-chatbot-vendas>
+          <a href="/contato" class="botao botao-primario" data-magnetico data-c-chatbot-vendas>Quero um chatbot <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-c-chatbot-vendas><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+          <button type="button" class="botao botao-contorno" data-cv-testar hidden data-c-chatbot-vendas>Conversar com o nosso</button>
+        </div>
+      </div>
+
+      <figure class="cv-arte" data-chatbot-vendas data-c-chatbot-vendas>
+        <div class="cv-palco" aria-hidden="true" data-c-chatbot-vendas>
+          <!-- Anéis do símbolo da Nexus atrás do celular; cada nó acende quando a conversa chega na etapa dele -->
+          <svg class="cv-aneis" viewBox="-100 -100 200 200" data-c-chatbot-vendas>
+            <g class="cv-giro" data-c-chatbot-vendas>
+              <circle r="97" class="cv-anel" data-c-chatbot-vendas></circle>
+              <circle r="74" class="cv-anel cv-anel-tracejado" data-c-chatbot-vendas></circle>
+            </g>
+            <circle class="cv-no" data-no="responde" cx="-68.6" cy="-68.6" r="4.5" style="--cor: var(--ponto-topo)" data-c-chatbot-vendas></circle>
+            <circle class="cv-no" data-no="qualifica" cx="93.7" cy="-25.1" r="4.5" style="--cor: var(--laranja)" data-c-chatbot-vendas></circle>
+            <circle class="cv-no" data-no="agenda" cx="55.6" cy="79.5" r="4.5" style="--cor: var(--ponto-base)" data-c-chatbot-vendas></circle>
+            <circle class="cv-no" data-no="equipe" cx="-93.7" cy="25.1" r="4.5" style="--cor: var(--ponto-esq)" data-c-chatbot-vendas></circle>
+          </svg>
+          <div class="cv-luz" data-c-chatbot-vendas></div>
+
+          <!-- Robô espiando por cima do celular: a cabeça fica atrás do aparelho e as mãos na frente -->
+          <svg class="cv-robo" viewBox="0 0 120 100" data-c-chatbot-vendas>
+            <defs>
+              <linearGradient id="cv-cabeca" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3b2d6e"></stop>
+                <stop offset="1" stop-color="#1e1240"></stop>
+              </linearGradient>
+            </defs>
+            <g class="cv-robo-corpo" data-c-chatbot-vendas>
+              <line x1="60" y1="20" x2="60" y2="8" stroke="#bebcc6" stroke-width="4" stroke-linecap="round"></line>
+              <circle class="cv-antena" cx="60" cy="7" r="6.5" data-c-chatbot-vendas></circle>
+              <rect x="1" y="46" width="13" height="26" rx="6.5" fill="#b79cff"></rect>
+              <rect x="106" y="46" width="13" height="26" rx="6.5" fill="#ff8a3d"></rect>
+              <rect x="9" y="19" width="102" height="80" rx="32" fill="url(#cv-cabeca)" stroke="rgb(244 240 232 / 0.18)" stroke-width="1.5"></rect>
+              <rect x="21" y="33" width="78" height="50" rx="21" fill="#0d0820"></rect>
+              <g class="cv-olhos" data-c-chatbot-vendas>
+                <rect class="cv-olho" x="38" y="45" width="11" height="17" rx="5.5" data-c-chatbot-vendas></rect>
+                <rect class="cv-olho" x="71" y="45" width="11" height="17" rx="5.5" data-c-chatbot-vendas></rect>
+              </g>
+              <rect class="cv-boca" x="51" y="69" width="18" height="5" rx="2.5" data-c-chatbot-vendas></rect>
+            </g>
+          </svg>
+
+          <div class="cv-celular" data-c-chatbot-vendas>
+            <div class="cv-corpo" data-c-chatbot-vendas>
+              <div class="cv-tela" data-c-chatbot-vendas>
+                <div class="cv-ilha" data-c-chatbot-vendas></div>
+                <div class="cv-status" data-c-chatbot-vendas>
+                  <span data-c-chatbot-vendas>3:12</span>
+                  <svg viewBox="0 0 44 14" data-c-chatbot-vendas>
+                    <rect x="0" y="9" width="3" height="4" rx="1" fill="currentColor"></rect>
+                    <rect x="5" y="6" width="3" height="7" rx="1" fill="currentColor"></rect>
+                    <rect x="10" y="3" width="3" height="10" rx="1" fill="currentColor"></rect>
+                    <rect x="15" y="0.5" width="3" height="12.5" rx="1" fill="currentColor"></rect>
+                    <rect x="23.5" y="1.5" width="17" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"></rect>
+                    <rect x="25.5" y="3.5" width="10" height="6.5" rx="1.5" fill="currentColor"></rect>
+                    <rect x="41.5" y="5" width="1.8" height="4" rx="0.9" fill="currentColor"></rect>
+                  </svg>
+                </div>
+
+                <div class="cv-topo" data-c-chatbot-vendas>
+                  <svg class="cv-avatar" viewBox="0 0 120 100" data-c-chatbot-vendas>
+                    <circle class="cv-antena" cx="60" cy="9" r="8" data-c-chatbot-vendas></circle>
+                    <rect x="9" y="19" width="102" height="80" rx="32" fill="#3b2d6e"></rect>
+                    <rect x="21" y="33" width="78" height="50" rx="21" fill="#0d0820"></rect>
+                    <rect class="cv-olho" x="38" y="45" width="11" height="17" rx="5.5" data-c-chatbot-vendas></rect>
+                    <rect class="cv-olho" x="71" y="45" width="11" height="17" rx="5.5" data-c-chatbot-vendas></rect>
+                    <rect class="cv-boca" x="51" y="69" width="18" height="5" rx="2.5" data-c-chatbot-vendas></rect>
+                  </svg>
+                  <div class="cv-quem" data-c-chatbot-vendas>
+                    <strong data-c-chatbot-vendas>Assistente da sua marca</strong>
+                    <span class="cv-estado" data-c-chatbot-vendas>online agora</span>
+                  </div>
+                </div>
+
+                <ol class="cv-conversa" data-c-chatbot-vendas>
+                  <li class="cv-msg cv-sistema" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-dia" data-c-chatbot-vendas>Hoje</p></div></li>
+                  <li class="cv-msg cv-cliente" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-balao" data-c-chatbot-vendas>Oi! Ainda tem horário para amanhã? <span class="cv-hora" data-c-chatbot-vendas>03:12</span></p></div></li>
+                  <li class="cv-msg cv-bot" data-etapa="responde" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas>
+                    <p class="cv-balao" data-c-chatbot-vendas>Oi! Tem sim. Você prefere de manhã ou à tarde? <span class="cv-hora" data-c-chatbot-vendas>03:12</span></p>
+                    <p class="cv-opcoes" data-c-chatbot-vendas><span class="cv-opcao" data-c-chatbot-vendas>Manhã</span><span class="cv-opcao" data-escolha data-c-chatbot-vendas>Tarde</span></p>
+                  </div></li>
+                  <li class="cv-msg cv-cliente" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-balao" data-c-chatbot-vendas>Tarde <span class="cv-hora" data-c-chatbot-vendas>03:12</span></p></div></li>
+                  <li class="cv-msg cv-bot" data-etapa="qualifica" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas>
+                    <p class="cv-balao" data-c-chatbot-vendas>Tenho às 15h e às 16h30. Qual fica melhor para você? <span class="cv-hora" data-c-chatbot-vendas>03:13</span></p>
+                    <p class="cv-opcoes" data-c-chatbot-vendas><span class="cv-opcao" data-escolha data-c-chatbot-vendas>15h</span><span class="cv-opcao" data-c-chatbot-vendas>16h30</span></p>
+                  </div></li>
+                  <li class="cv-msg cv-cliente" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-balao" data-c-chatbot-vendas>15h, por favor <span class="cv-hora" data-c-chatbot-vendas>03:13</span></p></div></li>
+                  <li class="cv-msg cv-bot" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-balao" data-c-chatbot-vendas>Perfeito! Qual o seu nome para a reserva? <span class="cv-hora" data-c-chatbot-vendas>03:13</span></p></div></li>
+                  <li class="cv-msg cv-cliente" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-balao" data-c-chatbot-vendas>Carla <span class="cv-hora" data-c-chatbot-vendas>03:13</span></p></div></li>
+                  <li class="cv-msg cv-bot" data-etapa="agenda" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas>
+                    <div class="cv-cartao" data-c-chatbot-vendas>
+                      <svg viewBox="0 0 40 40" data-c-chatbot-vendas><rect x="5" y="8" width="30" height="27" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"></rect><path d="M5 16h30M13 4v8M27 4v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path><path d="M14 25.5l4 4 8-8.5" fill="none" stroke="var(--laranja)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                      <strong data-c-chatbot-vendas>Horário reservado</strong>
+                      <span data-c-chatbot-vendas>Amanhã às 15h, no nome de Carla. Mando um lembrete antes, combinado?</span>
+                    </div>
+                  </div></li>
+                  <li class="cv-msg cv-sistema" data-etapa="equipe" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-aviso" data-c-chatbot-vendas>Cliente novo enviado para a equipe</p></div></li>
+                  <li class="cv-msg cv-bot cv-digitando" data-c-chatbot-vendas><div class="cv-dentro" data-c-chatbot-vendas><p class="cv-balao" data-c-chatbot-vendas><i data-c-chatbot-vendas></i><i data-c-chatbot-vendas></i><i data-c-chatbot-vendas></i><i data-c-chatbot-vendas></i></p></div></li>
+                </ol>
+
+                <div class="cv-campo" data-c-chatbot-vendas>
+                  <span data-c-chatbot-vendas>Mensagem</span>
+                  <svg viewBox="0 0 24 24" data-c-chatbot-vendas><path d="M4 12h14M12.5 6 18.5 12l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <svg class="cv-maos" viewBox="0 0 120 20" data-c-chatbot-vendas>
+            <rect x="14" y="2" width="22" height="15" rx="7.5" fill="#3b2d6e" stroke="rgb(244 240 232 / 0.2)" stroke-width="1.2"></rect>
+            <rect x="84" y="2" width="22" height="15" rx="7.5" fill="#3b2d6e" stroke="rgb(244 240 232 / 0.2)" stroke-width="1.2"></rect>
+          </svg>
+
+          <p class="cv-nota" data-nota="responde" style="--cor: var(--ponto-topo)" data-c-chatbot-vendas><strong data-c-chatbot-vendas>Responde na hora</strong><span data-c-chatbot-vendas>De madrugada também.</span></p>
+          <p class="cv-nota" data-nota="qualifica" style="--cor: var(--laranja)" data-c-chatbot-vendas><strong data-c-chatbot-vendas>Entende o pedido</strong><span data-c-chatbot-vendas>Pergunta só o que importa.</span></p>
+          <p class="cv-nota" data-nota="agenda" style="--cor: var(--ponto-base)" data-c-chatbot-vendas><strong data-c-chatbot-vendas>Fecha o horário</strong><span data-c-chatbot-vendas>Sem ninguém tocar no celular.</span></p>
+          <p class="cv-nota" data-nota="equipe" style="--cor: var(--ponto-esq)" data-c-chatbot-vendas><strong data-c-chatbot-vendas>Avisa a sua equipe</strong><span data-c-chatbot-vendas>O cliente chega pronto.</span></p>
+        </div>
+        <figcaption class="sr-only" data-c-chatbot-vendas>Exemplo de conversa: às 3h12 da madrugada um cliente pede um horário, o chatbot responde na hora, oferece as opções, reserva às 15h no nome da cliente e avisa a equipe.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao secao-clara" data-c-pagina-servicos>
     <div class="container" data-c-pagina-servicos>
       <div class="faq-cabeca" data-c-pagina-servicos>
         <p class="apoio" data-revelar data-c-pagina-servicos>Perguntas frequentes</p>
@@ -532,7 +425,7 @@
             <span data-c-faq>Como funciona o diagnóstico gratuito?</span>
             <span class="abre" aria-hidden="true" data-c-faq></span>
           </summary>
-          <div class="resposta" data-c-faq><p data-c-faq>Você preenche o formulário, nós analisamos a sua presença digital e marcamos uma conversa para mostrar oportunidades e próximos passos.</p></div>
+          <div class="resposta" data-c-faq><p data-c-faq>Você preenche o formulário da página de <a href="/contato" data-c-faq>Contato</a>, nós analisamos a sua presença digital e marcamos uma conversa para mostrar oportunidades e próximos passos.</p></div>
         </details><details name="faq" data-revelar data-c-faq>
           <summary data-c-faq>
             <span data-c-faq>O investimento em anúncios está incluso?</span>
@@ -552,88 +445,6 @@
   </section>
 
   
-  <section class="secao secao-form com-rede" id="contato" data-c-pagina-servicos>
-    <div class="rede densa" aria-hidden="true" data-rede data-c-fundo-rede>
-  <div class="malha" data-c-fundo-rede></div>
-  <div class="malha acesa" data-c-fundo-rede></div>
-  <span class="sinal h" style="--pos:2;--cor:var(--laranja);--dur:11s;--atraso:-3s" data-c-fundo-rede></span><span class="sinal h" style="--pos:5;--cor:var(--roxo-medio);--dur:15s;--atraso:-9s" data-c-fundo-rede></span><span class="sinal h" style="--pos:8;--cor:var(--verde);--dur:13s;--atraso:-1s" data-c-fundo-rede></span><span class="sinal v" style="--pos:4;--cor:var(--lilas);--dur:12s;--atraso:-6s" data-c-fundo-rede></span><span class="sinal v" style="--pos:11;--cor:var(--laranja);--dur:16s;--atraso:-12s" data-c-fundo-rede></span><span class="sinal v" style="--pos:17;--cor:var(--verde);--dur:10s;--atraso:-4s" data-c-fundo-rede></span>
-</div>
-    <div class="container form-grade" data-c-pagina-servicos>
-      <div class="form-texto" data-c-pagina-servicos>
-        <h2 data-palavras="true" style="--atraso:0ms" aria-label="Não sabe por onde começar?" class="palavras titulo-lg">
-      <span class="p" aria-hidden="true"><span style="--i:0">Não</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:1">sabe</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:2">por</span></span> 
-    
-      <span class="p" aria-hidden="true"><span style="--i:3">onde</span></span> 
-    
-      <span class="p" aria-hidden="true"><span class="destaque" style="--i:4">começar?</span></span> 
-    </h2>
-        <p class="suave" data-revelar data-c-pagina-servicos>Marque os serviços que te interessam. A gente indica o melhor caminho no diagnóstico gratuito.</p>
-      </div>
-      <div class="form-caixa" data-revelar data-c-pagina-servicos><form class="formulario" method="post" data-formulario data-endpoint data-c-formulario>
-  <div class="campo" data-c-formulario>
-    <label for="fpd6n5-nome" data-c-formulario>Nome</label>
-    <input id="fpd6n5-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required data-c-formulario>
-  </div>
-  <div class="campo" data-c-formulario>
-    <label for="fpd6n5-whats" data-c-formulario>WhatsApp</label>
-    <input id="fpd6n5-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(DDD) 99999-9999" required data-mascara-tel data-c-formulario>
-  </div>
-  <div class="campo" data-c-formulario>
-    <label for="fpd6n5-empresa" data-c-formulario>Empresa ou projeto</label>
-    <input id="fpd6n5-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nome da sua empresa" data-c-formulario>
-  </div>
-
-  <fieldset data-c-formulario>
-    <legend data-c-formulario>Do que você precisa?</legend>
-    <div class="opcoes" data-c-formulario>
-      <label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Tráfego pago" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Tráfego pago</span>
-        </label><label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Identidade visual" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Identidade visual</span>
-        </label><label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Criação de sites" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Criação de sites</span>
-        </label><label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Criativos" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Criativos</span>
-        </label><label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Gestão de redes sociais" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Gestão de redes sociais</span>
-        </label><label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Marketing digital" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Marketing digital</span>
-        </label><label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Softwares e chatbots" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Softwares e chatbots</span>
-        </label><label class="opcao" data-c-formulario>
-          <input type="checkbox" name="servicos" value="Pacote completo" data-c-formulario>
-          <span class="marca" aria-hidden="true" data-c-formulario></span>
-          <span data-c-formulario>Pacote completo</span>
-        </label>
-    </div>
-  </fieldset>
-
-  <button type="submit" class="botao botao-primario enviar" data-c-formulario>Quero meu diagnóstico gratuito <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg></button>
-  <p class="aviso" role="status" aria-live="polite" data-aviso data-c-formulario></p>
-</form></div>
-    </div>
-  </section>
-
     </main>
     <footer class="rodape" data-c-rodape>
   <div class="container" data-c-rodape>
@@ -644,28 +455,29 @@
         <a href="/contato" class="botao botao-primario" data-magnetico data-c-rodape>Fale com a Nexus <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg></a>
+        <div class="redes" data-c-rodape><a class="rede" data-rede="instagram" href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" aria-label="Instagram da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.9"></circle><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor" stroke="none"></circle></svg></a><a class="rede" data-rede="linkedin" href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" aria-label="LinkedIn da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"></rect><path d="M8 10.5v6M8 7.6v.1M11.6 16.5v-6M11.6 13.2c0-1.6 1-2.7 2.4-2.7s2.2 1 2.2 2.6v3.4"></path></svg></a><a class="rede" data-rede="whatsapp" href="https://wa.me/556192985392" target="_blank" rel="noopener" aria-label="WhatsApp da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z"></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z"></path></svg></a><a class="rede" data-rede="email" href="mailto:contato@nexusag.co" aria-label="E-mail da Nexus" data-c-rodape><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-rodape><rect x="3" y="5.5" width="18" height="13" rx="3"></rect><path d="m4 7.5 8 6 8-6"></path></svg></a></div>
       </div>
       <nav aria-label="Rodapé" data-c-rodape>
         <p class="rotulo" data-c-rodape>Navegação</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape>Início</a></li><li data-c-rodape><a href="/sobre" data-c-rodape>Sobre nós</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Serviços</a></li><li data-c-rodape><a href="/projetos" data-c-rodape>Projetos</a></li><li data-c-rodape><a href="/contato" data-c-rodape>Contato</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/" data-c-rodape><span class="rolar" data-texto="Início" data-c-rodape><span data-c-rodape>Início</span></span></a></li><li data-c-rodape><a href="/sobre" data-c-rodape><span class="rolar" data-texto="Sobre nós" data-c-rodape><span data-c-rodape>Sobre nós</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Serviços" data-c-rodape><span data-c-rodape>Serviços</span></span></a></li><li data-c-rodape><a href="/projetos" data-c-rodape><span class="rolar" data-texto="Projetos" data-c-rodape><span data-c-rodape>Projetos</span></span></a></li><li data-c-rodape><a href="/contato" data-c-rodape><span class="rolar" data-texto="Contato" data-c-rodape><span data-c-rodape>Contato</span></span></a></li></ul>
       </nav>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Serviços</p>
-        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape>Tráfego pago</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Identidade visual</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criação de sites</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Criativos</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Gestão de redes sociais</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Marketing digital</a></li><li data-c-rodape><a href="/servicos" data-c-rodape>Softwares e chatbots</a></li></ul>
+        <ul data-c-rodape><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Tráfego pago" data-c-rodape><span data-c-rodape>Tráfego pago</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Identidade visual" data-c-rodape><span data-c-rodape>Identidade visual</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criação de sites" data-c-rodape><span data-c-rodape>Criação de sites</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Criativos" data-c-rodape><span data-c-rodape>Criativos</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Gestão de redes sociais" data-c-rodape><span data-c-rodape>Gestão de redes sociais</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Marketing digital" data-c-rodape><span data-c-rodape>Marketing digital</span></span></a></li><li data-c-rodape><a href="/servicos" data-c-rodape><span class="rolar" data-texto="Softwares e chatbots" data-c-rodape><span data-c-rodape>Softwares e chatbots</span></span></a></li></ul>
       </div>
       <div data-c-rodape>
         <p class="rotulo" data-c-rodape>Contato</p>
-        <ul data-c-rodape>
-          <li data-c-rodape>WhatsApp: [preencher]</li>
-          <li data-c-rodape>E-mail: [preencher]</li>
-          <li data-c-rodape>Instagram: [preencher]</li>
-        </ul>
+        <ul data-c-rodape><li data-c-rodape><a href="https://wa.me/556192985392" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="+55 61 9298-5392" data-c-rodape><span data-c-rodape>+55 61 9298-5392</span></span></a></li><li data-c-rodape><a href="mailto:contato@nexusag.co" data-c-rodape><span class="rolar" data-texto="contato@nexusag.co" data-c-rodape><span data-c-rodape>contato@nexusag.co</span></span></a></li><li data-c-rodape><a href="https://www.instagram.com/nexusag_co/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="@nexusag_co" data-c-rodape><span data-c-rodape>@nexusag_co</span></span></a></li><li data-c-rodape><a href="https://www.linkedin.com/company/nexus-ag-br/" target="_blank" rel="noopener" data-c-rodape><span class="rolar" data-texto="LinkedIn" data-c-rodape><span data-c-rodape>LinkedIn</span></span></a></li></ul>
       </div>
     </div>
 
     <div class="base suave" data-c-rodape>
       <p data-c-rodape>© <span data-ano>2026</span> Nexus Agência. Todos os direitos reservados.</p>
-      <a href="#topo" data-c-rodape>Voltar ao topo</a>
+      <div class="legal" data-c-rodape>
+        <a href="/privacidade" data-c-rodape><span class="rolar" data-texto="Privacidade" data-c-rodape><span data-c-rodape>Privacidade</span></span></a>
+        <button type="button" data-abrir-cookies hidden data-c-rodape><span class="rolar" data-texto="Cookies" data-c-rodape><span data-c-rodape>Cookies</span></span></button>
+        <a href="#topo" data-c-rodape><span class="rolar" data-texto="Voltar ao topo" data-c-rodape><span data-c-rodape>Voltar ao topo</span></span></a>
+      </div>
     </div>
   </div>
 

@@ -8,5 +8,8 @@
 dl[data-c-pagina-contato] { margin: 0; display: grid; border-top: 1px solid var(--linha); }
 dl[data-c-pagina-contato] > div[data-c-pagina-contato] { padding-block: 1.1rem; border-bottom: 1px solid var(--linha); display: grid; gap: 0.2rem; }
 dt[data-c-pagina-contato] { color: var(--destaque); font-weight: 500; font-size: 0.95rem; }
-dd[data-c-pagina-contato] { margin: 0; font-family: var(--fonte-titulo); font-size: 1.5rem; letter-spacing: -0.02em; }
+dd[data-c-pagina-contato] { margin: 0; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: 1.5rem; letter-spacing: -0.02em; overflow-wrap: anywhere; transition: color 0.4s var(--ease); }
+/* Resumo espelhado do formulário: texto de exemplo apagado até a pessoa preencher */
+dd.vazio[data-c-pagina-contato] { color: rgb(var(--tinta-rgb) / 0.3); }
+dd.lista[data-c-pagina-contato] { font-size: 1.15rem; line-height: 1.35; }
 @media (max-width: 900px) { .grade[data-c-pagina-contato] { grid-template-columns: 1fr; } .info[data-c-pagina-contato] { position: static; } }

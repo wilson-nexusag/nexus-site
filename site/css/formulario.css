@@ -1,6 +1,5 @@
 /* formulario: estilos desta parte do site. Valem só para os elementos com o atributo data-c-formulario.
-   Formulário de contato. O destino (site.formularioEndpoint) está vazio de propósito:
-   o backend será configurado depois. Enquanto isso, o envio mostra um aviso e não sai da página. */
+   Formulário de contato. Envia para o Formspree (data-endpoint/action do <form>); ver docs/deploy.md. */
 
 .formulario[data-c-formulario] { display: grid; gap: 1.75rem; }
 .campo[data-c-formulario] { display: grid; gap: 0.4rem; }
@@ -32,3 +31,66 @@ legend[data-c-formulario] { margin-bottom: 0.9rem; }
 .aviso[data-c-formulario] { min-height: 1.5em; font-size: 0.95rem; color: var(--destaque); }
 
 @media (max-width: 520px) { .opcoes[data-c-formulario] { grid-template-columns: 1fr; } }
+
+/* Validação (motion.js): campo com problema ganha .invalido e a mensagem .erro logo abaixo; .tremer dá um aviso curto */
+.erro[data-c-formulario] { font-size: 0.88rem; font-weight: 500; color: var(--destaque); }
+fieldset[data-c-formulario] .erro[data-c-formulario] { margin-top: 0.7rem; }
+.campo.invalido[data-c-formulario] input[data-c-formulario] { border-color: var(--destaque); }
+fieldset.invalido[data-c-formulario] .opcao[data-c-formulario] { border-color: rgb(var(--destaque-rgb) / 0.45); }
+.tremer[data-c-formulario] { animation: tremer 0.42s var(--ease-suave); }
+@keyframes tremer {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) { .tremer[data-c-formulario] { animation: none; } }
+
+/* Envio concluído: os campos saem um a um, o formulário encolhe até o tamanho do painel
+   e o símbolo da Nexus se monta (conexões, pontos, anéis), com duas ondas de alcance saindo dele.
+   Classes postas pelo motion.js: .enviado (campos saindo), .recolhido (campos fora, painel no lugar). */
+.formulario[data-c-formulario] { position: relative; }
+.formulario.enviado[data-c-formulario] > :not(.sucesso) {
+  opacity: 0; transform: translateY(-14px); pointer-events: none;
+  transition: opacity 0.4s var(--ease-suave), transform 0.6s var(--ease);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+.formulario.recolhido[data-c-formulario] { transition: height 0.7s var(--ease); }
+.formulario.recolhido[data-c-formulario] > :not(.sucesso) { display: none; }
+
+.sucesso[data-c-formulario] { display: grid; justify-items: center; text-align: center; gap: 1rem; padding-block: 1.5rem 0.5rem; }
+.sucesso[hidden][data-c-formulario] { display: none; }
+.sucesso-simbolo[data-c-formulario] { position: relative; width: clamp(120px, 28vw, 164px); aspect-ratio: 1; margin-bottom: 0.75rem; }
+.sucesso-simbolo[data-c-formulario] svg { width: 100%; height: 100%; display: block; position: relative; }
+.onda[data-c-formulario] {
+  position: absolute; inset: 5%; border-radius: 50%; border: 1.5px solid var(--destaque);
+  opacity: 0; transform: scale(0.55);
+}
+.onda[data-c-formulario] + .onda[data-c-formulario] { border-color: var(--cor-apoio); }
+.sucesso.visivel[data-c-formulario] .onda[data-c-formulario] { animation: onda-alcance 1.8s var(--ease) 1.35s both; }
+.sucesso.visivel[data-c-formulario] .onda[data-c-formulario] + .onda[data-c-formulario] { animation-delay: 1.6s; }
+@keyframes onda-alcance {
+  0% { opacity: 0; transform: scale(0.55); }
+  15% { opacity: 0.7; }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+.sucesso-titulo[data-c-formulario] {
+  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); letter-spacing: -0.02em; line-height: 1.1;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem); max-width: 18ch; outline: none;
+}
+.sucesso-texto[data-c-formulario] { color: var(--texto-suave); font-size: 1.05rem; max-width: 34ch; }
+.sucesso-outra[data-c-formulario] { margin-top: 0.75rem; border: 0; padding-inline: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.sucesso-titulo[data-c-formulario], .sucesso-texto[data-c-formulario], .sucesso-outra[data-c-formulario] {
+  opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease-suave), transform 0.9s var(--ease);
+}
+.sucesso.visivel[data-c-formulario] .sucesso-titulo[data-c-formulario] { opacity: 1; transform: none; transition-delay: 1.1s; }
+.sucesso.visivel[data-c-formulario] .sucesso-texto[data-c-formulario] { opacity: 1; transform: none; transition-delay: 1.25s; }
+.sucesso.visivel[data-c-formulario] .sucesso-outra[data-c-formulario] { opacity: 1; transform: none; transition-delay: 1.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .formulario.enviado[data-c-formulario] > :not(.sucesso),
+  .formulario.recolhido[data-c-formulario] { transition: none; }
+  .sucesso.visivel[data-c-formulario] .onda[data-c-formulario] { animation: none; }
+  .sucesso-titulo[data-c-formulario], .sucesso-texto[data-c-formulario], .sucesso-outra[data-c-formulario] { opacity: 1; transform: none; transition: none; }
+}
