@@ -57,11 +57,14 @@
 .vidro[data-c-cabecalho] a[data-c-cabecalho]:hover { color: var(--texto); background: rgb(var(--tinta-rgb) / 0.06); }
 .vidro[data-c-cabecalho] a[aria-current][data-c-cabecalho] { color: var(--texto); background: rgb(var(--tinta-rgb) / 0.1); }
 
-/* Texto que rola para cima no hover */
+/* Texto que rola para cima no hover (só com mouse: no toque o :hover pega no próprio toque e o texto rolaria
+   bem na hora em que a troca de página começa) */
 .rolar[data-c-cabecalho] { display: block; overflow: hidden; position: relative; height: 1.5em; line-height: 1.5em; }
 .rolar[data-c-cabecalho] > span[data-c-cabecalho] { display: block; transition: transform 0.55s var(--ease); }
 .rolar[data-c-cabecalho]::after { content: attr(data-texto); position: absolute; left: 0; top: 100%; transition: transform 0.55s var(--ease); }
-a[data-c-cabecalho]:hover .rolar[data-c-cabecalho] > span[data-c-cabecalho], a[data-c-cabecalho]:hover .rolar[data-c-cabecalho]::after { transform: translateY(-100%); }
+@media (hover: hover) {
+  a[data-c-cabecalho]:hover .rolar[data-c-cabecalho] > span[data-c-cabecalho], a[data-c-cabecalho]:hover .rolar[data-c-cabecalho]::after { transform: translateY(-100%); }
+}
 
 .tema[data-c-cabecalho] {
   flex: none; width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; position: relative; z-index: 2;

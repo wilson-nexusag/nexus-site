@@ -103,12 +103,20 @@ export function iniciarTransicao(lenis, reduzido) {
 
   /* Chegada: a tela nasceu coberta (classe posta no <head>); o nome sai, a cortina sobe e o conteúdo vem junto.
      As animações são criadas aqui mesmo, antes do resto do JS da página, e rodam no compositor: o trabalho pesado
-     que vem depois não segura a cortina. Se o JS chegou tarde (a garantia do CSS já está tirando a tela), não monta. */
+     que vem depois não segura a cortina. Só não monta se a garantia do CSS já começou a tirar a tela (JS muito
+     atrasado): aí a tela termina de sumir sozinha. (Não dá para usar o relógio: no celular o JS chega mais tarde,
+     e cortar a tela de uma vez é justamente a piscada que se quer evitar.) */
   if (raiz.classList.contains("transicao-entrando")) {
     const rotulo = raiz.dataset.transicaoRotulo || "";
-    const t = reduzido || performance.now() > 2300 ? null : montar(rotulo, medir());
-    raiz.classList.remove("transicao-entrando");
-    delete raiz.dataset.transicaoRotulo;
+    const soltando = parseFloat(getComputedStyle(raiz, "::before").opacity) < 0.99;
+    const t = reduzido || soltando ? null : montar(rotulo, medir());
+    if (soltando) {
+      // espera a garantia do CSS terminar de esmaecer antes de tirar a classe
+      setTimeout(() => { raiz.classList.remove("transicao-entrando"); delete raiz.dataset.transicaoRotulo; }, 450);
+    } else {
+      raiz.classList.remove("transicao-entrando");
+      delete raiz.dataset.transicaoRotulo;
+    }
     if (t) chegada = chegar(t);
   }
 
