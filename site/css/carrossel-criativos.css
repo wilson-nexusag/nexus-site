@@ -116,7 +116,7 @@ html:not(.js) .cc-janela[data-c-carrossel-criativos] { overflow-x: auto; }
 
 @media (max-width: 900px) {
   .cc-janela[data-c-carrossel-criativos] { -webkit-mask-image: none; mask-image: none; padding-block: 3.5rem; }
-  .cc-item[data-c-carrossel-criativos] { width: clamp(120px, 30vw, 200px); }
+  .cc-item[data-c-carrossel-criativos] { width: clamp(140px, 37vw, 240px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tela[data-c-carrossel-criativos], .tela-frente[data-c-carrossel-criativos] img[data-c-carrossel-criativos], .tela-frente[data-c-carrossel-criativos] video[data-c-carrossel-criativos], .cc-rotulo[data-c-carrossel-criativos] { transition: none; }
