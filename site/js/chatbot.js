@@ -3,6 +3,8 @@
 // e continua quando a pessoa troca de página. Estilo em css/chatbot.css. Sem JS, o chat não aparece
 // e o WhatsApp continua no rodapé.
 
+import { pedirSom } from "./som.js";
+
 const WHATSAPP = "556192985392"; // o mesmo número do rodapé
 const CHAVE = "nexus-chat";
 const CHAVE_CONVITE = "nexus-chat-convite";
@@ -219,47 +221,15 @@ function ler() {
   try { return JSON.parse(sessionStorage.getItem(CHAVE)) || null; } catch { return null; }
 }
 
-/* Som de mensagem nova: um "ploc" curto de bolha, geradas pelo navegador (Web Audio), sem arquivo
-   nem serviço de fora. O navegador só deixa tocar som depois que a pessoa interage com a página
-   (clique, toque ou tecla): antes disso o convite aparece em silêncio. */
-let audio = null;
-function contextoDeAudio() {
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return null;
-  if (!audio) try { audio = new Ctx(); } catch { return null; }
-  return audio;
-}
-// Na primeira interação, destrava o áudio para os próximos convites (voltar/avançar, nova visita ao chat)
-["pointerdown", "keydown"].forEach((ev) =>
-  window.addEventListener(ev, () => { const c = contextoDeAudio(); if (c && c.state === "suspended") c.resume().catch(() => {}); }, { once: true, capture: true }),
-);
-export function tocarAvisoMensagem() {
-  if (document.visibilityState !== "visible") return;
-  const c = contextoDeAudio();
-  if (!c) return;
-  const tocar = () => {
-    if (c.state !== "running") return;
-    // "Ploc" de bolha: um tom que sobe rápido e some, seguido de um eco mais agudo e mais baixo
-    const agora = c.currentTime;
-    [[420, 980, 0, 0.16], [620, 1400, 0.07, 0.06]].forEach(([de, ate, atraso, pico]) => {
-      const osc = c.createOscillator();
-      const vol = c.createGain();
-      osc.type = "sine";
-      const t = agora + atraso;
-      osc.frequency.setValueAtTime(de, t);
-      osc.frequency.exponentialRampToValueAtTime(ate, t + 0.07);
-      vol.gain.setValueAtTime(0.0001, t);
-      vol.gain.exponentialRampToValueAtTime(pico, t + 0.008);
-      vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-      osc.connect(vol).connect(c.destination);
-      osc.start(t);
-      osc.stop(t + 0.16);
-    });
-  };
-  if (c.state === "running") return tocar();
-  // Sem interação ainda, o resume() fica esperando o primeiro clique: aí já passou a hora do aviso
-  const pedido = performance.now();
-  c.resume().then(() => { if (performance.now() - pedido < 600) tocar(); }, () => {});
+/* Som de mensagem nova: toca quando o robô responde dentro do chat aberto (o convite não tem som). Duas notas suaves
+   de piano elétrico quase juntas (mi e si), geradas pelo navegador (js/som.js), sem arquivo. Abrir o chat já é um
+   clique, então o navegador libera o som. */
+function somDeMensagem() {
+  pedirSom(performance.now(), 600).then((v) => {
+    if (!v) return;
+    v.sino(0, 659.25, 0.04, 0.9);       // mi
+    v.sino(0.045, 987.77, 0.028, 0.9);  // e si, como um dedilhado leve
+  });
 }
 
 export function iniciarChatbot(reduzido) {
@@ -383,7 +353,7 @@ export function iniciarChatbot(reduzido) {
     digitando.remove();
     if (minhaRodada !== rodada) return false;
     registrar("nexus", conteudo);
-    if (!painel.hidden) tocarAvisoMensagem(); // o mesmo som do convite, a cada resposta que chega
+    if (!painel.hidden) somDeMensagem();
     return true;
   }
 
@@ -560,11 +530,11 @@ export function iniciarChatbot(reduzido) {
     if (!reduzido) convite.classList.add("cb-pensando");
     void convite.offsetWidth; // aplica o estado de saída antes, para a entrada ter transição
     convite.classList.add("cb-visivel");
-    if (reduzido) return tocarAvisoMensagem();
+    if (reduzido) return;
     lancador.classList.add("cb-chamando");
     tempoConvite.push(
       // O som entra junto com o texto, quando o "digitando" vira mensagem
-      setTimeout(() => { convite.classList.remove("cb-pensando"); tocarAvisoMensagem(); }, 750),
+      setTimeout(() => convite.classList.remove("cb-pensando"), 750),
       setTimeout(() => lancador.classList.remove("cb-chamando"), 950),
     );
   }

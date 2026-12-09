@@ -4,6 +4,7 @@
 // Nas trocas por link do próprio site quem cobre a tela é a "Maré" (transicao.js), e aí esta tela não entra.
 // Fica no ar até a página terminar de carregar (no mínimo o tempo de o símbolo se montar, no máximo 7 s)
 // e sai subindo com a borda em curva, como a chegada da Maré. Sem JS, nada aparece.
+// Tem trilha sonora sincronizada com a montagem do símbolo (criarSom, no fim do arquivo), quando o navegador deixa tocar.
 (function () {
   var raiz = document.documentElement;
   if (raiz.classList.contains('transicao-entrando')) return;
@@ -58,6 +59,8 @@
   // O <body> ainda não existe: a tela entra direto no <html>, antes dele
   raiz.classList.add('carregando');
   raiz.appendChild(el);
+  // as animações do CSS começam agora: o som usa este instante como o zero da trilha
+  var som = reduzido ? null : criarSom(performance.now());
 
   // Enquanto cobre a página, a rolagem não passa para ela
   var segurar = function (e) { e.preventDefault(); e.stopPropagation(); };
@@ -68,6 +71,7 @@
   var remover = function () {
     if (removido) return;
     removido = true;
+    if (som) som.sair(0);
     raiz.classList.remove('carregando');
     if (el.parentNode) el.parentNode.removeChild(el);
   };
@@ -92,6 +96,7 @@
       return;
     }
     var H = innerHeight, curva = Math.round(Math.min(220, H * 0.22)), atraso = 280;
+    if (som) som.sair(atraso / 1000);
     el.style.setProperty('--curva', curva + 'px');
     el.querySelector('.miolo').style.height = H + 'px';
     // o símbolo se recolhe e as luzes apagam
@@ -130,4 +135,159 @@
     else requestAnimationFrame(quadro);
   };
   requestAnimationFrame(quadro);
+
+  /* Trilha sonora da abertura, gerada pelo navegador (Web Audio), sem arquivo de áudio. Segue os tempos do
+     css/carregando.css: um acorde que abre junto com as luzes, um sopro enquanto o X gira, um toque grave quando os
+     nós surgem, um brilho nas ligações, uma nota de piano elétrico por ponto (na ordem do símbolo, em arpejo), ecos
+     baixinhos nas ondas e, na saída, o acorde se desfaz com um sopro que sobe junto com a tela e uma nota grave.
+     Tudo passa por um eco suave.
+     O navegador só deixa tocar som depois que a pessoa interagiu com o site, e esta tela só aparece na primeira
+     abertura e ao atualizar a página: na maioria das vezes ela fica em silêncio. O som nunca toca depois, fora de hora. */
+  function criarSom(zero) {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx || document.hidden) return null;
+    var ctx;
+    try { ctx = new Ctx(); } catch (e) { return null; }
+
+    var tocando = false, encerrado = false, base = 0, ondas, sino, sopro, pad = [];
+    var encerrar = function () {
+      if (encerrado) return;
+      encerrado = true;
+      try { ctx.close().catch(function () {}); } catch (e) {}
+    };
+    // instante da animação (s) → relógio do áudio; o que já passou entra na hora
+    var em = function (s) { return Math.max(ctx.currentTime, base + s); };
+    var agora = function () { return (performance.now() - zero) / 1000; };
+
+    function comecar() {
+      if (tocando || encerrado) return;
+      var t = agora();
+      if (t > 0.9 || removido || saindo) return encerrar(); // chegou tarde demais para acompanhar a logo
+      tocando = true;
+      base = ctx.currentTime - t;
+
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.ratio.value = 3;
+      comp.connect(ctx.destination);
+      var mestre = ctx.createGain(); mestre.gain.value = 0.6; mestre.connect(comp);
+      // eco: resposta de sala gerada com ruído que se apaga
+      var eco = ctx.createConvolver(), n = Math.floor(ctx.sampleRate * 2.4), ir = ctx.createBuffer(2, n, ctx.sampleRate);
+      for (var c = 0; c < 2; c++) {
+        var d = ir.getChannelData(c);
+        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+      }
+      eco.buffer = ir;
+      var ecoVol = ctx.createGain(); ecoVol.gain.value = 0.32;
+      eco.connect(ecoVol); ecoVol.connect(mestre);
+      var voz = ctx.createGain(); voz.connect(mestre); voz.connect(eco);
+      ondas = ctx.createGain(); ondas.connect(voz);
+      var ruido = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), r = ruido.getChannelData(0);
+      for (var k = 0; k < r.length; k++) r[k] = Math.random() * 2 - 1;
+
+      var envelope = function (g, t0, pico, ataque, fim) {
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(pico, t0 + ataque);
+        g.gain.exponentialRampToValueAtTime(0.0001, fim);
+      };
+      // nota: piano elétrico suave (FM), o mesmo de js/som.js. Duas vozes levemente desafinadas, uma de cada lado;
+      // o brilho do ataque (modulação) se apaga antes do corpo da nota, e um filtro arredonda o agudo
+      sino = function (s, f, vol, destino) {
+        var t0 = em(s), dur = 2.2, filtro = ctx.createBiquadFilter();
+        filtro.type = 'lowpass'; filtro.Q.value = 0.5;
+        filtro.frequency.setValueAtTime(Math.min(9000, f * 7), t0);
+        filtro.frequency.exponentialRampToValueAtTime(Math.min(4000, f * 2.5), t0 + 0.9);
+        filtro.connect(destino || voz);
+        [[-5, -0.35], [5, 0.35]].forEach(function (v) {
+          var port = ctx.createOscillator(), mod = ctx.createOscillator(), idx = ctx.createGain(), g = ctx.createGain();
+          port.frequency.value = f; port.detune.value = v[0];
+          mod.frequency.value = f; mod.detune.value = v[0];
+          idx.gain.setValueAtTime(f * 1.8, t0);
+          idx.gain.exponentialRampToValueAtTime(f * 0.08, t0 + 0.7);
+          mod.connect(idx); idx.connect(port.frequency);
+          envelope(g, t0, vol * 0.75, 0.012, t0 + dur);
+          port.connect(g);
+          if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = v[1]; g.connect(p); p.connect(filtro); }
+          else g.connect(filtro);
+          [port, mod].forEach(function (o) { o.start(t0); o.stop(t0 + dur + 0.05); });
+        });
+      };
+      // sopro: ruído num filtro que varre de f0 até f1
+      sopro = function (s, dur, f0, f1, vol) {
+        var t0 = em(s), fonte = ctx.createBufferSource(), filtro = ctx.createBiquadFilter(), g = ctx.createGain();
+        fonte.buffer = ruido; fonte.loop = true;
+        filtro.type = 'bandpass'; filtro.Q.value = 1.4;
+        filtro.frequency.setValueAtTime(f0, t0);
+        filtro.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+        envelope(g, t0, vol, dur * 0.55, t0 + dur);
+        fonte.connect(filtro); filtro.connect(g); g.connect(voz);
+        fonte.start(t0); fonte.stop(t0 + dur + 0.05);
+      };
+      // toque grave e curto
+      var toque = function (s, vol) {
+        var t0 = em(s), o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(150, t0);
+        o.frequency.exponentialRampToValueAtTime(55, t0 + 0.18);
+        envelope(g, t0, vol, 0.006, t0 + 0.3);
+        o.connect(g); g.connect(voz);
+        o.start(t0); o.stop(t0 + 0.35);
+      };
+
+      // 0 s: acorde (ré com nona) abre devagar, com o filtro abrindo junto com as luzes
+      var filtroPad = ctx.createBiquadFilter(), gPad = ctx.createGain();
+      filtroPad.type = 'lowpass'; filtroPad.Q.value = 0.7;
+      filtroPad.frequency.setValueAtTime(250, em(0));
+      filtroPad.frequency.exponentialRampToValueAtTime(1600, em(1.3));
+      gPad.gain.setValueAtTime(0.0001, em(0));
+      gPad.gain.exponentialRampToValueAtTime(0.05, em(1.2));
+      filtroPad.connect(gPad); gPad.connect(voz);
+      [146.83, 220, 293.66, 329.63].forEach(function (f) {
+        [-6, 6].forEach(function (cents) {
+          var o = ctx.createOscillator();
+          o.type = 'triangle'; o.frequency.value = f; o.detune.value = cents;
+          o.connect(filtroPad); o.start(em(0));
+          pad.push(o);
+        });
+      });
+      pad.ganho = gPad;
+
+      sopro(0.15, 1.1, 350, 2600, 0.07);          // o X gira até o lugar
+      toque(0.45, 0.22);                          // os nós surgem
+      sopro(0.55, 0.9, 3000, 7000, 0.025);        // as ligações correm até os pontos
+      [587.33, 739.99, 880, 1318.51].forEach(function (f, i) {
+        sino(0.95 + i * 0.12, f, 0.075);          // os quatro pontos acendem, na ordem do símbolo
+        for (var v = 0; v < 4; v++) sino(1.6 + i * 0.5 + v * 2, f / 2, 0.03, ondas); // ondas de alcance
+      });
+    }
+
+    if (ctx.state === 'running') comecar();
+    else {
+      ctx.onstatechange = function () { if (ctx.state === 'running') comecar(); };
+      try { ctx.resume().catch(function () {}); } catch (e) {}
+      // sem permissão o resume() fica esperando um clique: desiste, para não tocar fora de hora
+      setTimeout(function () { if (!tocando) encerrar(); }, 450);
+    }
+
+    return {
+      // atraso: quando a tela começa a subir (s a partir de agora)
+      sair: function (atraso) {
+        if (pad.saiu) return; // remover() chama de novo no fim: deixa a cauda do eco terminar
+        if (!tocando || encerrado) return encerrar();
+        pad.saiu = true;
+        var t = ctx.currentTime, s = agora();
+        ondas.gain.setTargetAtTime(0, t, 0.08);
+        pad.ganho.gain.cancelScheduledValues(t);
+        pad.ganho.gain.setValueAtTime(Math.max(pad.ganho.gain.value, 0.0001), t);
+        pad.ganho.gain.exponentialRampToValueAtTime(0.0001, t + atraso + 1.3);
+        pad.forEach(function (o) { o.stop(t + atraso + 1.4); });
+        if (atraso > 0) {
+          // o sopro sobe junto com a tela e uma nota grave (ré e lá) fecha a abertura
+          var t0 = s + atraso;
+          sopro(t0, 1, 300, 3200, 0.08);
+          sino(t0 + 0.12, 293.66, 0.05);
+          sino(t0 + 0.18, 440, 0.03);
+        }
+        setTimeout(encerrar, (atraso + 3.2) * 1000);
+      }
+    };
+  }
 })();
