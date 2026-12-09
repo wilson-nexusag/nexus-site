@@ -3,7 +3,7 @@
 .cabecalho[data-c-cabecalho] { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: 18px; transition: transform 0.7s var(--ease); }
 .barra[data-c-cabecalho] { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .logo[data-c-cabecalho] {
-  margin-right: auto; position: relative; display: flex;
+  margin-right: auto; position: relative; z-index: 2; display: flex;
   transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
 }
 .logo[data-c-cabecalho] img[data-c-cabecalho] { width: 138px; height: auto; }
