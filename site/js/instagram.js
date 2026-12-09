@@ -2,7 +2,7 @@
    então só carrega perto da tela). Tudo pela API de mensagens do YouTube (enablejsapi=1), sem carregar o script da API:
    - a capa cobre a tela até o vídeo estar tocando há alguns segundos, porque ao começar o player mostra
      nome do canal e controles por cima do vídeo (o recorte no CSS esconde o resto);
-   - o botão abaixo do aparelho liga e desliga o som.
+   - o botão em cima do aparelho liga e desliga o som.
    O iframe só ganha endereço depois que o visitante permite os vídeos do YouTube (js/cookies.js); até lá a capa
    fica parada com o aviso de cookies por cima. Sem JS, o vídeo não carrega e fica só a capa. */
 

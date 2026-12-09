@@ -60,11 +60,11 @@ a.celular[data-c-instagram]:hover { filter: drop-shadow(0 36px 48px rgb(var(--de
   transform: translateX(-50%); border-radius: 100px; background: #000;
 }
 
-/* Botão de som, embaixo do aparelho */
+/* Botão de som, em cima do aparelho */
 /* escondido até o vídeo carregar (só carrega com o consentimento, ver js/cookies.js) */
 .instagram-som[data-c-instagram][hidden] { display: none; }
 .instagram-som[data-c-instagram] {
-  position: absolute; left: 50%; bottom: -3.25rem; transform: translateX(-50%);
+  position: absolute; left: 50%; top: -3.25rem; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
   padding: 0.6rem 0.95rem; border-radius: var(--raio); border: 1px solid var(--linha);
   background: var(--vidro); color: var(--texto); font: 600 0.9rem/1 var(--fonte-texto); cursor: pointer;
