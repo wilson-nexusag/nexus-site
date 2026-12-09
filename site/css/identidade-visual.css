@@ -74,7 +74,9 @@
 }
 @media (max-width: 900px) {
   .cabeca[data-c-identidade-visual] { grid-template-columns: 1fr; }
-  .kit[data-c-identidade-visual] { grid-template-columns: 1fr; position: relative; top: auto; }
+  /* Pilha também no celular: o topo vem de identidade.js (--kit-topo); num cartão mais alto que a tela,
+     ele gruda quando o rodapé dele chega ao fim da tela, para nada ficar escondido */
+  .kit[data-c-identidade-visual] { grid-template-columns: 1fr; top: var(--kit-topo, 80px); gap: 1.25rem; }
   .kit-lado[data-c-identidade-visual] { flex-direction: row; align-items: center; }
 }
 @media (max-width: 560px) {
