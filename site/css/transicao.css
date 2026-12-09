@@ -74,14 +74,15 @@ html.transicao-entrando::after {
 .transicao[data-c-transicao] .letra[data-c-transicao] { display: inline-block; white-space: pre; will-change: transform; }
 
 /* Página nova, antes do JS: o <head> marca o <html> (sessionStorage "nexus-transicao") e a tela já nasce coberta,
-   com o nome no meio. O transicao.js troca isso pela cortina animada. Se o JS falhar, a tela some sozinha. */
+   com o nome no meio. O transicao.js troca isso pela cortina animada. Se o JS falhar, a tela some sozinha
+   (depois de 4 s: no celular, com rede lenta, o JS pode demorar e a cortina animada deve chegar antes). */
 html.transicao-entrando::before {
   content: ''; position: fixed; inset: 0; z-index: 9998; background: var(--brilho), var(--fundo);
-  animation: transicao-soltar 0.4s ease 2.5s forwards;
+  animation: transicao-soltar 0.4s ease 4s forwards;
 }
 html.transicao-entrando::after {
   content: attr(data-transicao-rotulo); position: fixed; z-index: 9999; padding-block: 0.12em;
-  animation: transicao-soltar 0.4s ease 2.5s forwards;
+  animation: transicao-soltar 0.4s ease 4s forwards;
 }
 @keyframes transicao-soltar { to { opacity: 0; visibility: hidden; } }
 
