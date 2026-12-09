@@ -3,6 +3,8 @@
 // ligando os nós das etapas (que alternam de lado), se preenche com a rolagem e acende cada
 // etapa quando o brilho passa por ela. Sem JS ou com movimento reduzido, tudo aparece aceso.
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Chamado pelo motion.js
+export function iniciarLinhaDoTempo() {
 document.querySelectorAll("[data-linha-tempo]").forEach((linha) => {
   const svg = linha.querySelector(".trilho");
   const caminhos = [...svg.querySelectorAll("path")];
@@ -108,3 +110,4 @@ document.querySelectorAll("[data-linha-tempo]").forEach((linha) => {
   document.fonts?.ready.then(refazer);
   if (!reduzido) window.addEventListener("scroll", agendar, { passive: true });
 });
+}

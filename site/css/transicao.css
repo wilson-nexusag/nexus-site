@@ -65,6 +65,9 @@ html.transicao-entrando::after {
   font-family: var(--fonte-titulo); font-weight: var(--peso-titulo);
   font-size: clamp(2.6rem, 9vw, 8.5rem); line-height: 1; letter-spacing: -0.045em;
   color: var(--texto); white-space: nowrap;
+  /* sem kerning nem ligaduras: o nome em letras separadas (JS) e o nome inteiro (CSS, na página nova antes do JS)
+     ficam com o mesmo espaçamento, e a troca de uma página para a outra não mexe nas letras */
+  font-kerning: none; font-variant-ligatures: none; font-feature-settings: 'kern' 0, 'liga' 0, 'calt' 0;
 }
 /* cada letra sobe de dentro de uma janela */
 .transicao[data-c-transicao] .rotulo[data-c-transicao] { overflow: hidden; padding-block: 0.12em; }

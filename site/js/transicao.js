@@ -79,75 +79,62 @@ const ehNavegacaoInterna = (e, a) => {
   return url;
 };
 
+// Pré-carrega uma página interna (cursor parado no link, dedo encostando nele ou o clique), para a chegada vir logo
+const prontas = new Set();
+const preparar = (a) => {
+  if (!a) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || url.pathname === location.pathname || prontas.has(url.pathname)) return;
+  if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !url.pathname.endsWith(".html")) return;
+  prontas.add(url.pathname);
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.href = url.pathname;
+  document.head.append(link);
+};
+const linkDe = (e) => (e.target instanceof Element ? e.target.closest("a[href]") : null);
+
+// Devolve uma promessa que termina quando a cortina da chegada saiu da tela (ou null se não houve chegada):
+// o motion.js só liga o que pesa na GPU depois dela.
 export function iniciarTransicao(lenis, reduzido) {
   const raiz = document.documentElement;
-  let salvo = null;
-  try {
-    salvo = JSON.parse(sessionStorage.getItem(CHAVE) || "null");
-    sessionStorage.removeItem(CHAVE);
-  } catch {}
+  try { sessionStorage.removeItem(CHAVE); } catch {}
+  let chegada = null;
 
-  /* Chegada: a tela nasceu coberta (classe posta no <head>); o nome sai, a cortina sobe e o conteúdo vem junto */
+  /* Chegada: a tela nasceu coberta (classe posta no <head>); o nome sai, a cortina sobe e o conteúdo vem junto.
+     As animações são criadas aqui mesmo, antes do resto do JS da página, e rodam no compositor: o trabalho pesado
+     que vem depois não segura a cortina. Se o JS chegou tarde (a garantia do CSS já está tirando a tela), não monta. */
   if (raiz.classList.contains("transicao-entrando")) {
-    const m = medir();
-    const t = reduzido ? null : montar(raiz.dataset.transicaoRotulo || salvo?.rotulo || "", m);
-    if (t) {
-      t.cortina.style.transform = em(m.cobrindo);
-      t.atras.style.transform = "scaleY(0)";
-      t.brilho.style.opacity = "1";
-    }
+    const rotulo = raiz.dataset.transicaoRotulo || "";
+    const t = reduzido || performance.now() > 2300 ? null : montar(rotulo, medir());
     raiz.classList.remove("transicao-entrando");
     delete raiz.dataset.transicaoRotulo;
-    if (t) {
-      requestAnimationFrame(() => {
-        const anims = t.letras.map((l, i) => l.animate(
-          [{ transform: "translateY(0)" }, { transform: "translateY(-115%)" }],
-          { duration: 420, delay: i * 18, easing: MOVER, fill: "forwards" }
-        ));
-        const atraso = 120 + t.letras.length * 18;
-        // as luzes do símbolo apagam junto com o nome, antes de a cortina subir
-        anims.push(t.brilho.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380 + t.letras.length * 18, easing: "ease-out", fill: "forwards" }));
-        anims.push(t.cortina.animate(
-          [{ transform: em(m.cobrindo) }, { transform: em(m.acima) }],
-          { duration: CHEGADA, delay: atraso, easing: MOVER, fill: "forwards" }
-        ));
-        // a curva de trás aparece com a velocidade e relaxa no fim
-        anims.push(t.atras.animate(
-          [{ transform: "scaleY(0)" }, { transform: "scaleY(1)", offset: 0.5 }, { transform: "scaleY(0.5)" }],
-          { duration: CHEGADA, delay: atraso, easing: "ease-in-out", fill: "both" }
-        ));
-        // o conteúdo novo sobe até o lugar, um pouco atrás da cortina (sem fill: depois volta ao normal)
-        document.querySelector("main")?.animate(
-          [{ transform: "translateY(14vh)" }, { transform: "none" }],
-          { duration: CHEGADA + 150, delay: atraso, easing: SUBIR, fill: "backwards" }
-        );
-        Promise.all(anims.map((a) => a.finished)).finally(() => t.el.remove());
-        // garantia: se a página travar quadros e a animação não terminar, a cortina sai mesmo assim
-        setTimeout(() => t.el.remove(), 4500);
-      });
-    }
+    if (t) chegada = chegar(t);
   }
 
-  if (reduzido) return;
+  if (reduzido) return chegada;
 
   /* Saída: intercepta os links internos */
   let saindo = false;
   document.addEventListener("click", (e) => {
-    const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+    const a = linkDe(e);
     const url = ehNavegacaoInterna(e, a);
     if (!url || saindo) return;
     e.preventDefault();
     saindo = true;
-    lenis?.stop();
+    preparar(a);
+    // Para a inércia da rolagem. (lenis.stop() não: ele esconde a barra de rolagem e a página inteira se recalcula
+    // e pula para o lado bem no primeiro quadro da cortina.)
+    lenis?.scrollTo(lenis.animatedScroll, { immediate: true, force: true });
 
     const rotulo = nomeDoLink(a, url);
-    try {
-      sessionStorage.setItem(CHAVE, JSON.stringify({ rotulo, t: Date.now() }));
-    } catch {}
-
     const m = medir();
     const t = montar(rotulo, m);
     t.el.classList.add("ativa");
+    // enquanto cobre a página, a rolagem não passa para ela
+    const segurar = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+    t.el.addEventListener("wheel", segurar, { passive: false });
+    t.el.addEventListener("touchmove", segurar, { passive: false });
     t.letras.forEach((l) => { l.style.transform = "translateY(115%)"; });
     // o conteúdo desliza para cima e esmaece enquanto a cortina sobe por cima dele
     document.querySelector("main")?.animate(
@@ -163,39 +150,68 @@ export function iniciarTransicao(lenis, reduzido) {
     t.cortina.animate(
       [{ transform: em(m.abaixo) }, { transform: em(m.cobrindo) }],
       { duration: SAIDA, easing: MOVER, fill: "both" }
-    ).finished.then(() => {
-      // com a tela coberta, as quatro luzes do símbolo acendem atrás do nome
-      t.brilho.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out", fill: "forwards" });
-      t.letras.forEach((l, i) => l.animate(
-        [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }],
-        { duration: 460, delay: i * 22, easing: SUBIR, fill: "both" }
-      ));
-      // navega enquanto o nome sobe: a página nova começa a carregar sem esperar o fim
-      setTimeout(() => location.assign(url.href), 200);
-    });
+    );
+    // Quando a cortina já cobre o meio da tela, as quatro luzes do símbolo acendem e o nome sobe.
+    // Só navega quando o nome terminou de subir: a página nova nasce com ele parado no mesmo lugar,
+    // então a troca não aparece (se navegasse antes, o nome pularia para o fim do movimento).
+    const ESPERA = SAIDA - 170;
+    t.brilho.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: ESPERA, easing: "ease-out", fill: "both" });
+    const subidas = t.letras.map((l, i) => l.animate(
+      [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }],
+      { duration: 440, delay: ESPERA + i * 18, easing: SUBIR, fill: "both" }
+    ));
+    let foi = false;
+    const ir = () => {
+      if (foi) return;
+      foi = true;
+      try { sessionStorage.setItem(CHAVE, JSON.stringify({ rotulo, t: Date.now() })); } catch {}
+      location.assign(url.href);
+    };
+    Promise.all(subidas.map((x) => x.finished)).then(ir, ir);
+    setTimeout(ir, ESPERA + 440 + t.letras.length * 18 + 400); // garantia, se os quadros travarem
   });
 
   /* Voltar pelo histórico com a página guardada (bfcache): ela volta coberta, então limpa */
   window.addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
     document.querySelectorAll(".transicao[data-c-transicao]").forEach((n) => n.remove());
-    document.querySelector("main")?.getAnimations().forEach((a) => a.cancel());
+    document.querySelector("main")?.getAnimations().forEach((x) => x.cancel());
     saindo = false;
-    lenis?.start();
   });
 
-  /* Pré-carrega a página quando o cursor para num link interno, para a chegada vir logo */
-  const prontas = new Set();
-  document.addEventListener("pointerover", (e) => {
-    const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
-    if (!a) return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || url.pathname === location.pathname || prontas.has(url.pathname)) return;
-    if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !url.pathname.endsWith(".html")) return;
-    prontas.add(url.pathname);
-    const link = document.createElement("link");
-    link.rel = "prefetch";
-    link.href = url.pathname;
-    document.head.append(link);
-  }, { passive: true });
+  document.addEventListener("pointerover", (e) => preparar(linkDe(e)), { passive: true });
+  document.addEventListener("pointerdown", (e) => preparar(linkDe(e)), { passive: true });
+  return chegada;
+}
+
+// Anima a chegada a partir da tela coberta e devolve a promessa do fim
+function chegar(t) {
+  const m = medir();
+  t.cortina.style.transform = em(m.cobrindo);
+  t.atras.style.transform = "scaleY(0)";
+  t.brilho.style.opacity = "1";
+  const anims = t.letras.map((l, i) => l.animate(
+    [{ transform: "translateY(0)" }, { transform: "translateY(-115%)" }],
+    { duration: 420, delay: 60 + i * 18, easing: MOVER, fill: "both" }
+  ));
+  const atraso = 180 + t.letras.length * 18;
+  // as luzes do símbolo apagam junto com o nome, antes de a cortina subir
+  anims.push(t.brilho.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380 + t.letras.length * 18, delay: 60, easing: "ease-out", fill: "both" }));
+  anims.push(t.cortina.animate(
+    [{ transform: em(m.cobrindo) }, { transform: em(m.acima) }],
+    { duration: CHEGADA, delay: atraso, easing: MOVER, fill: "both" }
+  ));
+  // a curva de trás aparece com a velocidade e relaxa no fim
+  anims.push(t.atras.animate(
+    [{ transform: "scaleY(0)" }, { transform: "scaleY(1)", offset: 0.5 }, { transform: "scaleY(0.5)" }],
+    { duration: CHEGADA, delay: atraso, easing: "ease-in-out", fill: "both" }
+  ));
+  // o conteúdo novo sobe até o lugar, um pouco atrás da cortina (sem fill: depois volta ao normal)
+  document.querySelector("main")?.animate(
+    [{ transform: "translateY(14vh)" }, { transform: "none" }],
+    { duration: CHEGADA + 150, delay: atraso, easing: SUBIR, fill: "backwards" }
+  );
+  // garantia: se a página travar quadros e a animação não terminar, a cortina sai mesmo assim
+  const limite = new Promise((ok) => setTimeout(ok, atraso + CHEGADA + 1500));
+  return Promise.race([Promise.all(anims.map((a) => a.finished)), limite]).catch(() => {}).finally(() => t.el.remove());
 }

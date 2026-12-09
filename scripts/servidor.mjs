@@ -24,6 +24,11 @@ http.createServer((req, res) => {
     fs.createReadStream(path.join(PASTA, '404.html')).pipe(res);
     return;
   }
-  res.writeHead(200, { 'content-type': TIPOS[path.extname(caminho).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
+  // no-cache + Last-Modified: o navegador guarda os arquivos e só pergunta se mudaram (304). Assim o teste local
+  // fica parecido com o site no ar (fontes e pré-carregamento reaproveitados na troca de página) e uma edição
+  // aparece no próximo recarregar.
+  const data = fs.statSync(caminho).mtime.toUTCString();
+  if (req.headers['if-modified-since'] === data) { res.writeHead(304, { 'cache-control': 'no-cache', 'last-modified': data }); res.end(); return; }
+  res.writeHead(200, { 'content-type': TIPOS[path.extname(caminho).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-cache', 'last-modified': data });
   fs.createReadStream(caminho).pipe(res);
 }).listen(PORTA, () => console.log(`Site rodando em http://localhost:${PORTA}  (Ctrl+C para parar)`));

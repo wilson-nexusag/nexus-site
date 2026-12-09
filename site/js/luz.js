@@ -268,4 +268,7 @@ function iniciar(canvas) {
     }
   });
 }
-document.querySelectorAll("canvas[data-luz]").forEach(iniciar);
+// Chamado pelo motion.js (depois da chegada da troca de página: compilar o shader trava a GPU por um instante)
+export function iniciarLuz() {
+  document.querySelectorAll("canvas[data-luz]").forEach(iniciar);
+}

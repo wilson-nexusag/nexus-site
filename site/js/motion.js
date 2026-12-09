@@ -1,6 +1,8 @@
 // Interações e animações do site. Tudo progressivo: sem JS, o conteúdo aparece normalmente.
 import Lenis from './vendor/lenis.mjs';
-import "./luz.js";
+import { iniciarLuz } from "./luz.js";
+import { iniciarSimboloVivo } from "./simbolo-vivo.js";
+import { iniciarLinhaDoTempo } from "./linha-do-tempo.js";
 import { iniciarAnel } from "./anel.js";
 import { iniciarRodas } from "./roda.js";
 import { iniciarNumeros } from "./numeros.js";
@@ -42,39 +44,61 @@ if (!reduzido) {
 }
 /* Aviso de cookies e consentimento: libera o conteúdo de terceiros só com o sim do visitante */
 iniciarCookies();
-/* Troca de página: a tela fecha num X nas cores do símbolo e abre na página nova */
-iniciarTransicao(lenis, reduzido);
-/* Capa da Início: anel de modelos em volta do logotipo */
-iniciarAnel(reduzido);
-/* Roda de modelos: presa na tela, girada pela rolagem */
-iniciarRodas(lenis);
-/* Carrossel de criativos da Início */
-iniciarCarrosselCriativos(lenis, reduzido, podeHover);
-/* Projetos: túnel 3D de criativos e kits de identidade visual */
-iniciarTunel(lenis, reduzido);
-iniciarIdentidade(lenis);
-/* Serviços: hélice 3D de criativos do Instagram, girada pela rolagem */
-iniciarHelices(lenis, reduzido, podeHover);
-/* Serviços: "Como trabalhamos" monta o símbolo da Nexus com a rolagem */
-iniciarEtapas(lenis, reduzido);
-/* Sobre: "Como trabalhamos" abre as etapas uma a uma, com um sinal correndo pela linha */
-iniciarPercurso(reduzido);
-/* Sobre: vídeo institucional, o player do YouTube só entra ao clicar na capa */
-iniciarVideos();
-/* Início: Shorts no celular da seção Instagram, com botão de som */
-iniciarInstagram();
-/* Logotipo da barra: uma ondinha corre pelas letras por onde o mouse passa */
-iniciarLogoOnda(reduzido);
-/* Fundo de alcance das seções de conteúdo */
-iniciarAlcance(reduzido);
-/* Sobre: gráficos e números que contam ao entrar na tela */
-iniciarNumeros(reduzido);
-/* Chat da Nexus: tira dúvidas e leva ao WhatsApp com um resumo pronto */
-iniciarChatbot(reduzido);
-/* Serviços: conversa de exemplo no celular da seção de chatbots (depois do chat, para o botão que abre o chat) */
-iniciarChatbotVendas(reduzido);
-/* 404: arrastar o ponto laranja solto de volta para o símbolo */
-iniciarReligar(reduzido);
+/* Troca de página: a cortina "Maré" sobe na chegada e cobre a tela na saída. Vem antes de tudo: as animações
+   da chegada começam já, e o resto abaixo entra aos poucos sem segurar a cortina. */
+const chegada = iniciarTransicao(lenis, reduzido);
+
+/* Cada parte entra num passo próprio, devolvendo a vez ao navegador entre um e outro: assim nenhum trecho
+   trava a tela por muito tempo (a cortina da troca de página e a tela de carregamento seguem lisas). */
+const passo = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((ok) => setTimeout(ok, 0)));
+const quadro = () => new Promise((ok) => requestAnimationFrame(() => ok()));
+// com a chegada no ar, espera ela ser desenhada uma vez antes de começar o trabalho pesado
+if (chegada) { await quadro(); await quadro(); }
+const partes = [
+  /* Capa da Início: símbolo vivo e anel de modelos em volta do logotipo */
+  () => iniciarSimboloVivo(),
+  () => iniciarAnel(reduzido),
+  /* Roda de modelos: presa na tela, girada pela rolagem */
+  () => iniciarRodas(lenis),
+  /* Carrossel de criativos da Início */
+  () => iniciarCarrosselCriativos(lenis, reduzido, podeHover),
+  /* Início: processo como linha do tempo */
+  () => iniciarLinhaDoTempo(),
+  /* Projetos: túnel 3D de criativos e kits de identidade visual */
+  () => iniciarTunel(lenis, reduzido),
+  () => iniciarIdentidade(lenis),
+  /* Serviços: hélice 3D de criativos do Instagram, girada pela rolagem */
+  () => iniciarHelices(lenis, reduzido, podeHover),
+  /* Serviços: "Como trabalhamos" monta o símbolo da Nexus com a rolagem */
+  () => iniciarEtapas(lenis, reduzido),
+  /* Sobre: "Como trabalhamos" abre as etapas uma a uma, com um sinal correndo pela linha */
+  () => iniciarPercurso(reduzido),
+  /* Sobre: vídeo institucional, o player do YouTube só entra ao clicar na capa */
+  () => iniciarVideos(),
+  /* Início: Shorts no celular da seção Instagram, com botão de som */
+  () => iniciarInstagram(),
+  /* Logotipo da barra: uma ondinha corre pelas letras por onde o mouse passa */
+  () => iniciarLogoOnda(reduzido),
+  /* Fundo de alcance das seções de conteúdo */
+  () => iniciarAlcance(reduzido),
+  /* Sobre: gráficos e números que contam ao entrar na tela */
+  () => iniciarNumeros(reduzido),
+  /* Chat da Nexus: tira dúvidas e leva ao WhatsApp com um resumo pronto */
+  () => iniciarChatbot(reduzido),
+  /* Serviços: conversa de exemplo no celular da seção de chatbots (depois do chat, para o botão que abre o chat) */
+  () => iniciarChatbotVendas(reduzido),
+  /* 404: arrastar o ponto laranja solto de volta para o símbolo */
+  () => iniciarReligar(reduzido)
+];
+for (const parte of partes) {
+  await passo();
+  try { parte(); } catch (erro) { console.error(erro); }
+}
+/* Fundos em WebGL: compilar o shader segura a GPU por um instante, então, com a troca de página no ar,
+   eles só ligam depois que a cortina saiu (até lá fica o fundo em CSS, e o canvas aparece aos poucos) */
+if (chegada) chegada.then(iniciarLuz);
+else iniciarLuz();
+await passo();
 /* Revelar ao rolar: [data-revelar], títulos por palavra e o símbolo */
 const alvos = document.querySelectorAll("[data-revelar], [data-palavras], [data-revelar-simbolo]");
 if ("IntersectionObserver" in window && !reduzido) {
