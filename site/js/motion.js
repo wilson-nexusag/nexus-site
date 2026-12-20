@@ -210,19 +210,6 @@ botaoMenu?.addEventListener("click", () => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu?.classList.contains("aberto")) botaoMenu?.click();
 });
-/* Prévia que segue o cursor na lista de serviços */
-if (podeHover) {
-  document.querySelectorAll("[data-lista-previa]").forEach((lista) => {
-    lista.addEventListener("pointermove", (e) => {
-      lista.style.setProperty("--mx", `${e.clientX}px`);
-      lista.style.setProperty("--my", `${e.clientY}px`);
-    });
-    lista.querySelectorAll(".linha").forEach((linha) => {
-      linha.addEventListener("pointerenter", () => linha.classList.add("ativo"));
-      linha.addEventListener("pointerleave", () => linha.classList.remove("ativo"));
-    });
-  });
-}
 /* Botões magnéticos: acompanham levemente o cursor */
 if (podeHover && !reduzido) {
   document.querySelectorAll("[data-magnetico]").forEach((el) => {
