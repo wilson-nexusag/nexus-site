@@ -15,13 +15,21 @@ Não abra `site/index.html` com dois cliques: os caminhos do site começam na ra
 O `npm run check:regras` mostra o arquivo e a linha de cada problema: travessão, ponto médio, cápsula, fonte ou biblioteca de ícones proibida.
 
 ## GitHub
-Repositório: [preencher]. Branch principal: `main`.
+Repositório: `wendell-nexus/nexus.site`. Branch principal: `main`.
 
-## Cloudflare Pages
-- Framework preset: **None**
-- Build command: `npm run check:regras` (se uma regra for quebrada, o deploy para)
-- Build output directory: `site`
-- Variável de ambiente: `NODE_VERSION` = `22` (ou superior)
+## Cloudflare Workers (deploy automático)
+O site é publicado como um Worker só de arquivos estáticos (sem código de servidor). A configuração fica em `wrangler.jsonc`: nome `nexus-site`, pasta `site/` e `site/404.html` para endereços que não existem.
+
+O deploy roda pelo GitHub Actions (`.github/workflows/deploy.yml`):
+- Em todo push na `main`: roda `npm run check:regras` e, se passar, publica com `wrangler deploy`.
+- Em pull request: roda só o `check:regras` (não publica).
+- Também dá para rodar à mão na aba Actions (Deploy > Run workflow).
+
+Configuração única, em Settings > Secrets and variables > Actions do repositório:
+- `CLOUDFLARE_ACCOUNT_ID`: o Account ID (painel da Cloudflare, Workers & Pages, coluna da direita).
+- `CLOUDFLARE_API_TOKEN`: token criado em My Profile > API Tokens com o modelo "Edit Cloudflare Workers".
+
+Domínio próprio: no painel, Workers & Pages > nexus-site > Settings > Domains & Routes.
 
 ## Formulário
 O formulário envia para o Formspree: `https://formspree.io/f/xrpkbwpp` (os envios aparecem no painel do Formspree). Ele aparece em duas páginas: `site/index.html` e `site/contato/index.html`. Em cada uma, a URL está em `data-endpoint` e em `action` da tag `<form class="formulario" ...>` (para trocar, mude nas 4 posições).
