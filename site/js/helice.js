@@ -1,17 +1,17 @@
 /* Hélice de criativos: capa da página Serviços.
    Os posts do Instagram sobem numa espiral 3D: cada post se curva no cilindro, o verso aparece borrado e apagado
-   atrás, e a rolagem da página gira a espiral. A hélice fica presa na tela (sticky) enquanto a página rola pelo
-   trilho, com um passo de rolagem por post; depois do último, a página segue.
+   atrás. A espiral não depende da rolagem: ocupa uma tela e gira só quando a pessoa arrasta (mouse ou dedo), usa as
+   setas ou escolhe um serviço no menu; a página rola normalmente por cima dela. O giro não tem fim: volta ao começo.
    Na espiral entram três serviços, três peças de cada: criativos (posts 1:1), criação de sites (capas 16:10) e
    identidade visual (pranchas 3:2). Cada peça tem a proporção dela; a coluna à direita mostra o serviço da peça da
-   frente, com a descrição e o que inclui. Os carrosséis trocam de tela sozinhos e o clique abre a peça em tela
+   frente, num menu fixo com os três serviços (clicar num deles gira a espiral até ele), com a descrição e o que inclui. Os carrosséis trocam de tela sozinhos e o clique abre a peça em tela
    cheia (os sites com o link para o modelo). As peças vêm dos botões de [data-helice-fonte]; sem JS, viram grade.
 
    Desenho, do mais rápido para o mais simples (o escolhido fica em data-render no trilho):
    - WebGL2: um canvas, duas chamadas à GPU por quadro (verso e frente); o verso borrado vem do mipmap.
    - Canvas 2D: para quando o navegador não tem WebGL2 (aceleração de hardware desligada, driver bloqueado).
      Cada post vira algumas fatias desenhadas com drawImage, a partir de cópias pequenas das imagens.
-   Por quadro, o JS só calcula o ângulo de cada vaga (umas 25) e mexe nos sete títulos. */
+   Por quadro, o JS só calcula o ângulo de cada vaga (umas 25). */
 
 const TAU = Math.PI * 2;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -30,10 +30,7 @@ const OPACIDADE_VERSO = .5;
 /* Sensação */
 const DESLIZE = 1.4;      // segundos que a espiral leva para assentar
 const OMEGA = 5.8 / DESLIZE;
-const ASSENTAR = 170;     // ms parado antes de encaixar no post mais perto
 const TROCA_TELA = 2100;  // ms por tela de carrossel na frente
-const VAO_TITULOS = 96;
-const ABRE_TITULOS = 118; // px que os vizinhos se afastam do título da frente
 
 function el(tag, classe, pai) {
   const e = document.createElement(tag);
@@ -406,18 +403,33 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
   let superficie = corCss(palco, "--superficie-2"), fundo = corCss(palco, "--fundo");
   window.addEventListener("nexus:tema", () => { requestAnimationFrame(() => { superficie = corCss(palco, "--superficie-2"); fundo = corCss(palco, "--fundo"); pronto(); }); });
 
-  /* Títulos */
+  /* Menu fixo à direita: um item por serviço, na ordem em que aparecem na espiral. O da peça da frente abre com a
+     descrição e o que inclui; clicar noutro gira a espiral até a primeira peça dele. */
   el("div", "hx-veu hx-veu-topo", palco);
   el("div", "hx-veu hx-veu-base", palco);
-  const colunaTitulos = el("div", "hx-titulos", palco);
-  const titulos = Array.from({ length: 7 }, () => {
-    const t = el("div", "hx-titulo", colunaTitulos);
-    const fundo = el("span", "hx-titulo-fundo", t);
-    const meta = el("p", "hx-meta", t);
-    const nome = el("p", "hx-nome", t);
-    const sub = el("p", "hx-sub", t);
-    const lista = el("ul", "hx-lista", t);
-    return { t, fundo, meta, nome, sub, lista, v: NaN, ativo: false, curto: null, sumido: null };
+  const colunaTitulos = el("nav", "hx-titulos", palco);
+  colunaTitulos.setAttribute("aria-label", "Serviços da espiral");
+  const grupos = [];
+  itens.forEach((it, i) => {
+    let g = grupos.find((x) => x.tipo === it.tipo);
+    if (!g) {
+      g = { tipo: it.tipo, primeiro: i };
+      const t = el("div", "hx-titulo", colunaTitulos);
+      el("span", "hx-titulo-fundo", t);
+      const botao = el("button", "hx-nome", t);
+      botao.type = "button";
+      botao.textContent = it.tipo;
+      const corpo = el("div", "hx-corpo", t);
+      const dentro = el("div", "hx-corpo-dentro", corpo);
+      const meta = el("p", "hx-meta", dentro);
+      el("p", "hx-sub", dentro).textContent = it.sub;
+      const lista = el("ul", "hx-lista", dentro);
+      for (const item of it.lista) el("li", "", lista).textContent = item;
+      Object.assign(g, { t, botao, meta });
+      botao.addEventListener("click", () => irPara(maisPerto(g.primeiro)));
+      grupos.push(g);
+    }
+    it.grupo = g;
   });
 
   let geo = null;
@@ -496,85 +508,38 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     return melhor?.c ?? null;
   };
 
-  /* Títulos: sete à vista, o mais perto da frente em destaque; os outros sobem e descem, menores e apagados */
-  let ativoK = NaN;
+  /* Menu: marca o serviço da peça da frente e mostra o nome dela */
+  let ativoK = NaN, grupoAtivo = null;
   const pintarTitulos = (e) => {
     const K = Math.round(e);
-    const vao = compacto ? 80 : VAO_TITULOS;
-    for (let j = 0; j < titulos.length; j++) {
-      const o = titulos[j];
-      const v = K + j - 3;
-      if (o.v !== v) {
-        o.v = v;
-        const it = itens[mod(v, n)];
-        o.meta.textContent = it.nicho;
-        o.nome.textContent = it.tipo;
-        o.sub.textContent = it.sub;
-        o.lista.textContent = "";
-        for (const item of it.lista) el("li", "", o.lista).textContent = item;
-      }
-      const d = v - e;
-      const ad = Math.abs(d);
-      const ativo = v === K;
-      if (o.ativo !== ativo) {
-        o.ativo = ativo;
-        o.t.classList.toggle("ativo", ativo);
-      }
-      if (compacto) {
-        o.t.style.transform = `translate3d(-50%,${(d * vao * .45).toFixed(1)}px,0)`;
-        o.t.style.opacity = clamp(1 - ad * 1.6, 0, 1).toFixed(2);
-      } else {
-        // o título da frente é mais alto (descrição e lista): os vizinhos abrem espaço para ele
-        const y = d * vao + Math.sign(d) * Math.min(ad, 1) * ABRE_TITULOS;
-        o.t.style.transform = `translate3d(0,${y.toFixed(1)}px,0) translateY(-50%) scale(${(1 - Math.min(ad, 1) * .28).toFixed(3)})`;
-        o.t.style.opacity = clamp(1 - ad * .42, 0, 1).toFixed(2);
-      }
-      const perto = clamp(1 - ad * 1.6, 0, 1).toFixed(2);
-      o.fundo.style.opacity = perto;
-      o.sub.style.opacity = compacto ? "1" : perto;
-      const sumido = !compacto && ad > .6;
-      o.lista.style.opacity = perto;
-      if (o.sumido !== sumido) { o.sumido = sumido; o.sub.style.display = o.lista.style.display = sumido ? "none" : ""; }
-      const curto = !compacto && ad > .5;
-      if (o.curto !== curto) { o.curto = curto; o.nome.style.whiteSpace = curto ? "nowrap" : ""; }
+    if (K === ativoK) return;
+    // o carrossel que sai da frente volta para a capa; o que chega começa a contar de novo
+    if (!Number.isNaN(ativoK)) tela[mod(ativoK, n)] = 0;
+    ativoK = K;
+    ultimaTroca = performance.now();
+    const it = itens[mod(K, n)];
+    if (grupoAtivo !== it.grupo) {
+      grupoAtivo?.t.classList.remove("ativo");
+      grupoAtivo?.botao.removeAttribute("aria-current");
+      grupoAtivo = it.grupo;
+      grupoAtivo.t.classList.add("ativo");
+      grupoAtivo.botao.setAttribute("aria-current", "true");
     }
-    if (K !== ativoK) {
-      // o carrossel que sai da frente volta para a capa; o que chega começa a contar de novo
-      if (!Number.isNaN(ativoK)) tela[mod(ativoK, n)] = 0;
-      ativoK = K;
-      ultimaTroca = performance.now();
-    }
+    grupoAtivo.meta.textContent = it.nicho;
   };
 
-  /* Rolagem: o trilho manda na espiral. Posição e curso do trilho ficam guardados (medidos só no resize),
-     para a rolagem não forçar o navegador a recalcular o layout. Parou no meio: assenta no post mais perto. */
-  let trilhoTopo = 0, trilhoCurso = 1;
-  const medirTrilho = () => {
-    trilhoTopo = trilho.getBoundingClientRect().top + window.scrollY;
-    trilhoCurso = Math.max(trilho.offsetHeight - window.innerHeight, 1);
-  };
-  const alvoDaRolagem = () => clamp((window.scrollY - trilhoTopo) / trilhoCurso, 0, 1) * (n - 1);
-  const yDe = (i) => trilhoTopo + clamp(i, 0, n - 1) / (n - 1) * trilhoCurso;
-  const irPara = (i, imediato = false) => {
-    const y = yDe(i);
-    if (lenis && !reduzido) lenis.scrollTo(y, imediato ? { immediate: true, force: true } : { duration: 1.1, force: true });
-    else window.scrollTo({ top: y, behavior: imediato || reduzido ? "auto" : "smooth" });
-  };
-
-  let atual = 0, alvo = 0, vel = 0, assentar = 0;
+  /* Giro: só arraste, setas, clique e menu mexem na espiral; a rolagem da página não. O alvo não tem limite:
+     a espiral dá a volta e recomeça (as peças se repetem a cada n). */
+  let atual = 0, alvo = 0, vel = 0;
   const arraste = { ativo: false, moveu: false, eixo: "x", x: 0, y: 0, inicio: 0, ultT: 0, ultV: 0, vel: 0 };
-  const aoRolar = () => {
-    alvo = alvoDaRolagem();
-    acordar();
-    window.clearTimeout(assentar);
-    if (arraste.ativo) return;
-    assentar = window.setTimeout(() => {
-      const t = alvoDaRolagem();
-      const perto = Math.round(t);
-      if (t > 0 && t < n - 1 && Math.abs(t - perto) > .02) irPara(perto);
-    }, ASSENTAR);
+  // a vaga da peça i mais perto da posição atual, para o giro tomar o caminho curto
+  const maisPerto = (i) => {
+    const base = Math.round(alvo);
+    let d = mod(i - base, n);
+    if (d > n / 2) d -= n;
+    return base + d;
   };
-  window.addEventListener("scroll", aoRolar, { passive: true });
+  const irPara = (c) => { alvo = c; acordar(); };
 
   /* Inclinação que segue o mouse: a espiral vira um pouco na direção do cursor */
   let inclAlvoX = INCLINACAO, inclAlvoZ = 0;
@@ -595,7 +560,7 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     });
   }
 
-  /* Laço: mola criticamente amortecida até o alvo. Dorme quando tudo assenta; acorda com a rolagem, o mouse ou o
+  /* Laço: mola criticamente amortecida até o alvo. Dorme quando tudo assenta; acorda com o arraste, o mouse ou o
      relógio do carrossel. Fora da tela, não roda. */
   let quadro = 0, antes = 0, visivel = false, ultimaTroca = performance.now(), relogio = 0;
   const passoLaco = (agora) => {
@@ -646,10 +611,11 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     if (visivel) pronto();
   }).observe(trilho);
 
-  /* Arrastar: na horizontal (ou na vertical, com o mouse) gira a espiral; a página acompanha */
+  /* Arrastar: na horizontal (ou na vertical, com o mouse) gira a espiral. No toque, arrastar na vertical rola a página. */
+  const noMenu = (e) => colunaTitulos.contains(e.target);
   palco.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    const i = alvoDaRolagem();
+    if (noMenu(e) || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const i = alvo;
     Object.assign(arraste, { ativo: true, moveu: false, x: e.clientX, y: e.clientY, inicio: i, ultT: performance.now(), ultV: i, vel: 0 });
   });
   palco.addEventListener("pointermove", (e) => {
@@ -662,22 +628,20 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
       arraste.moveu = true;
       palco.setPointerCapture(e.pointerId);
       palco.classList.add("arrastando");
-      lenis?.stop();
     }
     const delta = arraste.eixo === "x" ? -dx / (geo.cardW * 1.1) : -dy / (geo.cardH * 1.4);
-    const i = clamp(arraste.inicio + delta, 0, n - 1);
+    const i = arraste.inicio + delta;
     const agora = performance.now();
     arraste.vel = arraste.vel * .6 + (i - arraste.ultV) / Math.max(1, agora - arraste.ultT) * .4;
     arraste.ultT = agora;
     arraste.ultV = i;
-    irPara(i, true);
+    irPara(i);
   });
   const soltar = () => {
     if (!arraste.ativo) return;
     arraste.ativo = false;
     if (!arraste.moveu) return;
     palco.classList.remove("arrastando");
-    lenis?.start();
     const impulso = performance.now() - arraste.ultT < 90 ? clamp(arraste.vel * 1e3, -24, 24) : 0;
     irPara(Math.round(arraste.ultV + impulso / OMEGA));
   };
@@ -686,18 +650,20 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
 
   palco.addEventListener("click", (e) => {
     if (arraste.moveu) { arraste.moveu = false; return; }
+    if (noMenu(e)) return;
     const r = palco.getBoundingClientRect();
     const c = postSob(e.clientX - r.left, e.clientY - r.top);
     if (c === null) return;
     if (Math.round(atual) === c) abrir(mod(c, n));
-    else irPara(mod(c, n));
+    else irPara(c);
   });
 
   /* Teclado no palco: setas andam um post, Enter abre */
   palco.addEventListener("keydown", (e) => {
-    const k = Math.round(alvoDaRolagem());
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") { if (k < n - 1) { e.preventDefault(); irPara(k + 1); } }
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { if (k > 0) { e.preventDefault(); irPara(k - 1); } }
+    if (noMenu(e)) return;
+    const k = Math.round(alvo);
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); irPara(k + 1); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); irPara(k - 1); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(mod(k, n)); }
   });
 
@@ -765,15 +731,10 @@ function iniciarHelice(trilho, lenis, reduzido, podeHover) {
     b.addEventListener("click", () => abrir(i));
   });
 
-  // o trilho ganha altura com a classe: depois disso a página mudou de tamanho
-  trilho.style.setProperty("--passos", String(n));
   trilho.classList.add("pronta");
   lenis?.resize();
   medir();
-  medirTrilho();
-  new ResizeObserver(() => { medir(); medirTrilho(); aoRolar(); }).observe(palco);
-  new ResizeObserver(() => { medirTrilho(); alvo = alvoDaRolagem(); acordar(); }).observe(document.body);
-  atual = alvo = alvoDaRolagem();
+  new ResizeObserver(() => { medir(); acordar(); }).observe(palco);
   desenhar(atual);
 }
 
