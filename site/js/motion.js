@@ -123,6 +123,39 @@ const parallax = [...document.querySelectorAll("[data-parallax-y]")];
 const cabecalho = document.querySelector("[data-cabecalho]");
 // Início: o logotipo da barra só aparece quando a capa (com o logotipo grande) já saiu quase toda da tela
 const capaComLogo = cabecalho?.hasAttribute("data-logo-capa") ? document.querySelector(".capa") : null;
+// Início no desktop: na capa só o botão de menu aparece; ele abre a barra numa cortina da esquerda para a direita
+// (classes .nav-lateral e .nav-aberta, regras em cabecalho.css). Passada a capa, a barra volta ao normal.
+const desktop = window.matchMedia("(min-width: 1021px)");
+let limparLateral;
+const semTransicao = (mudar) => {
+  cabecalho.classList.add("sem-transicao");
+  mudar();
+  void cabecalho.offsetWidth;
+  cabecalho.classList.remove("sem-transicao");
+};
+const usaNavLateral = () => !!capaComLogo && desktop.matches && !cabecalho.classList.contains("logo-na-barra");
+const alternarNavLateral = (abrir) => {
+  clearTimeout(limparLateral);
+  const botao = cabecalho.querySelector("[data-abrir-menu]");
+  botao?.setAttribute("aria-expanded", String(abrir));
+  if (abrir) {
+    if (!cabecalho.classList.contains("nav-lateral")) semTransicao(() => cabecalho.classList.add("nav-lateral"));
+    cabecalho.classList.add("nav-aberta");
+  } else {
+    cabecalho.classList.remove("nav-aberta");
+    // Depois que a cortina fecha, volta ao estado da capa (assim a barra sobe como antes quando a capa passa)
+    limparLateral = setTimeout(() => {
+      if (!cabecalho.classList.contains("nav-aberta")) semTransicao(() => cabecalho.classList.remove("nav-lateral"));
+    }, 1000);
+  }
+};
+const resetarNavLateral = () => {
+  if (!cabecalho?.classList.contains("nav-lateral")) return;
+  clearTimeout(limparLateral);
+  cabecalho.classList.remove("nav-aberta", "nav-lateral");
+  cabecalho.querySelector("[data-abrir-menu]")?.setAttribute("aria-expanded", "false");
+};
+desktop.addEventListener("change", resetarNavLateral);
 // A barra fica sempre presa no topo (não some ao rolar) e troca de cores conforme o que passa por baixo dela:
 // sobre uma seção invertida (.secao-clara) ou um bloco com tema próprio (data-tema="escuro"), ela ganha a
 // classe "invertido" e usa as cores do outro tema (regras em base.css), para nunca sumir no fundo.
@@ -148,7 +181,11 @@ const aoRolar = () => {
   const y = window.scrollY;
   const vh = window.innerHeight;
   cabecalho?.classList.toggle("rolou", y > 20);
-  if (capaComLogo) cabecalho.classList.toggle("logo-na-barra", capaComLogo.getBoundingClientRect().bottom < vh * 0.35);
+  if (capaComLogo) {
+    const passou = capaComLogo.getBoundingClientRect().bottom < vh * 0.35;
+    if (passou && !cabecalho.classList.contains("logo-na-barra")) resetarNavLateral();
+    cabecalho.classList.toggle("logo-na-barra", passou);
+  }
   ajustarContraste();
   if (reduzido) return;
   for (const el of escalas) {
@@ -200,6 +237,10 @@ botoesTema.forEach((botao) => {
 const botaoMenu = document.querySelector("[data-abrir-menu]");
 const menu = document.getElementById("menu-principal");
 botaoMenu?.addEventListener("click", () => {
+  if (usaNavLateral()) {
+    alternarNavLateral(!cabecalho.classList.contains("nav-aberta"));
+    return;
+  }
   const aberto = botaoMenu.getAttribute("aria-expanded") === "true";
   botaoMenu.setAttribute("aria-expanded", String(!aberto));
   menu?.classList.toggle("aberto", !aberto);
@@ -209,6 +250,7 @@ botaoMenu?.addEventListener("click", () => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu?.classList.contains("aberto")) botaoMenu?.click();
+  else if (e.key === "Escape" && cabecalho?.classList.contains("nav-aberta")) alternarNavLateral(false);
 });
 /* Botões magnéticos: acompanham levemente o cursor */
 if (podeHover && !reduzido) {
