@@ -38,6 +38,11 @@ ul[data-c-rodape] a[data-c-rodape] { display: inline-block; }
 .base[data-c-rodape] { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 5rem); padding-block: 1.5rem; border-top: 1px solid var(--linha); font-size: 0.9rem; }
 /* Privacidade, preferências de cookies e voltar ao topo */
 .legal[data-c-rodape] { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+/* Telas largas: direitos à esquerda, CNPJ no centro exato, links à direita */
+@media (min-width: 900px) {
+  .base[data-c-rodape] { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .legal[data-c-rodape] { justify-self: end; }
+}
 .legal[data-c-rodape] button[data-c-rodape] { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 
 /* Logo gigante na base: inteiro, sem cortar o símbolo */

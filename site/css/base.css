@@ -83,6 +83,25 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
+/* Geist Mono: só nos títulos de seção ({Serviços}, {Projetos}...), em teste */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/geist-mono-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/fonts/geist-mono-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 /* Tokens da marca (ver docs/identidade-visual.md) */
 :root {
   --navy: #1e1240;
@@ -99,6 +118,7 @@
   --fonte-titulo: 'Bricolage Grotesque Variable', 'Plus Jakarta Sans Variable', 'Segoe UI', Arial, sans-serif;
   --peso-titulo: 800;
   --fonte-texto: 'Plus Jakarta Sans Variable', 'Segoe UI', Arial, sans-serif;
+  --fonte-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   --largura: 1320px;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -266,7 +286,10 @@ p { margin: 0; text-wrap: pretty; }
 .titulo-md { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3rem); }
 .destaque { font-style: normal; color: var(--destaque); }
 .suave { color: var(--texto-suave); }
-.apoio { font-size: 0.95rem; color: var(--cor-apoio); font-weight: 600; letter-spacing: 0.01em; }
+/* Título de seção: Geist Mono entre chaves, lilás nos dois temas (em teste) */
+.apoio { font-family: var(--fonte-mono); font-size: 1.95rem; line-height: 1.2; color: #b79cfd; font-weight: 500; letter-spacing: -0.02em; }
+.apoio::before { content: '{'; }
+.apoio::after { content: '}'; }
 
 .container { width: min(100% - 2 * var(--gutter), var(--largura)); margin-inline: auto; }
 .secao { padding-block: clamp(5rem, 3rem + 7vw, 9.5rem); position: relative; }

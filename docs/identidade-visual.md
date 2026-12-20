@@ -76,7 +76,8 @@ Regras de uso:
 - **Títulos: Bricolage Grotesque**, peso 800 (`--peso-titulo`), entreletra apertada.
 - **Palavras de destaque nos títulos:** só a cor de destaque, sem itálico (a Bricolage não tem itálico, e o catálogo destaca só pela cor).
 - **Subtítulos e parágrafos: Plus Jakarta Sans.**
-- As duas são servidas pelo próprio site (arquivos variáveis do Fontsource em `site/fonts/`), sem Google Fonts.
+- **Títulos de seção (`.apoio`): Geist Mono** entre chaves, 1.95rem, lilás `#b79cfd` nos dois temas (ex.: `{Serviços}`). Em teste desde 2026-12-20, por pedido do dono.
+- As fontes são servidas pelo próprio site (arquivos variáveis do Fontsource em `site/fonts/`), sem Google Fonts.
 
 ## Estilo geral
 - Fundos animados próprios, sem o "orbe de luz" genérico:

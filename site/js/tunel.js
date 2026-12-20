@@ -83,7 +83,7 @@ export function iniciarTunel(lenis, reduzido) {
       stage.width = root.clientWidth;
       stage.height = root.clientHeight;
       stage.isMobile = stage.width < 768;
-      const width = stage.isMobile ? Math.max(130, Math.min(180, stage.width * .38)) : Math.max(180, Math.min(270, stage.width * .18));
+      const width = stage.isMobile ? Math.max(170, Math.min(240, stage.width * .5)) : Math.max(240, Math.min(360, stage.width * .24));
       cartoes.forEach((c) => c.el.style.width = `${width}px`);
       root.style.perspective = stage.isMobile ? "900px" : "1200px";
       root.style.setProperty("--pt-vmin", `${Math.min(stage.width, stage.height) / 100}px`);
