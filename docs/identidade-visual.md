@@ -1,6 +1,6 @@
 # Identidade visual da Nexus
 
-Marca: **nexusag** (Nexus Agência). O "x" do nome é substituído pelo símbolo.
+Marca: **nexusag** (Nexus Agência). O símbolo fica à esquerda do nome "nexusag" (o "x" é uma letra normal; "ag" na cor de destaque).
 
 ## Logo
 
@@ -8,7 +8,7 @@ Marca: **nexusag** (Nexus Agência). O "x" do nome é substituído pelo símbolo
 |---|---|
 | `brand/logo/logotipo-colorido-claro.svg` | **Oficial.** Letras brancas, para fundo escuro (usado no site) |
 | `brand/logo/logotipo-colorido-escuro.svg` | **Oficial.** Letras navy, para fundo claro |
-| `brand/logo/*.jpg` | Referência apenas (não usar no site) |
+| `brand/logo/*.png` | Referência apenas (não usar no site): o logo atual sobre fundo claro e escuro |
 
 Cópias usadas pelo site ficam em `site/brand/`. O símbolo isolado está desenhado em SVG direto no HTML das páginas (estilo em `site/css/simbolo.css`) e o favicon é `site/favicon.svg`.
 
@@ -20,7 +20,7 @@ Cópias usadas pelo site ficam em `site/brand/`. O símbolo isolado está desenh
 
 ## Cores
 
-Valores oficiais vindos dos SVGs (as variações de 1 ou 2 pontos em relação aos JPGs são compressão). Os tokens estão em `site/css/base.css`.
+Valores oficiais vindos dos SVGs (as variações de 1 ou 2 pontos em relação aos PNGs de referência são compressão). Os tokens estão em `site/css/base.css`.
 
 | SVG oficial | Hex |
 |---|---|

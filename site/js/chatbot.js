@@ -254,8 +254,8 @@ export function iniciarChatbot(reduzido) {
     <header class="cb-topo">
       <div class="cb-luz" aria-hidden="true"></div>
       <div class="cb-id">
-        <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="112" height="40">
-        <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="nexusag" width="112" height="40">
+        <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="112" height="38">
+        <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="nexusag" width="112" height="38">
         <p>Tire dúvidas ou siga para o WhatsApp</p>
       </div>
       <button type="button" class="cb-acao cb-recomecar" aria-label="Recomeçar a conversa" title="Recomeçar">${ICONE_RECOMECAR}</button>
