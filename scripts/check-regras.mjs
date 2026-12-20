@@ -10,9 +10,10 @@ const IGNORAR = [path.join('site', 'js', 'vendor')];
 const EXTENSOES = new Set(['.js', '.mjs', '.css', '.html', '.md', '.json', '.svg']);
 
 // Plus Jakarta Sans fica de fora: é fonte oficial da marca Nexus (docs/identidade-visual.md), e a marca tem prioridade.
+// Geist Mono também fica de fora (só a Geist sem "Mono" é proibida): é usada apenas nos títulos de seção ({Serviços}), não como fonte principal.
 const fontesProibidas = [
   'Inter', 'Manrope', 'Outfit', 'DM Sans', 'Space Grotesk', 'Satoshi', 'General Sans',
-  'Poppins', 'Montserrat', 'Roboto', 'Open Sans', 'Lato', 'Nunito', 'Raleway', 'Geist', 'IBM Plex Sans',
+  'Poppins', 'Montserrat', 'Roboto', 'Open Sans', 'Lato', 'Nunito', 'Raleway', 'Geist(?![\\s+-]Mono)', 'IBM Plex Sans',
   'Work Sans', 'Sora', 'Instrument Serif', 'Fraunces', 'Playfair Display',
 ];
 const iconesProibidos = [
