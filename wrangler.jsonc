@@ -1,0 +1,11 @@
+// Worker que só serve os arquivos de site/ (sem código de servidor).
+// O deploy roda pelo GitHub Actions: .github/workflows/deploy.yml
+{
+  "name": "nexus-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

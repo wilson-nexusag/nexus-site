@@ -1,5 +1,5 @@
 // Verifica as regras de docs/regras-de-conteudo.md no código do site.
-// Rode antes de publicar: npm run check:regras (o Cloudflare Pages também roda antes de cada deploy).
+// Rode antes de publicar: npm run check:regras (o GitHub Actions também roda antes de cada deploy).
 import fs from 'node:fs';
 import path from 'node:path';
 

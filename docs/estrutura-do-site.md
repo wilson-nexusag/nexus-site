@@ -66,7 +66,7 @@ Formulário com os campos:
 - Tipo de serviço
 
 ## Página não encontrada (`404.html`)
-O Cloudflare Pages serve `site/404.html` para qualquer endereço que não existe.
+O Worker da Cloudflare serve `site/404.html` para qualquer endereço que não existe.
 - Texto à esquerda: "Erro 404", título "Essa conexão se perdeu.", botões para a Início e o Contato e links diretos para Sobre, Serviços e Projetos.
 - À direita, o símbolo da Nexus com o ponto laranja solto, flutuando longe da vaga e preso aos nós por fios tracejados. O visitante arrasta o ponto de volta (ou usa Enter/Espaço com o foco nele); ao encaixar, os fios ficam firmes e uma onda sai dos anéis. Script em `site/js/religar.js`, estilo em `site/css/pagina-404.css`.
 
