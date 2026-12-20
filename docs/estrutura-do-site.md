@@ -58,7 +58,7 @@ Uma página por site da vitrine (13), no molde de estudo de caso de rovellestudi
 As imagens ficam na pasta de cada página (`capa.webp`, `tela-1..4.webp`, `celular-1..3.webp`) e são capturas do modelo premium de cada nicho. Os textos são provisórios e descrevem só o que o modelo realmente tem. Ao mudar o cabeçalho ou o rodapé, mude também nessas 13 páginas.
 
 ## Contato
-Formulário com os campos:
+Repete a seção "Contato" da Início (texto à esquerda, formulário à direita); só o botão muda: verde, com o ícone do WhatsApp, e abre a conversa com a mensagem já escrita (nome, empresa e serviços). Formulário com os campos:
 - Nome
 - WhatsApp
 - Empresa ou projeto
@@ -75,8 +75,8 @@ O Worker da Cloudflare serve `site/404.html` para qualquer endereço que não ex
 - **Vídeos do YouTube** só carregam com consentimento: o Shorts da Início (iframe com `data-src`) mostra um aviso na tela do celular e o vídeo da Sobre pede ao clicar no play. Os dois avisos têm Permitir e ver.
 - **Política de privacidade** (`site/privacidade/`): o que o formulário coleta (via Formspree), o chat, o armazenamento no navegador, YouTube, hospedagem na Cloudflare e os direitos da LGPD. Razão social, CNPJ, endereço, encarregado, prazo de guarda e data estão como [preencher].
 
-## Formulário (comum a Início e Contato)
-Envia para o Formspree sem sair da página (detalhes em [deploy.md](deploy.md)).
+## Formulário (Início, Contato e modal do diagnóstico)
+Na Início, envia para o Formspree sem sair da página. Na Contato e no modal (aberto pelos botões "Diagnóstico gratuito" e "Fale com a Nexus" de todas as páginas), abre o WhatsApp com a mensagem pronta. Detalhes em [deploy.md](deploy.md).
 
 ## Animações e padrões adaptados das referências
 | Padrão | De onde veio | Onde está |

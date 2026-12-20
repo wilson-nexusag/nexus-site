@@ -94,3 +94,14 @@ fieldset.invalido[data-c-formulario] .opcao[data-c-formulario] { border-color: r
   .sucesso.visivel[data-c-formulario] .onda[data-c-formulario] { animation: none; }
   .sucesso-titulo[data-c-formulario], .sucesso-texto[data-c-formulario], .sucesso-outra[data-c-formulario] { opacity: 1; transform: none; transition: none; }
 }
+
+/* Botão do modo WhatsApp (Contato e modal do diagnóstico): verde do símbolo, com o ícone do WhatsApp na frente */
+.botao-whatsapp[data-c-formulario] {
+  background: var(--verde); color: var(--navy);
+  box-shadow: 0 14px 40px -16px rgb(63 191 127 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+.botao-whatsapp[data-c-formulario]::before { background: var(--texto); }
+.botao-whatsapp[data-c-formulario]:hover { color: var(--fundo); }
+.botao-whatsapp[data-c-formulario] svg { width: 1.3em; height: 1.3em; }
+.botao-whatsapp[data-c-formulario]:hover svg { transform: none; }
+.botao-whatsapp[data-c-formulario]:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
