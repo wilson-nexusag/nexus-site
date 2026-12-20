@@ -58,7 +58,7 @@ Uma página por site da vitrine (13), no molde de estudo de caso de rovellestudi
 As imagens ficam na pasta de cada página (`capa.webp`, `tela-1..4.webp`, `celular-1..3.webp`) e são capturas do modelo premium de cada nicho. Os textos são provisórios e descrevem só o que o modelo realmente tem. Ao mudar o cabeçalho ou o rodapé, mude também nessas 13 páginas.
 
 ## Contato
-Repete a seção "Contato" da Início (texto à esquerda, formulário à direita); só o botão muda: verde, com o ícone do WhatsApp, e abre a conversa com a mensagem já escrita (nome, empresa e serviços). Formulário com os campos:
+Sem topo de página: abre direto na seção "Contato" da Início (texto à esquerda, formulário à direita), com o título como `<h1>`; só o botão muda: verde, com o ícone do WhatsApp, e abre a conversa com a mensagem já escrita (nome, empresa e serviços). Formulário com os campos:
 - Nome
 - WhatsApp
 - Empresa ou projeto

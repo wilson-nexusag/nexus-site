@@ -97,7 +97,7 @@ fieldset.invalido[data-c-formulario] .opcao[data-c-formulario] { border-color: r
 
 /* Botão do modo WhatsApp (Contato e modal do diagnóstico): verde do símbolo, com o ícone do WhatsApp na frente */
 .botao-whatsapp[data-c-formulario] {
-  background: var(--verde); color: var(--navy);
+  background: var(--verde); color: var(--branco);
   box-shadow: 0 14px 40px -16px rgb(63 191 127 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 .botao-whatsapp[data-c-formulario]::before { background: var(--texto); }
