@@ -13,7 +13,7 @@
 
 ## Início
 Uma prévia de todas as páginas, mais objetiva:
-- **Hero:** logotipo nexusag em tamanho de tela com um anel 3D dos modelos de site girando em volta (`site/css/anel-modelos.css`, `site/js/anel.js`). Gira sozinho, acelera com a rolagem, pode ser arrastado e inclina com o mouse; clicar numa capa abre o modelo. Na base, só o título com a proposta da agência; o canto direito fica livre para o botão do chat. Referência: draper.framer.website.
+- **Hero:** logotipo nexusag em tamanho de tela com um anel 3D dos modelos de site girando em volta (`site/css/anel-modelos.css`, `site/js/anel.js`). Gira sozinho, acelera com a rolagem, pode ser arrastado e inclina com o mouse; clicar numa capa abre a página do modelo em `/projetos/<segmento>/` (na mesma aba, com a transição de página). Na base, só o título com a proposta da agência; o canto direito fica livre para o botão do chat. Referência: draper.framer.website.
 - **Sobre nós (resumo):** texto curto e imagem, com link para `/sobre`.
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
 - **Criação e desenvolvimento:** vitrine de modelos em duas faixas que passam devagar, a de cima para a esquerda e a de baixo para a direita, com o nome do modelo e o nicho (`site/css/vitrine-modelos.css`).
@@ -22,9 +22,8 @@ Uma prévia de todas as páginas, mais objetiva:
 - **Contato:** o formulário.
 
 ## Sobre nós
-Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores, sócios e processo.
+Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores e processo.
 - **Topo:** o mesmo céu estrelado da capa de Projetos (`site/css/ceu-estrelado.css`), no lugar das curvas de nível.
-- **Sócios ("Quem conduz a Nexus"):** entre "O que nos move" e "Como trabalhamos". Texto preso à esquerda e dois retratos desencontrados à direita, com nome, especialidade e cargo: Wallace Neander (Engenheiro de Dados, CEO) e Bianca Lima (Especialista em Marketing de Performance, CEO). Fotos em `site/sobre/` (`wallace-neander.jpg`, `bianca-lima.jpg`); o ponto de foco do recorte fica na variável `--foco` de cada `<img>`. Estilo em `site/css/pagina-sobre.css`.
 - **Como trabalhamos (percurso):** as cinco etapas são painéis que se abrem um de cada vez (no computador lado a lado, o aberto ocupa o espaço que sobra e os fechados mostram o nome de pé; no celular, acordeão vertical). Uma linha liga os nós das etapas e um sinal corre por ela; quando chega ao próximo nó, a etapa seguinte abre, e a linha fica pintada com a cor de cada etapa (Diagnóstico roxo, Estratégia laranja, Criação verde, Lançamento lilás, Otimização com as quatro). No fim da linha, o anel do resultado acende. Cada painel aberto tem um desenho próprio animado: radar de cinco eixos que mede a marca e marca o ponto mais fraco, rota escolhida entre caminhos, peças que se encaixam com a mesma cor, ondas que alcançam o público e barras ajustadas com a tendência subindo. A sequência começa quando a seção aparece, espera com o mouse ou o foco em cima e para na Otimização; o botão abaixo pausa, continua ou recomeça. Clicar numa etapa ou usar as setas assume o controle. Sem JS, as etapas aparecem todas abertas, em lista; com movimento reduzido, nada anda sozinho. Estilo em `site/css/percurso.css`, comportamento em `site/js/percurso.js`.
 
 ## Serviços
@@ -93,7 +92,7 @@ Envia para o Formspree sem sair da página (detalhes em [deploy.md](deploy.md)).
 | Chamada final com fundo animado | Crevix | `site/css/chamada.css` |
 | Logo gigante no rodapé | Crevix | `site/css/rodape.css` |
 | Título revelado palavra por palavra | Crevix (todas as páginas) | atributo `data-palavras` (`site/js/motion.js`) |
-| Lista de serviços com prévia que segue o cursor | Crevix `/service` | `site/css/lista-servicos.css` |
+| Lista de serviços em linhas de tipografia grande | Crevix `/service` | `site/css/lista-servicos.css` |
 | Letreiro rolante | Kontra (logos) | `site/css/letreiro.css`, com o "X" do símbolo como separador |
 | Faixa horizontal arrastável | Kontra (processo) | `[data-arrastar]` em `site/js/motion.js` (sem uso no momento) |
 | Cartões empilhados ao rolar | Crevix `/project` | `site/css/identidade-visual.css` |
