@@ -111,7 +111,8 @@
   left: 50%;
   top: 50%;
   width: 300px;
-  aspect-ratio: 4 / 5;
+  /* os criativos são quadrados (900x900): o cartão também, para não cortar o texto da arte */
+  aspect-ratio: 1 / 1;
   opacity: 0;
   will-change: transform;
   pointer-events: auto;
@@ -132,11 +133,9 @@
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0, 0, 0.2, 1);
+  object-fit: contain;
   -webkit-user-drag: none;
 }
-.pt-card__frame[data-c-tunel-criativos]:hover .pt-card__img[data-c-tunel-criativos] { transform: scale(1.1); }
 .pt-card__shade[data-c-tunel-criativos] {
   position: absolute;
   inset: 0;
