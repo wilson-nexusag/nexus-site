@@ -29,7 +29,7 @@ Configuração única, em Settings > Secrets and variables > Actions do reposit�
 - `CLOUDFLARE_ACCOUNT_ID`: o Account ID (painel da Cloudflare, Workers & Pages, coluna da direita).
 - `CLOUDFLARE_API_TOKEN`: token criado em My Profile > API Tokens com o modelo "Edit Cloudflare Workers".
 
-Domínio próprio: no painel, Workers & Pages > nexus-site > Settings > Domains & Routes.
+Domínio próprio: `nexusag.co` e `www.nexusag.co`, declarados em `routes` no `wrangler.jsonc` (o deploy liga os dois ao Worker). A zona `nexusag.co` precisa estar na mesma conta da Cloudflare dos secrets abaixo, e o domínio não pode ter registros DNS `A`/`AAAA`/`CNAME` antigos em `@` ou `www`, senão o deploy falha. Para conferir: Workers & Pages > nexus-site > Settings > Domains & Routes.
 
 ## Formulário
 O formulário envia para o Formspree: `https://formspree.io/f/xrpkbwpp` (os envios aparecem no painel do Formspree). Ele aparece em três lugares: `site/index.html`, `site/contato/index.html` e o modal do diagnóstico (`ENDPOINT` em `site/js/diagnostico.js`). Nas páginas, a URL está em `data-endpoint` e em `action` da tag `<form class="formulario" ...>` (para trocar, mude nas 5 posições).

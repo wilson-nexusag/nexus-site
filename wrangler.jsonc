@@ -3,6 +3,11 @@
 {
   "name": "nexus-site",
   "compatibility_date": "2026-12-01",
+  // Domínio próprio: a zona nexusag.co precisa estar na mesma conta da Cloudflare.
+  "routes": [
+    { "pattern": "nexusag.co", "custom_domain": true },
+    { "pattern": "www.nexusag.co", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./site",
     "not_found_handling": "404-page",
