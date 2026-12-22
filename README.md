@@ -1,6 +1,6 @@
 # Nexus: site institucional
 
-Site estático da agência Nexus, feito em HTML, CSS e JavaScript puros e publicado no Cloudflare Pages.
+Site estático da agência Nexus, feito em HTML, CSS e JavaScript puros e publicado no Cloudflare Workers.
 Não precisa instalar nada: o que vai ao ar é a pasta [site/](site/).
 
 ```bash

@@ -16,7 +16,8 @@ import { iniciarPercurso } from "./percurso.js";
 import { iniciarVideos } from "./video.js";
 import { iniciarInstagram } from "./instagram.js";
 import { iniciarLogoOnda } from "./logo-onda.js";
-import { iniciarEspelho } from "./espelho.js";
+import { iniciarFormularios } from "./formulario.js";
+import { iniciarDiagnostico } from "./diagnostico.js";
 import { iniciarChatbot } from "./chatbot.js";
 import { iniciarChatbotVendas } from "./chatbot-vendas.js";
 import { iniciarTransicao } from "./transicao.js";
@@ -126,6 +127,39 @@ const parallax = [...document.querySelectorAll("[data-parallax-y]")];
 const cabecalho = document.querySelector("[data-cabecalho]");
 // Início: o logotipo da barra só aparece quando a capa (com o logotipo grande) já saiu quase toda da tela
 const capaComLogo = cabecalho?.hasAttribute("data-logo-capa") ? document.querySelector(".capa") : null;
+// Início no desktop: na capa só o botão de menu aparece; ele abre a barra numa cortina da esquerda para a direita
+// (classes .nav-lateral e .nav-aberta, regras em cabecalho.css). Passada a capa, a barra volta ao normal.
+const desktop = window.matchMedia("(min-width: 1021px)");
+let limparLateral;
+const semTransicao = (mudar) => {
+  cabecalho.classList.add("sem-transicao");
+  mudar();
+  void cabecalho.offsetWidth;
+  cabecalho.classList.remove("sem-transicao");
+};
+const usaNavLateral = () => !!capaComLogo && desktop.matches && !cabecalho.classList.contains("logo-na-barra");
+const alternarNavLateral = (abrir) => {
+  clearTimeout(limparLateral);
+  const botao = cabecalho.querySelector("[data-abrir-menu]");
+  botao?.setAttribute("aria-expanded", String(abrir));
+  if (abrir) {
+    if (!cabecalho.classList.contains("nav-lateral")) semTransicao(() => cabecalho.classList.add("nav-lateral"));
+    cabecalho.classList.add("nav-aberta");
+  } else {
+    cabecalho.classList.remove("nav-aberta");
+    // Depois que a cortina fecha, volta ao estado da capa (assim a barra sobe como antes quando a capa passa)
+    limparLateral = setTimeout(() => {
+      if (!cabecalho.classList.contains("nav-aberta")) semTransicao(() => cabecalho.classList.remove("nav-lateral"));
+    }, 1000);
+  }
+};
+const resetarNavLateral = () => {
+  if (!cabecalho?.classList.contains("nav-lateral")) return;
+  clearTimeout(limparLateral);
+  cabecalho.classList.remove("nav-aberta", "nav-lateral");
+  cabecalho.querySelector("[data-abrir-menu]")?.setAttribute("aria-expanded", "false");
+};
+desktop.addEventListener("change", resetarNavLateral);
 // A barra fica sempre presa no topo (não some ao rolar) e troca de cores conforme o que passa por baixo dela:
 // sobre uma seção invertida (.secao-clara) ou um bloco com tema próprio (data-tema="escuro"), ela ganha a
 // classe "invertido" e usa as cores do outro tema (regras em base.css), para nunca sumir no fundo.
@@ -151,7 +185,11 @@ const aoRolar = () => {
   const y = window.scrollY;
   const vh = window.innerHeight;
   cabecalho?.classList.toggle("rolou", y > 20);
-  if (capaComLogo) cabecalho.classList.toggle("logo-na-barra", capaComLogo.getBoundingClientRect().bottom < vh * 0.35);
+  if (capaComLogo) {
+    const passou = capaComLogo.getBoundingClientRect().bottom < vh * 0.35;
+    if (passou && !cabecalho.classList.contains("logo-na-barra")) resetarNavLateral();
+    cabecalho.classList.toggle("logo-na-barra", passou);
+  }
   ajustarContraste();
   if (reduzido) return;
   for (const el of escalas) {
@@ -203,6 +241,10 @@ botoesTema.forEach((botao) => {
 const botaoMenu = document.querySelector("[data-abrir-menu]");
 const menu = document.getElementById("menu-principal");
 botaoMenu?.addEventListener("click", () => {
+  if (usaNavLateral()) {
+    alternarNavLateral(!cabecalho.classList.contains("nav-aberta"));
+    return;
+  }
   const aberto = botaoMenu.getAttribute("aria-expanded") === "true";
   botaoMenu.setAttribute("aria-expanded", String(!aberto));
   menu?.classList.toggle("aberto", !aberto);
@@ -212,20 +254,8 @@ botaoMenu?.addEventListener("click", () => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu?.classList.contains("aberto")) botaoMenu?.click();
+  else if (e.key === "Escape" && cabecalho?.classList.contains("nav-aberta")) alternarNavLateral(false);
 });
-/* Prévia que segue o cursor na lista de serviços */
-if (podeHover) {
-  document.querySelectorAll("[data-lista-previa]").forEach((lista) => {
-    lista.addEventListener("pointermove", (e) => {
-      lista.style.setProperty("--mx", `${e.clientX}px`);
-      lista.style.setProperty("--my", `${e.clientY}px`);
-    });
-    lista.querySelectorAll(".linha").forEach((linha) => {
-      linha.addEventListener("pointerenter", () => linha.classList.add("ativo"));
-      linha.addEventListener("pointerleave", () => linha.classList.remove("ativo"));
-    });
-  });
-}
 /* Botões magnéticos: acompanham levemente o cursor */
 if (podeHover && !reduzido) {
   document.querySelectorAll("[data-magnetico]").forEach((el) => {
@@ -293,193 +323,7 @@ document.querySelectorAll("[data-galeria]").forEach((galeria) => {
     lenis?.resize();
   }));
 });
-/* Máscara de telefone */
-document.querySelectorAll("[data-mascara-tel]").forEach((input) => {
-  input.addEventListener("input", () => {
-    const d = input.value.replace(/\D/g, "").slice(0, 11);
-    let v = d;
-    if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
-    if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-    input.value = v;
-  });
-});
-/* Contato: resumo ao lado do formulário, preenchido enquanto a pessoa digita (depois da máscara de telefone) */
-iniciarEspelho();
-/* Formulário: envio para o Formspree (data-endpoint) via fetch, sem sair da página.
-   Sem JS, o action do <form> faz o POST normal para o mesmo endereço.
-   Campos obrigatórios (nome, whatsapp) são validados pelo navegador antes do submit. */
-document.querySelectorAll("[data-formulario]").forEach((form) => {
-  const aviso = form.querySelector("[data-aviso]");
-  const botao = form.querySelector('[type="submit"]');
-  let enviando = false;
-  const avisar = (texto) => { if (aviso) aviso.textContent = texto; };
-
-  // Envio concluído: animação do painel [data-sucesso] (estilos em formulario.css)
-  const sucesso = form.querySelector("[data-sucesso]");
-  const simbolo = sucesso?.querySelector(".simbolo");
-  const titulo = sucesso?.querySelector(".sucesso-titulo");
-  const filhos = [...form.children].filter((el) => el !== sucesso);
-  filhos.forEach((el, i) => el.style.setProperty("--i", String(i)));
-  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
-
-  const mostrarSucesso = async () => {
-    if (!sucesso) {
-      avisar("Solicitação enviada com sucesso! Nossa equipe entrará em contato com você em breve.");
-      return;
-    }
-    avisar("");
-    // 1. os campos saem um a um
-    const alturaAntes = form.offsetHeight;
-    form.classList.add("enviado");
-    if (!reduzido) await esperar(400 + filhos.length * 45);
-    // 2. o formulário encolhe da altura dos campos até a do painel
-    form.style.height = `${alturaAntes}px`;
-    form.style.overflow = "hidden";
-    form.classList.add("recolhido");
-    sucesso.hidden = false;
-    const alturaDepois = sucesso.offsetHeight;
-    void form.offsetHeight;
-    form.style.height = `${alturaDepois}px`;
-    // 3. o painel entra e o símbolo se monta
-    requestAnimationFrame(() => {
-      sucesso.classList.add("visivel");
-      simbolo?.classList.add("visivel");
-    });
-    titulo?.focus({ preventScroll: true });
-    // traz o painel para a tela se o encolhimento o deixar fora de vista
-    const topo = form.getBoundingClientRect().top;
-    if (topo < 0 || topo > window.innerHeight * 0.5) {
-      if (lenis) lenis.scrollTo(form, { offset: -140 });
-      else form.scrollIntoView({ behavior: reduzido ? "auto" : "smooth", block: "center" });
-    }
-    if (!reduzido) await esperar(750);
-    form.style.height = "";
-    form.style.overflow = "";
-    lenis?.resize();
-  };
-
-  sucesso?.querySelector("[data-enviar-outra]")?.addEventListener("click", () => {
-    sucesso.classList.remove("visivel");
-    simbolo?.classList.remove("visivel");
-    sucesso.hidden = true;
-    form.classList.remove("recolhido");
-    // os campos voltam com a mesma entrada escalonada
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      form.classList.remove("enviado");
-      lenis?.resize();
-    }));
-    form.querySelector("input")?.focus({ preventScroll: true });
-  });
-
-  // Validação: todos os campos são obrigatórios (nome, WhatsApp completo, empresa e pelo menos um serviço).
-  // O JS assume a validação (novalidate) para mostrar as mensagens no estilo do site; sem JS vale o required do HTML.
-  form.noValidate = true;
-  const regras = [
-    { el: form.querySelector('[name="nome"]'), msg: (v) => (v.length < 2 ? "Informe seu nome." : "") },
-    {
-      el: form.querySelector('[name="whatsapp"]'),
-      msg: (v) => {
-        const d = v.replace(/\D/g, "");
-        if (!d) return "Informe seu WhatsApp com DDD.";
-        return d.length < 10 ? "Número incompleto. Informe o DDD e o número." : "";
-      }
-    },
-    { el: form.querySelector('[name="empresa_projeto"]'), msg: (v) => (v ? "" : "Informe o nome da sua empresa ou projeto.") },
-    { el: form.querySelector("fieldset"), grupo: true, msg: () => (form.querySelector('[name="servicos"]:checked') ? "" : "Escolha pelo menos um serviço.") }
-  ].filter((r) => r.el);
-  regras.forEach((r) => {
-    r.caixa = r.grupo ? r.el : r.el.closest(".campo") ?? r.el.parentElement;
-    r.erro = document.createElement("p");
-    r.erro.className = "erro";
-    r.erro.id = `erro-${Math.random().toString(36).slice(2, 9)}`;
-    r.erro.hidden = true;
-    r.erro.setAttribute("data-c-formulario", "");
-    r.caixa.append(r.erro);
-    r.el.setAttribute("aria-describedby", r.erro.id);
-  });
-  let tentou = false;
-  // devolve a primeira regra que falhou (ou null) e marca cada campo
-  const validar = () => {
-    let primeira = null;
-    for (const r of regras) {
-      const texto = r.msg(r.grupo ? "" : r.el.value.trim());
-      r.erro.textContent = texto;
-      r.erro.hidden = !texto;
-      r.caixa.classList.toggle("invalido", Boolean(texto));
-      if (!r.grupo) r.el.setAttribute("aria-invalid", String(Boolean(texto)));
-      if (texto && !primeira) primeira = r;
-    }
-    return primeira;
-  };
-  // depois da primeira tentativa, as mensagens somem conforme a pessoa corrige
-  const revalidar = () => { if (tentou && !validar()) avisar(""); };
-  form.addEventListener("input", revalidar);
-  form.addEventListener("change", revalidar);
-  form.addEventListener("reset", () => {
-    tentou = false;
-    for (const r of regras) {
-      r.erro.hidden = true;
-      r.erro.textContent = "";
-      r.caixa.classList.remove("invalido");
-      if (!r.grupo) r.el.removeAttribute("aria-invalid");
-    }
-  });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (enviando) return; // evita envio duplicado
-    tentou = true;
-    const falha = validar();
-    if (falha) {
-      avisar("Não foi possível enviar. Preencha todos os campos destacados.");
-      for (const r of regras) {
-        if (!r.caixa.classList.contains("invalido")) continue;
-        r.caixa.classList.remove("tremer");
-        void r.caixa.offsetWidth; // reinicia a animação
-        r.caixa.classList.add("tremer");
-      }
-      (falha.grupo ? falha.el.querySelector("input") : falha.el)?.focus({ preventScroll: true });
-      const topo = falha.caixa.getBoundingClientRect().top;
-      if (topo < 90 || topo > window.innerHeight * 0.8) {
-        if (lenis) lenis.scrollTo(falha.caixa, { offset: -140 });
-        else falha.caixa.scrollIntoView({ behavior: reduzido ? "auto" : "smooth", block: "center" });
-      }
-      return;
-    }
-    const endpoint = form.dataset.endpoint;
-    if (!endpoint) {
-      avisar("Formulário em configuração. Em breve você poderá enviar por aqui.");
-      return;
-    }
-    const dados = new FormData(form);
-    const servicos = dados.getAll("servicos").map(String);
-    const corpo = {
-      nome: String(dados.get("nome") ?? "").trim(),
-      whatsapp: String(dados.get("whatsapp") ?? "").trim(),
-      empresa_projeto: String(dados.get("empresa_projeto") ?? "").trim(),
-      servicos: servicos.length ? servicos.join(", ") : "Nenhum selecionado"
-    };
-
-    enviando = true;
-    if (botao) botao.disabled = true;
-    form.setAttribute("aria-busy", "true");
-    avisar("Enviando…");
-    try {
-      const resp = await fetch(endpoint, {
-        method: "POST",
-        body: JSON.stringify(corpo),
-        headers: { Accept: "application/json", "Content-Type": "application/json" }
-      });
-      if (!resp.ok) throw new Error(String(resp.status));
-      form.reset();
-      mostrarSucesso();
-    } catch {
-      // os dados preenchidos ficam no formulário para tentar de novo
-      avisar("Não foi possível enviar sua solicitação. Tente novamente.");
-    } finally {
-      enviando = false;
-      if (botao) botao.disabled = false;
-      form.removeAttribute("aria-busy");
-    }
-  });
-});
+/* Formulários de diagnóstico: validação, máscara de telefone e envio (Formspree ou WhatsApp) */
+iniciarFormularios(lenis, reduzido);
+/* Modal do diagnóstico: os botões "Diagnóstico gratuito" e "Fale com a Nexus" abrem o formulário */
+iniciarDiagnostico(lenis, reduzido);

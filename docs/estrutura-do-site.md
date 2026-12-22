@@ -13,7 +13,7 @@
 
 ## Início
 Uma prévia de todas as páginas, mais objetiva:
-- **Hero:** logotipo nexusag em tamanho de tela com um anel 3D dos modelos de site girando em volta (`site/css/anel-modelos.css`, `site/js/anel.js`). Gira sozinho, acelera com a rolagem, pode ser arrastado e inclina com o mouse; clicar numa capa abre o modelo. Na base, só o título com a proposta da agência; o canto direito fica livre para o botão do chat. Referência: draper.framer.website.
+- **Hero:** logotipo nexusag em tamanho de tela com um anel 3D dos modelos de site girando em volta (`site/css/anel-modelos.css`, `site/js/anel.js`). Gira sozinho, acelera com a rolagem, pode ser arrastado e inclina com o mouse; clicar numa capa abre a página do modelo em `/projetos/<segmento>/` (na mesma aba, com a transição de página). Na base, só o título com a proposta da agência; o canto direito fica livre para o botão do chat. Referência: draper.framer.website.
 - **Sobre nós (resumo):** texto curto e imagem, com link para `/sobre`.
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
 - **Criação e desenvolvimento:** vitrine de modelos em duas faixas que passam devagar, a de cima para a esquerda e a de baixo para a direita, com o nome do modelo e o nicho (`site/css/vitrine-modelos.css`).
@@ -23,9 +23,8 @@ Uma prévia de todas as páginas, mais objetiva:
 - **Contato:** o formulário.
 
 ## Sobre nós
-Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores, sócios e processo.
+Referência: Crevix `/about`. Textos e imagens: história, números reais, missão/visão/valores e processo.
 - **Topo:** o mesmo céu estrelado da capa de Projetos (`site/css/ceu-estrelado.css`), no lugar das curvas de nível.
-- **Sócios ("Quem conduz a Nexus"):** entre "O que nos move" e "Como trabalhamos". Texto preso à esquerda e dois retratos desencontrados à direita, com nome, especialidade e cargo: Wallace Neander (Engenheiro de Dados, CEO) e Bianca Lima (Especialista em Marketing de Performance, CEO). Fotos em `site/sobre/` (`wallace-neander.jpg`, `bianca-lima.jpg`); o ponto de foco do recorte fica na variável `--foco` de cada `<img>`. Estilo em `site/css/pagina-sobre.css`.
 - **Como trabalhamos (percurso):** as cinco etapas são painéis que se abrem um de cada vez (no computador lado a lado, o aberto ocupa o espaço que sobra e os fechados mostram o nome de pé; no celular, acordeão vertical). Uma linha liga os nós das etapas e um sinal corre por ela; quando chega ao próximo nó, a etapa seguinte abre, e a linha fica pintada com a cor de cada etapa (Diagnóstico roxo, Estratégia laranja, Criação verde, Lançamento lilás, Otimização com as quatro). No fim da linha, o anel do resultado acende. Cada painel aberto tem um desenho próprio animado: radar de cinco eixos que mede a marca e marca o ponto mais fraco, rota escolhida entre caminhos, peças que se encaixam com a mesma cor, ondas que alcançam o público e barras ajustadas com a tendência subindo. A sequência começa quando a seção aparece, espera com o mouse ou o foco em cima e para na Otimização; o botão abaixo pausa, continua ou recomeça. Clicar numa etapa ou usar as setas assume o controle. Sem JS, as etapas aparecem todas abertas, em lista; com movimento reduzido, nada anda sozinho. Estilo em `site/css/percurso.css`, comportamento em `site/js/percurso.js`.
 
 ## Serviços
@@ -35,7 +34,7 @@ A página tem quatro seções: a capa (espiral), "Como trabalhamos", "Softwares 
   - **Criação de sites:** capas 16:10 de `site/modelos/`; na tela cheia, o botão "Abrir o site" leva ao modelo em templates.nexusag.co.
   - **Identidade visual:** pranchas 3:2 de `site/identidade/`.
   
-  Cada peça mantém a proporção dela. Texto da capa à esquerda, espiral no meio e, à direita, o serviço da peça da frente (nome da peça, nome do serviço, descrição e o que inclui); no celular, texto em cima e serviço embaixo, sem a lista. A rolagem gira a espiral, o verso aparece borrado atrás, o clique abre a peça em tela cheia; dá para arrastar e usar as setas. Sem JS, as peças viram uma grade. Os textos de cada serviço ficam nos atributos `data-tipo`, `data-sub` e `data-lista` dos botões da lista `.hx-fonte`. Estilo em `site/css/helice-criativos.css`, comportamento em `site/js/helice.js` (a espiral é desenhada em WebGL2 num único canvas, duas chamadas à GPU por quadro; se o navegador não tiver WebGL2, por exemplo com a aceleração de hardware desligada, ela é desenhada em Canvas 2D; o modo usado fica em `data-render` no trilho).
+  Cada peça mantém a proporção dela. Texto da capa à esquerda, espiral no meio e, à direita, um menu fixo com os três serviços: o da peça da frente fica aberto (nome da peça, descrição e o que inclui) e clicar noutro gira a espiral até ele; no celular, texto em cima e os três nomes embaixo. A espiral ocupa uma tela e não depende da rolagem: gira só por arraste (mouse ou dedo), pelas setas ou pelo menu, sem fim (volta ao começo). O verso aparece borrado atrás e o clique abre a peça em tela cheia. Sem JS, as peças viram uma grade. Os textos de cada serviço ficam nos atributos `data-tipo`, `data-sub` e `data-lista` dos botões da lista `.hx-fonte`. Estilo em `site/css/helice-criativos.css`, comportamento em `site/js/helice.js` (a espiral é desenhada em WebGL2 num único canvas, duas chamadas à GPU por quadro; se o navegador não tiver WebGL2, por exemplo com a aceleração de hardware desligada, ela é desenhada em Canvas 2D; o modo usado fica em `data-render` no trilho).
 - **Como trabalhamos:** a rolagem monta o símbolo da Nexus. O palco fica preso na tela; cada etapa acende um dos quatro pontos, na ordem da marca (Diagnóstico no roxo de cima, Estratégia no laranja, Criação no verde, Lançamento no lilás), e puxa a conexão até o próximo, com um sinal na ponta da linha. Na Otimização o ciclo fecha, o X central gira para o lugar e sinais passam a circular pelas conexões. Ao lado, o título da seção e as etapas: a atual grande, em itálico e na cor dela, com a descrição aberta; clicar numa etapa leva até ela. A sequência aparece pelo desenho, sem números. Sem JS, o símbolo vem pronto e todas as descrições abertas. Estilo em `site/css/etapas.css`, comportamento em `site/js/etapas.js`. (A página Sobre usa outro componente, o percurso: veja acima.)
 - **Softwares e chatbots** (`#chatbots`, tom roxo): venda do serviço de chatbots. Texto à esquerda ("Um vendedor que nunca dorme.", o que entra e os botões "Quero um chatbot", que leva a `/contato`, e "Conversar com o nosso", que abre o chat da Nexus e só aparece com JS). À direita, um celular grande desenhado em CSS, sempre escuro, com uma conversa de exemplo que se escreve sozinha em loop: um cliente pede horário às 3h12 e o assistente responde, oferece opções, reserva e avisa a equipe. Um robô desenhado para a seção (SVG próprio, sem biblioteca) espia por cima do aparelho: a antena troca entre as quatro cores, ele pisca, olha para quem fala e mexe a boca quando a mensagem chega; enquanto ele "digita", os quatro pontos do símbolo acendem em losango. Atrás do celular, os anéis do símbolo; em volta, quatro notas nas posições das cores (Responde na hora no roxo, Entende o pedido no laranja, Fecha o horário no verde, Avisa a sua equipe no lilás) que acendem quando a conversa chega na etapa delas. O ritmo da conversa é ajustado em `RITMO`, no topo do JS. No celular estreito, as notas descem para baixo do aparelho. Só anima com a seção na tela; sem JS ou com "reduzir movimento", a conversa vem inteira e as notas acesas. Textos provisórios. Estilo em `site/css/chatbot-vendas.css`, comportamento em `site/js/chatbot-vendas.js`.
 - FAQ (acordeão).
@@ -60,14 +59,14 @@ Uma página por site da vitrine (13), no molde de estudo de caso de rovellestudi
 As imagens ficam na pasta de cada página (`capa.webp`, `tela-1..4.webp`, `celular-1..3.webp`) e são capturas do modelo premium de cada nicho. Os textos são provisórios e descrevem só o que o modelo realmente tem. Ao mudar o cabeçalho ou o rodapé, mude também nessas 13 páginas.
 
 ## Contato
-Formulário com os campos:
+Sem topo de página: abre direto na seção "Contato" da Início (texto à esquerda, formulário à direita), com o título como `<h1>`; só o botão muda: verde, com o ícone do WhatsApp, e abre a conversa com a mensagem já escrita (nome, empresa e serviços). Formulário com os campos:
 - Nome
 - WhatsApp
 - Empresa ou projeto
 - Tipo de serviço
 
 ## Página não encontrada (`404.html`)
-O Cloudflare Pages serve `site/404.html` para qualquer endereço que não existe.
+O Worker da Cloudflare serve `site/404.html` para qualquer endereço que não existe.
 - Texto à esquerda: "Erro 404", título "Essa conexão se perdeu.", botões para a Início e o Contato e links diretos para Sobre, Serviços e Projetos.
 - À direita, o símbolo da Nexus com o ponto laranja solto, flutuando longe da vaga e preso aos nós por fios tracejados. O visitante arrasta o ponto de volta (ou usa Enter/Espaço com o foco nele); ao encaixar, os fios ficam firmes e uma onda sai dos anéis. Script em `site/js/religar.js`, estilo em `site/css/pagina-404.css`.
 
@@ -77,8 +76,8 @@ O Cloudflare Pages serve `site/404.html` para qualquer endereço que não existe
 - **Vídeos do YouTube** só carregam com consentimento: o Shorts da Início (iframe com `data-src`) mostra um aviso na tela do celular e o vídeo da Sobre pede ao clicar no play. Os dois avisos têm Permitir e ver.
 - **Política de privacidade** (`site/privacidade/`): o que o formulário coleta (via Formspree), o chat, o armazenamento no navegador, YouTube, hospedagem na Cloudflare e os direitos da LGPD. Razão social, CNPJ, endereço, encarregado, prazo de guarda e data estão como [preencher].
 
-## Formulário (comum a Início e Contato)
-Envia para o Formspree sem sair da página (detalhes em [deploy.md](deploy.md)).
+## Formulário (Início, Contato e modal do diagnóstico)
+Na Início, envia para o Formspree sem sair da página. Na Contato e no modal (aberto pelos botões "Diagnóstico gratuito" e "Fale com a Nexus" de todas as páginas), abre o WhatsApp com a mensagem pronta. Detalhes em [deploy.md](deploy.md).
 
 ## Animações e padrões adaptados das referências
 | Padrão | De onde veio | Onde está |
@@ -94,7 +93,7 @@ Envia para o Formspree sem sair da página (detalhes em [deploy.md](deploy.md)).
 | Chamada final com fundo animado | Crevix | `site/css/chamada.css` |
 | Logo gigante no rodapé | Crevix | `site/css/rodape.css` |
 | Título revelado palavra por palavra | Crevix (todas as páginas) | atributo `data-palavras` (`site/js/motion.js`) |
-| Lista de serviços com prévia que segue o cursor | Crevix `/service` | `site/css/lista-servicos.css` |
+| Lista de serviços em linhas de tipografia grande | Crevix `/service` | `site/css/lista-servicos.css` |
 | Letreiro rolante | Kontra (logos) | `site/css/letreiro.css`, com o "X" do símbolo como separador |
 | Faixa horizontal arrastável | Kontra (processo) | `[data-arrastar]` em `site/js/motion.js` (sem uso no momento) |
 | Cartões empilhados ao rolar | Crevix `/project` | `site/css/identidade-visual.css` |

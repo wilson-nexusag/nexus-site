@@ -1,6 +1,6 @@
 # Identidade visual da Nexus
 
-Marca: **nexusag** (Nexus Agência). O "x" do nome é substituído pelo símbolo.
+Marca: **nexusag** (Nexus Agência). O símbolo fica à esquerda do nome "nexusag" (o "x" é uma letra normal; "ag" na cor de destaque).
 
 ## Logo
 
@@ -8,7 +8,7 @@ Marca: **nexusag** (Nexus Agência). O "x" do nome é substituído pelo símbolo
 |---|---|
 | `brand/logo/logotipo-colorido-claro.svg` | **Oficial.** Letras brancas, para fundo escuro (usado no site) |
 | `brand/logo/logotipo-colorido-escuro.svg` | **Oficial.** Letras navy, para fundo claro |
-| `brand/logo/*.jpg` | Referência apenas (não usar no site) |
+| `brand/logo/*.png` | Referência apenas (não usar no site): o logo atual sobre fundo claro e escuro |
 
 Cópias usadas pelo site ficam em `site/brand/`. O símbolo isolado está desenhado em SVG direto no HTML das páginas (estilo em `site/css/simbolo.css`) e o favicon é `site/favicon.svg`.
 
@@ -22,7 +22,7 @@ A imagem de prévia dos links (WhatsApp, Instagram, LinkedIn...) é `site/og.jpg
 
 ## Cores
 
-Valores oficiais vindos dos SVGs (as variações de 1 ou 2 pontos em relação aos JPGs são compressão). Os tokens estão em `site/css/base.css`.
+Valores oficiais vindos dos SVGs (as variações de 1 ou 2 pontos em relação aos PNGs de referência são compressão). Os tokens estão em `site/css/base.css`.
 
 | SVG oficial | Hex |
 |---|---|
@@ -78,7 +78,8 @@ Regras de uso:
 - **Títulos: Bricolage Grotesque**, peso 800 (`--peso-titulo`), entreletra apertada.
 - **Palavras de destaque nos títulos:** só a cor de destaque, sem itálico (a Bricolage não tem itálico, e o catálogo destaca só pela cor).
 - **Subtítulos e parágrafos: Plus Jakarta Sans.**
-- As duas são servidas pelo próprio site (arquivos variáveis do Fontsource em `site/fonts/`), sem Google Fonts.
+- **Títulos de seção (`.apoio`): Geist Mono** entre chaves, 1.95rem, lilás `#b79cfd` nos dois temas (ex.: `{Serviços}`). Em teste desde 2026-12-20, por pedido do dono.
+- As fontes são servidas pelo próprio site (arquivos variáveis do Fontsource em `site/fonts/`), sem Google Fonts.
 
 ## Estilo geral
 - Fundos animados próprios, sem o "orbe de luz" genérico:
@@ -86,7 +87,7 @@ Regras de uso:
   - **Malha viva** (mesmo shader, modo malha) nas chamadas e na citação: degradê das quatro cores sobre o grafite.
   - **Alcance** (`site/js/alcance.js` + `site/css/fundo-alcance.css`) nas seções de conteúdo: ondas de alcance saem dos quatro pontos do símbolo (nas posições dele), como uma campanha se espalhando. Pontinhos de público acendem na cor da onda que passa e os alcançados próximos se ligam por linhas finas. Perto do cursor o público também acende. Substituiu a malha quadriculada (2026-12).
 - **Troca de página "Maré"** (`site/js/transicao.js` + `site/css/transicao.css`): ao clicar num link interno, uma cortina da cor do fundo sobe com a borda em curva suave (marcada por uma sombra macia e um fio fino nas cores do símbolo, na ordem lilás, roxo, laranja e verde), que se achata ao cobrir a tela, enquanto o conteúdo desliza um pouco para cima e esmaece. Com a tela coberta, quatro luzes fracas acendem nas posições do símbolo e o nome da página de destino sobe letra por letra no meio. Na página nova a cortina continua subindo, com a curva na borda de trás, e o conteúdo novo sobe até o lugar. Desligada com movimento reduzido; um link pode pular a transição com `data-sem-transicao` ou trocar o nome mostrado com `data-transicao="..."`.
-- **Tela de carregamento** (`site/js/carregando.js` + `site/css/carregando.css`): só na primeira abertura do site na aba (ou chegando de outro site) e ao atualizar a página; nas trocas por link entra a Maré. O símbolo se monta no meio da tela (anéis, X girando até o lugar, ligações saindo dos nós, os quatro pontos acendendo na ordem do símbolo) sobre as mesmas quatro luzes fracas da Maré. Enquanto a página carrega, uma onda de alcance sai de cada ponto, um por vez, e o anel de fora fecha na cor de destaque conforme o progresso. Quando a página termina de carregar (mínimo de 1,9 s, máximo de 7 s), o símbolo se recolhe e a tela sobe com a borda em curva e o fio nas cores do símbolo, e o conteúdo sobe até o lugar. Tem trilha sonora sincronizada com a montagem, gerada pelo navegador (Web Audio, sem arquivo, em `criarSom` no fim do `carregando.js`): acorde de ré que abre com as luzes, sopro enquanto o X gira, toque grave nos nós, brilho nas ligações, uma nota de piano elétrico por ponto em arpejo (ré, fá sustenido, lá, mi), ecos baixos nas ondas e, na saída, sopro que sobe com a tela e uma nota grave, tudo com eco suave. Só toca se o navegador já permitir som; como a tela aparece na primeira abertura e ao atualizar a página, momentos em que o navegador costuma bloquear (testado no Chrome, mesmo depois de clicar e apertar F5), na maioria das vezes ela fica em silêncio, e o som nunca toca depois, fora de hora. Com movimento reduzido, o símbolo aparece parado, a tela só esmaece e não há som.
+- **Tela de carregamento** (`site/js/carregando.js` + `site/css/carregando.css`): só na primeira abertura do site na aba (ou chegando de outro site) e ao atualizar a página; nas trocas por link entra a Maré. O símbolo se monta no meio da tela (anéis, X girando até o lugar, ligações saindo dos nós, os quatro pontos acendendo na ordem do símbolo) sobre as mesmas quatro luzes fracas da Maré. Enquanto a página carrega, uma onda de alcance sai de cada ponto, um por vez, e o anel de fora fecha na cor de destaque conforme o progresso. Quando a página termina de carregar (mínimo de 1,9 s, máximo de 7 s), o símbolo se recolhe e a tela sobe com a borda em curva e o fio nas cores do símbolo, e o conteúdo sobe até o lugar. Tem trilha sonora sincronizada com a montagem, gerada pelo navegador (Web Audio, sem arquivo, em `criarSom` no fim do `carregando.js`): acorde de ré que abre com as luzes, sopro enquanto o X gira, toque grave nos nós, brilho nas ligações, uma nota de piano elétrico por ponto em arpejo (ré, fá sustenido, lá, mi), ecos baixos nas ondas e, na saída, sopro que sobe com a tela e uma nota grave, tudo com eco suave. Só toca se o navegador já permitir som; como a tela aparece na primeira abertura e ao atualizar a página, momentos em que o navegador costuma bloquear (testado no Chrome, mesmo depois de clicar e apertar F5), na maioria das vezes ela começa em silêncio. Se a pessoa clicar, tocar ou apertar uma tecla enquanto a tela ainda está no ar, o gesto libera o som e a trilha entra dali em diante, pulando o que já passou (o acorde abre em pelo menos 0,6 s, sem estalo). O som nunca toca depois que a tela sai, fora de hora. Com movimento reduzido, o símbolo aparece parado, a tela só esmaece e não há som.
 - Letreiro em faixa laranja inclinada.
 - Grão sutil sobre o site inteiro (multiplicado no tema claro), vidro fosco no menu.
 - O print de formulário enviado como referência usa **Poppins**, que está na lista proibida. Desse print aproveitamos só a estrutura dos campos.
