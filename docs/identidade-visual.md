@@ -12,7 +12,7 @@ Marca: **nexusag** (Nexus Agência). O "x" do nome é substituído pelo símbolo
 
 Cópias usadas pelo site ficam em `site/brand/`. O símbolo isolado está desenhado em SVG direto no HTML das páginas (estilo em `site/css/simbolo.css`) e o favicon é `site/favicon.svg`.
 
-A imagem de prévia dos links (WhatsApp, Instagram, LinkedIn...) é `site/og.jpg`: 1200×630, o `logotipo-colorido-claro.svg` sobre o navy, ligada pelas tags `og:image` no `<head>` de todas as páginas. Se a logo mudar, gere a imagem de novo a partir do SVG.
+A imagem de prévia dos links (WhatsApp, Instagram, LinkedIn...) é `site/og.jpg`: 1200×630, o `logotipo-colorido-claro.svg` sobre o grafite com um quadro do fundo Alcance (o mesmo da página /bio), ligada pelas tags `og:image` no `<head>` de todas as páginas. Se a logo mudar, gere a imagem de novo a partir do SVG.
 
 ### Anatomia do símbolo
 - Um "X" central com furo no meio, ligado por linhas a 4 nós nas pontas.
