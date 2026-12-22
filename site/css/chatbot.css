@@ -67,6 +67,8 @@
   .cb-lancador[data-c-chatbot]:not(.cb-aberto):hover .cb-rotulo[data-c-chatbot],
   .cb-lancador[data-c-chatbot]:not(.cb-aberto):focus-visible .cb-rotulo[data-c-chatbot] { opacity: 1; transform: none; }
 }
+/* O convite ocupa o mesmo lugar ao lado do botão: enquanto ele está à vista, o rótulo não aparece */
+.cb-convite.cb-visivel[data-c-chatbot] ~ .cb-lancador[data-c-chatbot] .cb-rotulo[data-c-chatbot] { opacity: 0; transform: translateX(10px); }
 .cb-lancador[data-c-chatbot]:focus-visible { outline: none; }
 .cb-lancador[data-c-chatbot]:focus-visible .cb-marca[data-c-chatbot] { outline: 2px solid var(--foco); outline-offset: 4px; }
 
@@ -211,18 +213,22 @@
 .cb-enviar[data-c-chatbot]:hover { transform: translateX(2px); }
 .cb-enviar[data-c-chatbot]:disabled { opacity: 0.45; cursor: default; transform: none; }
 
-/* Convite: nasce do botão do chat e volta para dentro dele ao sair.
-   Entrada: abre num círculo a partir do canto do botão, com um leve quique e o desfoque sumindo;
+/* Convite: fica ao lado do botão do chat (à esquerda, centrado na altura dele), nasce dele e volta para dentro ao sair.
+   Entrada: abre num círculo a partir da beirada do lado do botão, com um leve quique e o desfoque sumindo;
    os quatro pontos do símbolo "digitam" por um instante e o texto chega (classe cb-pensando, ver js).
    Saída: encolhe e se recolhe para o botão, mais rápida que a entrada.
    O estado abaixo é o de saída; .cb-visivel é o de entrada (cada um com a própria transição). */
 .cb-convite[data-c-chatbot] {
-  position: fixed; z-index: 60; right: clamp(0.85rem, 2vw, 1.6rem); bottom: calc(clamp(0.85rem, 2vw, 1.6rem) + 76px);
-  display: flex; align-items: flex-start; gap: 0.2rem; max-width: min(290px, calc(100vw - 1.7rem));
-  padding: 0.35rem 0.35rem 0.35rem 0.4rem; border-radius: 16px 16px 6px 16px;
+  /* 62px do botão + 0,6rem de folga; a altura do balão (~48px) fica centrada nos 62px do botão */
+  --cb-botao: 62px;
+  position: fixed; z-index: 60;
+  right: calc(clamp(0.85rem, 2vw, 1.6rem) + var(--cb-botao) + 0.6rem);
+  bottom: calc(clamp(0.85rem, 2vw, 1.6rem) + (var(--cb-botao) - 48px) / 2);
+  display: flex; align-items: center; gap: 0.2rem; max-width: calc(100vw - var(--cb-botao) - 2.6rem);
+  padding: 0.35rem 0.5rem; border-radius: 18px 18px 0 18px;
   color: var(--texto);
-  opacity: 0; transform: translate(12px, 22px) scale(0.45); filter: blur(8px); transform-origin: calc(100% - 20px) calc(100% + 40px);
-  clip-path: circle(0 at calc(100% - 20px) 100%);
+  opacity: 0; transform: translateX(22px) scale(0.45); filter: blur(8px); transform-origin: calc(100% + 40px) 50%;
+  clip-path: circle(0 at 100% 50%);
   transition:
     opacity 0.3s cubic-bezier(0.5, 0, 0.75, 0) 0.08s,
     transform 0.42s cubic-bezier(0.5, 0, 0.75, 0),
@@ -231,7 +237,7 @@
 }
 .cb-convite.cb-visivel[data-c-chatbot] {
   opacity: 1; transform: none; filter: none;
-  clip-path: circle(160% at calc(100% - 20px) 100%);
+  clip-path: circle(160% at 100% 50%);
   transition:
     opacity 0.3s ease-out,
     transform 0.85s cubic-bezier(0.34, 1.5, 0.64, 1),
@@ -239,6 +245,21 @@
     clip-path 0.75s var(--ease);
 }
 .cb-convite[data-c-chatbot][hidden] { display: none; }
+/* Cauda do balão: sai do canto de baixo à direita e se curva até a logo, como num app de mensagens.
+   Duas camadas com o mesmo desenho: ::before na cor da borda e ::after na tinta, 1px para dentro,
+   para a borda do balão continuar pela cauda. A cauda fica fora do desfoque do vidro, então a tinta é mais densa. */
+.cb-convite[data-c-chatbot]::before, .cb-convite[data-c-chatbot]::after {
+  content: ""; position: absolute; right: -13px; bottom: -1px; width: 14px; height: 19px; pointer-events: none;
+  -webkit-mask: var(--cb-cauda) no-repeat 0 0 / 100% 100%; mask: var(--cb-cauda) no-repeat 0 0 / 100% 100%;
+}
+.cb-convite[data-c-chatbot]::before {
+  --cb-cauda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 19'%3E%3Cpath d='M0 0C0 9 4.5 16 14 19H0Z'/%3E%3C/svg%3E");
+  background: var(--cb-borda);
+}
+.cb-convite[data-c-chatbot]::after {
+  --cb-cauda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 19'%3E%3Cpath d='M0 0C0 9.6 3.6 15.6 10.4 18H0Z'/%3E%3C/svg%3E");
+  background: rgb(var(--fundo-rgb) / 0.88);
+}
 .cb-convite-abrir[data-c-chatbot] { position: relative; flex: 1; padding: 0.55rem 0.6rem; border: 0; background: none; text-align: left; font-size: 0.9rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
 
 /* Texto do convite chega depois dos pontos "digitando" */
@@ -254,8 +275,6 @@
 .cb-convite-pontos[data-c-chatbot] .cb-p-dir { fill: #ff8a3d; animation-delay: 0.18s; }
 .cb-convite-pontos[data-c-chatbot] .cb-p-base { fill: #3fbf7f; animation-delay: 0.36s; }
 .cb-convite-pontos[data-c-chatbot] .cb-p-esq { fill: #b79cff; animation-delay: 0.54s; }
-.cb-convite-fechar[data-c-chatbot] { transition: opacity 0.4s 0.35s, background-color 0.3s, color 0.3s; }
-.cb-pensando[data-c-chatbot] .cb-convite-fechar { opacity: 0; transition-delay: 0s; }
 
 /* O botão "chama" quando o convite sai dele: balança e os pontos acendem juntos */
 .cb-lancador.cb-chamando[data-c-chatbot] .cb-marca[data-c-chatbot] { animation: cb-girar 7s linear infinite, cb-chamar 0.9s var(--ease); }
@@ -268,13 +287,11 @@
   80% { transform: rotate(2deg); }
 }
 @keyframes cb-pulsar-junto { 0%, 100% { transform: none; } 30% { transform: scale(1.45); } }
-.cb-convite-fechar[data-c-chatbot] { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border: 0; border-radius: 10px; background: none; color: var(--texto-suave); cursor: pointer; }
-.cb-convite-fechar[data-c-chatbot]:hover { background: var(--vidro); color: var(--texto); }
-.cb-convite-fechar[data-c-chatbot] svg { width: 16px; height: 16px; }
 
 /* Celular: a janela ocupa a largura toda, acima do botão */
 @media (max-width: 560px) {
   .cb-marca[data-c-chatbot] { width: 56px; height: 56px; border-radius: 18px; }
+  .cb-convite[data-c-chatbot] { --cb-botao: 56px; }
   .cb-marca[data-c-chatbot] .cb-simbolo { width: 36px; height: 36px; }
   .cb-painel[data-c-chatbot] {
     right: 0.5rem; left: 0.5rem; width: auto; bottom: calc(0.85rem + 66px);

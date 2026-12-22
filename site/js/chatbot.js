@@ -7,7 +7,6 @@ import { pedirSom } from "./som.js";
 
 const WHATSAPP = "556192985392"; // o mesmo número do rodapé
 const CHAVE = "nexus-chat";
-const CHAVE_CONVITE = "nexus-chat-convite";
 const ATRIBUTO = "data-c-chatbot";
 
 /* Serviços (mesmos nomes e subtítulos de docs/servicos.md). Cada um faz uma pergunta de triagem
@@ -273,8 +272,7 @@ export function iniciarChatbot(reduzido) {
   painel.hidden = true;
 
   const convite = el("div", "cb-convite", `
-    <button type="button" class="cb-convite-abrir"><svg class="cb-convite-pontos" viewBox="-30 -30 60 60" aria-hidden="true"><circle class="cb-p-topo" cx="0" cy="-19" r="7"/><circle class="cb-p-dir" cx="19" cy="0" r="7"/><circle class="cb-p-base" cx="0" cy="19" r="7"/><circle class="cb-p-esq" cx="-19" cy="0" r="7"/></svg><span class="cb-convite-texto">Oi! Posso te ajudar a encontrar o serviço certo?</span></button>
-    <button type="button" class="cb-convite-fechar" aria-label="Dispensar">${ICONE_FECHAR}</button>`);
+    <button type="button" class="cb-convite-abrir"><svg class="cb-convite-pontos" viewBox="-30 -30 60 60" aria-hidden="true"><circle class="cb-p-topo" cx="0" cy="-19" r="7"/><circle class="cb-p-dir" cx="19" cy="0" r="7"/><circle class="cb-p-base" cx="0" cy="19" r="7"/><circle class="cb-p-esq" cx="-19" cy="0" r="7"/></svg><span class="cb-convite-texto">Em que posso te ajudar?</span></button>`);
   convite.hidden = true;
 
   document.body.append(painel, convite, lancador);
@@ -464,7 +462,7 @@ export function iniciarChatbot(reduzido) {
   /* Abrir e fechar */
   function abrir() {
     if (!painel.hidden) return;
-    esconderConvite(false); // abrir não é dispensar: ao fechar e trocar de página, o convite volta
+    esconderConvite();
     painel.hidden = false;
     void painel.offsetWidth; // aplica o estado fechado antes, para o círculo abrir com transição
     painel.classList.add("cb-aberto");
@@ -488,6 +486,7 @@ export function iniciarChatbot(reduzido) {
     salvar();
     setTimeout(() => { if (!painel.classList.contains("cb-aberto")) painel.hidden = true; }, reduzido ? 0 : 420);
     if (devolverFoco) lancador.focus({ preventScroll: true });
+    agendarCiclo(mostrarConvite); // com o chat fechado, o convite volta a aparecer no ciclo
   }
 
   lancador.addEventListener("click", () => (painel.hidden ? abrir() : fechar()));
@@ -503,14 +502,24 @@ export function iniciarChatbot(reduzido) {
     if (e.key === "Escape" && !painel.hidden) fechar();
   });
 
-  /* Convite: aparece logo que a página carrega, sempre que o chat estiver fechado.
-     Só deixa de aparecer nesta visita se a pessoa dispensar no X. */
+  /* Convite: aparece logo que a página carrega, sempre que o chat estiver fechado, e depois fica num ciclo:
+     7s à vista, sai, 7s escondido, entra de novo. Com o ponteiro ou o foco nele, espera para sair.
+     Com o chat aberto, o ciclo para. */
   // Tempos da animação (o desenho fica em css/chatbot.css): saída de 0,42s, "digitando" de 0,75s na entrada
+  const CICLO_CONVITE = 7000;
   let tempoConvite = [];
+  let tempoCiclo = 0;
   const limparTempos = () => { tempoConvite.forEach(clearTimeout); tempoConvite = []; };
+  const agendarCiclo = (fn, ms = CICLO_CONVITE) => { clearTimeout(tempoCiclo); tempoCiclo = setTimeout(fn, ms); };
 
-  function esconderConvite(dispensou) {
-    if (dispensou) try { sessionStorage.setItem(CHAVE_CONVITE, "1"); } catch { /* sem armazenamento */ }
+  function sairNoCiclo() {
+    if (convite.matches(":hover, :focus-within")) return agendarCiclo(sairNoCiclo, 1000);
+    esconderConvite();
+    agendarCiclo(mostrarConvite);
+  }
+
+  function esconderConvite() {
+    clearTimeout(tempoCiclo);
     if (convite.hidden) return;
     limparTempos();
     convite.classList.remove("cb-visivel", "cb-pensando");
@@ -518,18 +527,17 @@ export function iniciarChatbot(reduzido) {
     tempoConvite.push(setTimeout(() => (convite.hidden = true), reduzido ? 300 : 480));
   }
   convite.querySelector(".cb-convite-abrir").addEventListener("click", abrir);
-  convite.querySelector(".cb-convite-fechar").addEventListener("click", () => esconderConvite(true));
   function mostrarConvite() {
-    try { if (sessionStorage.getItem(CHAVE_CONVITE) === "1") return; } catch { /* sem armazenamento */ }
     if (!painel.hidden || convite.classList.contains("cb-visivel")) return;
     convite.querySelector(".cb-convite-texto").textContent = estado.historico.length
       ? "Quer continuar de onde parou?"
-      : "Oi! Posso te ajudar a encontrar o serviço certo?";
+      : "Em que posso te ajudar?";
     limparTempos();
     convite.hidden = false;
     if (!reduzido) convite.classList.add("cb-pensando");
     void convite.offsetWidth; // aplica o estado de saída antes, para a entrada ter transição
     convite.classList.add("cb-visivel");
+    agendarCiclo(sairNoCiclo);
     if (reduzido) return;
     lancador.classList.add("cb-chamando");
     tempoConvite.push(
