@@ -15,7 +15,7 @@ Site da agência **Nexus**. Leia este arquivo e tudo em `docs/` antes de qualque
 ## Stack
 
 - **HTML, CSS e JS puros**, sem dependências para instalar. Tudo o que vai ao ar está em `site/`:
-  - `site/index.html`, `site/sobre/index.html`, `site/servicos/index.html`, `site/projetos/index.html`, `site/contato/index.html`, `site/privacidade/index.html`, `site/404.html`: as páginas.
+  - `site/index.html`, `site/sobre/index.html`, `site/servicos/index.html`, `site/projetos/index.html`, `site/contato/index.html`, `site/privacidade/index.html`, `site/404.html`: as páginas. `site/bio/index.html` é a página de links da bio, fora do menu e sem os blocos repetidos (veja `docs/estrutura-do-site.md`).
   - `site/css/base.css`: fontes, cores, temas e peças comuns. `site/css/<parte>.css`: estilo de cada parte (cabeçalho, FAQ, formulário...).
   - `site/js/motion.js`: ponto de entrada do JS (carrega os outros módulos de `site/js/`). `site/js/vendor/lenis.mjs`: biblioteca de rolagem suave.
 - **Escopo do CSS:** cada parte marca os próprios elementos com um atributo `data-c-<parte>` (ex.: `data-c-faq`), e o `<parte>.css` só vale para eles. Ao criar um elemento numa parte, copie o atributo dela; ao criar uma regra, inclua o atributo no seletor. Página que usa uma parte precisa do `<link>` do CSS dela no `<head>`.
