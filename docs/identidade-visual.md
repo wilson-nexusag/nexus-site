@@ -8,7 +8,8 @@ Marca: **nexusag** (Nexus Agência). O símbolo fica à esquerda do nome "nexusa
 |---|---|
 | `brand/logo/logotipo-colorido-claro.svg` | **Oficial.** Letras brancas, para fundo escuro (usado no site) |
 | `brand/logo/logotipo-colorido-escuro.svg` | **Oficial.** Letras navy, para fundo claro |
-| `brand/logo/*.png` | Referência apenas (não usar no site): o logo atual sobre fundo claro e escuro |
+| `brand/logo/logo-completo-claro.png` / `logo-completo-escuro.png` | Logo completa: símbolo ao lado de "nexusag" (letras claras / letras navy). Usada na página `/bio` (cópias menores em `site/brand/`) |
+| `brand/logo/logo-fundo-claro.png` / `logo-fundo-escuro.png` | Referência apenas (não usar no site): o logo atual sobre fundo claro e escuro |
 
 Cópias usadas pelo site ficam em `site/brand/`. O símbolo isolado está desenhado em SVG direto no HTML das páginas (estilo em `site/css/simbolo.css`) e o favicon é `site/favicon.svg`.
 

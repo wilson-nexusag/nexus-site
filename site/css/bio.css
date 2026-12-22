@@ -1,0 +1,97 @@
+/* bio: estilos desta parte do site. Valem só para os elementos com o atributo data-c-bio.
+   Página de links da bio (site/bio/index.html): logo completa, uma frase e três links empilhados (ícone e nome).
+   Segue os tokens do tema (claro e escuro). Ao fundo, a animação Alcance do site. */
+
+.bio[data-c-bio] {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: clamp(4.5rem, 10vh, 6rem) var(--gutter) 2.5rem;
+  position: relative; overflow-x: hidden;
+}
+
+/* Fundo Alcance (css/fundo-alcance.css) preso à tela inteira, atrás de tudo */
+.alcance[data-c-bio] { position: fixed; inset: 0; }
+
+/* Botão de tema: o mesmo disco meio cheio do cabeçalho do site */
+.tema[data-c-bio] {
+  position: fixed; top: 1rem; right: 1rem; z-index: 5;
+  width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer;
+  background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.12); border-radius: var(--raio);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: border-color 0.4s;
+}
+.tema[data-c-bio]:hover { border-color: rgb(var(--tinta-rgb) / 0.3); }
+.tema[data-c-bio] svg[data-c-bio] { width: 22px; height: 22px; transition: transform 0.9s var(--ease); }
+[data-tema="claro"] .tema[data-c-bio] svg[data-c-bio] { transform: rotate(180deg); }
+.tema[data-c-bio]:hover svg[data-c-bio] { transform: rotate(35deg); }
+[data-tema="claro"] .tema[data-c-bio]:hover svg[data-c-bio] { transform: rotate(215deg); }
+
+.cartao[data-c-bio] {
+  width: min(100%, 440px); display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+
+.logo[data-c-bio] { margin: 0; line-height: 0; }
+.logo[data-c-bio] img[data-c-bio] { width: min(300px, 78vw); height: auto; }
+
+.frase[data-c-bio] {
+  margin-top: 1.6rem; max-width: 30ch;
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
+  line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance;
+}
+
+.links[data-c-bio] { width: 100%; margin-top: 2.4rem; display: grid; gap: 0.8rem; }
+
+/* Cada link: ícone, nome e seta. No hover a cor dele (--cor) sobe do fundo, como nos botões do site. */
+.link[data-c-bio] {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1.1rem 1.3rem; text-align: left;
+  background: var(--vidro); border: 1px solid rgb(var(--tinta-rgb) / 0.14); border-radius: var(--raio);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: color 0.5s var(--ease), border-color 0.5s, transform 0.5s var(--ease);
+}
+.link[data-c-bio]::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cor);
+  transform: translateY(101%); transition: transform 0.6s var(--ease);
+}
+.link[data-c-bio]:hover { color: var(--navy); border-color: var(--cor); }
+.link[data-c-bio]:hover::before { transform: none; }
+.link[data-c-bio]:active { transform: scale(0.985); }
+
+.link[data-c-bio] strong[data-c-bio] {
+  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.02em;
+}
+.icone[data-c-bio] { flex: none; width: 1.6rem; height: 1.6rem; color: var(--cor-icone, var(--cor)); transition: color 0.5s var(--ease); }
+.link[data-c-bio]:hover .icone[data-c-bio] { color: currentColor; }
+.seta[data-c-bio] { flex: none; width: 1.3rem; height: 1.3rem; margin-left: auto; transition: transform 0.5s var(--ease); }
+.link[data-c-bio]:hover .seta[data-c-bio] { transform: translateX(4px); }
+
+/* O WhatsApp é a ação principal: já vem laranja, e no hover vira a cor do texto (igual ao .botao-primario) */
+.principal[data-c-bio] {
+  background: var(--laranja); color: var(--navy); border-color: transparent;
+  box-shadow: 0 14px 40px -16px rgb(255 138 61 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+.principal[data-c-bio]::before { background: var(--texto); }
+.principal[data-c-bio] .icone[data-c-bio] { color: currentColor; }
+.principal[data-c-bio]:hover { color: var(--fundo); border-color: transparent; }
+
+.assinatura[data-c-bio] { margin-top: 2.6rem; font-size: 0.85rem; color: var(--texto-suave); }
+
+/* Entrada: os blocos sobem um depois do outro, depois do símbolo começar a se montar */
+.js .cartao[data-c-bio] > *,
+.js .links[data-c-bio] > .link[data-c-bio] {
+  animation: bio-entrar 0.9s var(--ease) backwards; animation-delay: var(--atraso, 0s);
+}
+.js .logo[data-c-bio] { --atraso: 0.1s; }
+.js .frase[data-c-bio] { --atraso: 0.25s; }
+.js .links[data-c-bio] { animation: none !important; }
+.js .links[data-c-bio] > .link[data-c-bio]:nth-child(1) { --atraso: 0.4s; }
+.js .links[data-c-bio] > .link[data-c-bio]:nth-child(2) { --atraso: 0.5s; }
+.js .links[data-c-bio] > .link[data-c-bio]:nth-child(3) { --atraso: 0.6s; }
+.js .assinatura[data-c-bio] { --atraso: 0.8s; }
+@keyframes bio-entrar { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .cartao[data-c-bio] > *, .js .links[data-c-bio] > .link[data-c-bio] { animation: none !important; }
+  .link[data-c-bio], .link[data-c-bio]::before { transition: none; }
+}
