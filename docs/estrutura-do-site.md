@@ -73,8 +73,8 @@ O Cloudflare Pages serve `site/404.html` para qualquer endereço que não existe
 
 ## Links da bio (`/bio`)
 Página de links para a bio do Instagram e das redes, no lugar de um Linktree. O site não linka nem redireciona para ela, e ela tem `noindex` para não aparecer na busca.
-- Símbolo da Nexus se montando (`site/css/simbolo.css`), logotipo, uma frase e três links empilhados: **Falar no WhatsApp** (laranja, abre o wa.me com "Olá! Vim pelo link da bio."), **Conhecer o site** (`/`) e **Ver os serviços** (`/servicos/`). No hover, a cor de cada link sobe do fundo (lilás e verde).
-- Atrás, os anéis do símbolo ampliados respiram devagar. Botão de tema no canto, com a mesma chave `nexus-tema` do site.
+- Logo completa (símbolo ao lado do nome, `site/brand/logo-completo-claro.png` no escuro e `logo-completo-escuro.png` no claro; originais em `brand/logo/`), uma frase e três links empilhados, só com ícone e nome: **WhatsApp** (laranja, abre o wa.me com "Olá! Vim pelo link da bio."), **Site** (`/`) e **Serviços** (`/servicos/`). Ícones desenhados para a página: o balão do WhatsApp do rodapé, um globo e os quatro pontos do símbolo ligados em losango. No hover, a cor de cada link sobe do fundo (lilás e verde).
+- Fundo: a animação Alcance do site (`site/css/fundo-alcance.css` + `site/js/alcance.js`), presa à tela inteira. Botão de tema no canto, com a mesma chave `nexus-tema` do site.
 - Página leve de propósito: sem cabeçalho, rodapé, chat, tela de carregando, Maré nem aviso de cookies (não carrega nada de terceiros). Tem script próprio (`site/js/bio.js`) e não usa o `motion.js`. Por isso fica fora da regra dos blocos repetidos do CLAUDE.md.
 - Estilo em `site/css/bio.css`. O número do WhatsApp é o mesmo do rodapé e do chat: ao trocar um, troque aqui também.
 

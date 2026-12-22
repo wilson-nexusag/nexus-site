@@ -27,12 +27,13 @@
     </script>
     <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/base.css">
-    <link rel="stylesheet" href="/css/simbolo.css">
+    <link rel="stylesheet" href="/css/fundo-alcance.css">
     <link rel="stylesheet" href="/css/bio.css">
-    <script src="/js/bio.js" defer></script>
+    <script type="module" src="/js/bio.js"></script>
   </head>
   <body class="bio" data-c-bio>
-    <div class="aneis-fundo" aria-hidden="true" data-c-bio><i data-c-bio></i><i data-c-bio></i><i data-c-bio></i></div>
+    <!-- Fundo Alcance do site (css/fundo-alcance.css, js/alcance.js): ondas saindo dos quatro pontos do símbolo -->
+    <div class="alcance" aria-hidden="true" data-c-fundo-alcance data-c-bio><canvas data-alcance data-c-fundo-alcance></canvas></div>
 
     <button class="tema" type="button" data-trocar-tema aria-label="Mudar para o tema claro" data-c-bio>
       <svg viewBox="0 0 24 24" aria-hidden="true" data-c-bio>
@@ -43,58 +44,27 @@
     </button>
 
     <main class="cartao" data-c-bio>
-      <svg class="simbolo animado marca" viewBox="-100 -100 200 200" aria-hidden="true" data-c-simbolo data-c-bio>
-        <g class="aneis" fill="none" style="stroke: var(--simbolo-traco)" stroke-opacity=".28" stroke-width="2.4" data-c-simbolo>
-          <circle r="60" data-c-simbolo></circle>
-          <circle r="90" data-c-simbolo></circle>
-        </g>
-        <mask id="mbio" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200" data-c-simbolo>
-          <rect x="-100" y="-100" width="200" height="200" fill="#fff" data-c-simbolo></rect>
-          <circle r="7" fill="#000" data-c-simbolo></circle>
-        </mask>
-        <path class="conexoes" pathLength="1" d="M-43.8 -43.8L0 -84M43.8 -43.8L0 -84M43.8 -43.8L62 0M43.8 43.8L62 0M43.8 43.8L0 72M-43.8 43.8L0 72M-43.8 43.8L-46 0M-43.8 -43.8L-46 0" fill="none" style="stroke: var(--simbolo-traco)" stroke-width="3.6" stroke-linecap="round" stroke-opacity=".85" data-c-simbolo></path>
-        <g class="nos" style="fill: var(--simbolo-traco)" data-c-simbolo>
-          <circle cx="-43.8" cy="-43.8" r="6" data-c-simbolo></circle><circle cx="43.8" cy="-43.8" r="6" data-c-simbolo></circle>
-          <circle cx="43.8" cy="43.8" r="6" data-c-simbolo></circle><circle cx="-43.8" cy="43.8" r="6" data-c-simbolo></circle>
-        </g>
-        <g mask="url(#mbio)" data-c-simbolo>
-          <g class="x" transform="rotate(45)" data-c-simbolo>
-            <path d="M0 -62C0 -4.34 4.34 0 62 0C4.34 0 0 4.34 0 62C0 4.34 -4.34 0 -62 0C-4.34 0 0 -4.34 0 -62Z" style="fill: var(--simbolo-traco); stroke: var(--simbolo-traco)" stroke-width="8" stroke-linejoin="round" data-c-simbolo></path>
-          </g>
-        </g>
-        <circle class="ponto" cx="0" cy="-84" r="12" style="--d:0; fill: var(--ponto-topo)" data-c-simbolo></circle>
-        <circle class="ponto" cx="62" cy="0" r="12" style="--d:1; fill: var(--laranja)" data-c-simbolo></circle>
-        <circle class="ponto" cx="0" cy="72" r="12" style="--d:2; fill: var(--ponto-base)" data-c-simbolo></circle>
-        <circle class="ponto" cx="-46" cy="0" r="12" style="--d:3; fill: var(--ponto-esq)" data-c-simbolo></circle>
-      </svg>
-
       <h1 class="logo" data-c-bio>
-        <img class="so-escuro" src="/brand/logotipo-colorido-claro.svg" alt="nexusag" width="150" height="54" data-c-bio>
-        <img class="so-claro" src="/brand/logotipo-colorido-escuro.svg" alt="nexusag" width="150" height="54" data-c-bio>
+        <img class="so-escuro" src="/brand/logo-completo-claro.png" alt="nexusag" width="960" height="235" data-c-bio>
+        <img class="so-claro" src="/brand/logo-completo-escuro.png" alt="nexusag" width="960" height="235" data-c-bio>
       </h1>
       <p class="frase" data-c-bio>Marca, site, tráfego e conteúdo <span class="destaque" data-c-bio>conectados</span> num só plano.</p>
 
       <nav class="links" aria-label="Links da Nexus" data-c-bio>
         <a class="link principal" href="https://wa.me/556192985392?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20bio." target="_blank" rel="noopener" style="--cor: var(--laranja)" data-c-bio>
-          <span class="texto" data-c-bio>
-            <strong data-c-bio>Falar no WhatsApp</strong>
-            <small data-c-bio>+55 61 9298-5392</small>
-          </span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M5 12h14M13 6l6 6-6 6" data-c-bio></path></svg>
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8Z" data-c-bio></path><path d="M9.2 8.4c.3-.5.8-.5 1-.1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.4.7-.1 1-.9.7-2.2.8-3.4.2a8 8 0 0 1-3.6-3.6c-.6-1.2-.5-2.5.2-3.4Z" data-c-bio></path></svg>
+          <strong data-c-bio>WhatsApp</strong>
+          <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M5 12h14M13 6l6 6-6 6" data-c-bio></path></svg>
         </a>
-        <a class="link" href="/" style="--cor: var(--lilas)" data-c-bio>
-          <span class="texto" data-c-bio>
-            <strong data-c-bio>Conhecer o site</strong>
-            <small data-c-bio>nexusag.co</small>
-          </span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M5 12h14M13 6l6 6-6 6" data-c-bio></path></svg>
+        <a class="link" href="/" style="--cor: var(--lilas); --cor-icone: var(--ponto-esq)" data-c-bio>
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><circle cx="12" cy="12" r="8.5" data-c-bio></circle><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5Z" data-c-bio></path></svg>
+          <strong data-c-bio>Site</strong>
+          <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M5 12h14M13 6l6 6-6 6" data-c-bio></path></svg>
         </a>
-        <a class="link" href="/servicos/" style="--cor: var(--verde)" data-c-bio>
-          <span class="texto" data-c-bio>
-            <strong data-c-bio>Ver os serviços</strong>
-            <small data-c-bio>Identidade, sites, tráfego e conteúdo</small>
-          </span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M5 12h14M13 6l6 6-6 6" data-c-bio></path></svg>
+        <a class="link" href="/servicos/" style="--cor: var(--verde); --cor-icone: var(--ponto-base)" data-c-bio>
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M12 4.5 19.5 12 12 19.5 4.5 12Z" data-c-bio></path><circle cx="12" cy="4.5" r="2" fill="currentColor" data-c-bio></circle><circle cx="19.5" cy="12" r="2" fill="currentColor" data-c-bio></circle><circle cx="12" cy="19.5" r="2" fill="currentColor" data-c-bio></circle><circle cx="4.5" cy="12" r="2" fill="currentColor" data-c-bio></circle></svg>
+          <strong data-c-bio>Serviços</strong>
+          <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-c-bio><path d="M5 12h14M13 6l6 6-6 6" data-c-bio></path></svg>
         </a>
       </nav>
 

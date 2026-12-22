@@ -1,13 +1,12 @@
 // Página de links da bio (site/bio/index.html). Script próprio e leve: não carrega o motion.js do site.
-// Monta o símbolo ao abrir e troca o tema pelo botão, com a mesma chave ("nexus-tema") e o mesmo círculo do site.
+// Liga o fundo Alcance (o mesmo das seções do site) e troca o tema pelo botão, com a mesma chave ("nexus-tema")
+// e o mesmo círculo do site.
+import { iniciarAlcance } from "./alcance.js";
 
 const raiz = document.documentElement;
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// O símbolo (css/simbolo.css) desenha as conexões quando ganha a classe "visivel"
-requestAnimationFrame(() => requestAnimationFrame(() => {
-  document.querySelector(".simbolo.animado")?.classList.add("visivel");
-}));
+iniciarAlcance(reduzido);
 
 const botao = document.querySelector("[data-trocar-tema]");
 const rotular = () => {
@@ -24,6 +23,8 @@ botao?.addEventListener("click", () => {
     } catch {}
     document.querySelector("meta[name=theme-color]")?.setAttribute("content", novo === "claro" ? "#f3eee4" : "#181817");
     rotular();
+    // O fundo Alcance relê as cores do tema com este aviso
+    window.dispatchEvent(new CustomEvent("nexus:tema", { detail: novo }));
   };
   const r = botao.getBoundingClientRect();
   const x = r.left + r.width / 2, y = r.top + r.height / 2;
