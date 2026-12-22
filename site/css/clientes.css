@@ -1,0 +1,113 @@
+/* clientes: estilos desta parte do site. Valem só para os elementos com o atributo data-c-clientes.
+   "Nossos clientes" na Início: uma faixa de logos soltas, sem caixa nem fundo, que anda sem parar para a
+   esquerda e pode ser arrastada para os lados. Em repouso, cada logo fica em preto e branco, um pouco apagada. Com o mouse em cima, ela ganha as
+   próprias cores e cresce de leve; ao sair, volta ao tamanho e ao preto e branco. A faixa desacelera com o
+   mouse em cima (site/js/clientes.js).
+   A lista se repete duas vezes e anda metade da própria largura, então o laço não tem emenda.
+   Cada logo tem a tinta em que foi desenhada (data-tinta): escura, clara, media ou neutra. É ela que decide se a logo
+   precisa ser invertida para aparecer no tema atual. */
+
+.clientes[data-c-clientes] { overflow: hidden; }
+.cabeca[data-c-clientes] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+.cabeca[data-c-clientes] h2 { margin-top: 1rem; max-width: 15ch; }
+.cabeca[data-c-clientes] > p[data-c-clientes] { max-width: 40ch; }
+
+.faixa[data-c-clientes] {
+  --largura: clamp(150px, 14vw, 220px);
+  --altura: clamp(52px, 4.6vw, 72px);
+  --vao: clamp(3rem, 6vw, 6.5rem);
+  overflow: hidden;
+  /* espaço para a logo crescer sem ser cortada */
+  padding-block: 1.5rem;
+  margin-block: -1.5rem;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+/* com JS a faixa pode ser arrastada para os lados: a mãozinha abre em cima dela e fecha ao segurar.
+   pan-y deixa a rolagem da página no dedo e entrega o arraste lateral para a faixa. */
+html.js .faixa[data-c-clientes] { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+html.js .faixa.arrastando[data-c-clientes] { cursor: grabbing; }
+.trilho[data-c-clientes] {
+  display: flex;
+  align-items: center;
+  gap: var(--vao);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: clientes-andar 52s linear infinite;
+}
+.trilho[data-c-clientes] > li[data-c-clientes]:last-child { margin-right: var(--vao); }
+@keyframes clientes-andar { to { transform: translateX(-50%); } }
+
+/* ---------- logo ---------- */
+.logo[data-c-clientes] {
+  position: relative;
+  display: block;
+  width: var(--largura);
+  height: var(--altura);
+  transform: scale(var(--escala, 1));
+  transition: transform 0.9s var(--ease);
+}
+/* as duas cópias (preto e branco e em cor) ficam uma sobre a outra; a imagem cabe na caixa sem cortar */
+.logo[data-c-clientes] img[data-c-clientes] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.9s var(--ease);
+}
+.logo[data-c-clientes] .pb[data-c-clientes] { opacity: 0.55; }
+.logo[data-c-clientes] .cor[data-c-clientes] { opacity: 0; }
+
+/* ---------- tinta por tema ---------- */
+/* tema escuro (padrão): o preto e branco de quem foi desenhado em tinta escura é invertido para ficar claro */
+.logo[data-tinta="escura"][data-c-clientes] .pb[data-c-clientes] { filter: grayscale(1) invert(1); }
+.logo[data-tinta="clara"][data-c-clientes] .pb[data-c-clientes] { filter: grayscale(1); }
+.logo[data-tinta="media"][data-c-clientes] .pb[data-c-clientes] { filter: grayscale(1) brightness(1.6); }
+/* neutra: preto e branco que já funciona nos dois fundos (Empajohn); nunca é invertida */
+.logo[data-tinta="neutra"][data-c-clientes] .pb[data-c-clientes] { filter: grayscale(1); }
+/* tema claro: o contrário */
+[data-tema="claro"] .logo[data-tinta="escura"][data-c-clientes] .pb[data-c-clientes] { filter: grayscale(1); }
+[data-tema="claro"] .logo[data-tinta="clara"][data-c-clientes] .pb[data-c-clientes] { filter: grayscale(1) invert(1); }
+[data-tema="claro"] .logo[data-tinta="media"][data-c-clientes] .pb[data-c-clientes] { filter: grayscale(1) brightness(0.4); }
+
+/* versão em cor: quando a marca tem versões oficiais para os dois fundos (Monta, Cotavia, Ortiva, Vyra), a de fundo escuro entra no tema escuro
+   (.tema-escuro) e a de fundo claro no tema claro (.tema-claro). Quando não tem, a logo troca o claro pelo
+   escuro e mantém o tom das cores (invert + hue-rotate), senão sumiria no fundo. */
+.logo[data-c-clientes] .cor.tema-claro[data-c-clientes],
+[data-tema="claro"] .logo[data-c-clientes] .cor.tema-escuro[data-c-clientes] { display: none; }
+[data-tema="claro"] .logo[data-c-clientes] .cor.tema-claro[data-c-clientes] { display: block; }
+:root:not([data-tema="claro"]) .logo[data-tinta="escura"][data-c-clientes]:not(:has(.tema-escuro)) .cor[data-c-clientes],
+[data-tema="claro"] .logo[data-tinta="clara"][data-c-clientes]:not(:has(.tema-claro)) .cor[data-c-clientes] { filter: invert(1) hue-rotate(180deg); }
+
+/* ---------- logo acesa: mouse em cima ou, no celular, a logo do meio da faixa ---------- */
+.logo.acesa[data-c-clientes] { transform: scale(calc(var(--escala, 1) * 1.1)); }
+.logo.acesa[data-c-clientes] .pb[data-c-clientes] { opacity: 0; }
+.logo.acesa[data-c-clientes] .cor[data-c-clientes] { opacity: 1; }
+/* sem JS, o :hover faz o mesmo */
+html:not(.js) .logo[data-c-clientes]:hover { transform: scale(calc(var(--escala, 1) * 1.1)); }
+html:not(.js) .logo[data-c-clientes]:hover .pb[data-c-clientes] { opacity: 0; }
+html:not(.js) .logo[data-c-clientes]:hover .cor[data-c-clientes] { opacity: 1; }
+
+@media (max-width: 900px) { .cabeca[data-c-clientes] { grid-template-columns: 1fr; } }
+
+/* sem animação: a faixa fica parada e rola para o lado; a cor entra sem transição */
+@media (prefers-reduced-motion: reduce) {
+  html.js .faixa[data-c-clientes] { cursor: auto; touch-action: auto; }
+  .trilho[data-c-clientes] { animation: none; }
+  .trilho[data-c-clientes] > li[aria-hidden][data-c-clientes] { display: none; }
+  .faixa[data-c-clientes] { overflow-x: auto; mask-image: none; -webkit-mask-image: none; padding-inline: var(--gutter); }
+  .logo[data-c-clientes], .logo[data-c-clientes] img[data-c-clientes] { transition: none; }
+  .logo.acesa[data-c-clientes] { transform: none; }
+}
