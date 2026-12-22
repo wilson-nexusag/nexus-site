@@ -6,7 +6,8 @@
 const CHAVE = "nexus-transicao";
 const MOVER = "cubic-bezier(0.76, 0, 0.24, 1)";
 const SUBIR = "cubic-bezier(0.65, 0, 0.15, 1)";
-const SAIDA = 850, CHEGADA = 1000;
+const SAIDA = 360, CHEGADA = 400; // troca inteira (saída + chegada) em cerca de 1 s
+const LETRA = 200, PASSO = 8; // subida de cada letra do nome e o intervalo entre uma e a próxima
 
 // Medidas da cortina para a tela atual: altura das curvas e as três posições
 const medir = () => {
@@ -162,11 +163,11 @@ export function iniciarTransicao(lenis, reduzido) {
     // Quando a cortina já cobre o meio da tela, as quatro luzes do símbolo acendem e o nome sobe.
     // Só navega quando o nome terminou de subir: a página nova nasce com ele parado no mesmo lugar,
     // então a troca não aparece (se navegasse antes, o nome pularia para o fim do movimento).
-    const ESPERA = SAIDA - 170;
-    t.brilho.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: ESPERA, easing: "ease-out", fill: "both" });
+    const ESPERA = SAIDA - 130;
+    t.brilho.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: ESPERA, easing: "ease-out", fill: "both" });
     const subidas = t.letras.map((l, i) => l.animate(
       [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }],
-      { duration: 440, delay: ESPERA + i * 18, easing: SUBIR, fill: "both" }
+      { duration: LETRA, delay: ESPERA + i * PASSO, easing: SUBIR, fill: "both" }
     ));
     let foi = false;
     const ir = () => {
@@ -176,7 +177,7 @@ export function iniciarTransicao(lenis, reduzido) {
       location.assign(url.href);
     };
     Promise.all(subidas.map((x) => x.finished)).then(ir, ir);
-    setTimeout(ir, ESPERA + 440 + t.letras.length * 18 + 400); // garantia, se os quadros travarem
+    setTimeout(ir, ESPERA + LETRA + t.letras.length * PASSO + 250); // garantia, se os quadros travarem
   });
 
   /* Voltar pelo histórico com a página guardada (bfcache): ela volta coberta, então limpa */
@@ -200,11 +201,11 @@ function chegar(t) {
   t.brilho.style.opacity = "1";
   const anims = t.letras.map((l, i) => l.animate(
     [{ transform: "translateY(0)" }, { transform: "translateY(-115%)" }],
-    { duration: 420, delay: 60 + i * 18, easing: MOVER, fill: "both" }
+    { duration: LETRA, delay: 30 + i * PASSO, easing: MOVER, fill: "both" }
   ));
-  const atraso = 180 + t.letras.length * 18;
+  const atraso = 50 + t.letras.length * PASSO;
   // as luzes do símbolo apagam junto com o nome, antes de a cortina subir
-  anims.push(t.brilho.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380 + t.letras.length * 18, delay: 60, easing: "ease-out", fill: "both" }));
+  anims.push(t.brilho.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 + t.letras.length * PASSO, delay: 30, easing: "ease-out", fill: "both" }));
   anims.push(t.cortina.animate(
     [{ transform: em(m.cobrindo) }, { transform: em(m.acima) }],
     { duration: CHEGADA, delay: atraso, easing: MOVER, fill: "both" }
@@ -217,9 +218,9 @@ function chegar(t) {
   // o conteúdo novo sobe até o lugar, um pouco atrás da cortina (sem fill: depois volta ao normal)
   document.querySelector("main")?.animate(
     [{ transform: "translateY(14vh)" }, { transform: "none" }],
-    { duration: CHEGADA + 150, delay: atraso, easing: SUBIR, fill: "backwards" }
+    { duration: CHEGADA + 80, delay: atraso, easing: SUBIR, fill: "backwards" }
   );
   // garantia: se a página travar quadros e a animação não terminar, a cortina sai mesmo assim
-  const limite = new Promise((ok) => setTimeout(ok, atraso + CHEGADA + 1500));
+  const limite = new Promise((ok) => setTimeout(ok, atraso + CHEGADA + 1000));
   return Promise.race([Promise.all(anims.map((a) => a.finished)), limite]).catch(() => {}).finally(() => t.el.remove());
 }

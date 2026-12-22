@@ -142,7 +142,9 @@
      baixinhos nas ondas e, na saída, o acorde se desfaz com um sopro que sobe junto com a tela e uma nota grave.
      Tudo passa por um eco suave.
      O navegador só deixa tocar som depois que a pessoa interagiu com o site, e esta tela só aparece na primeira
-     abertura e ao atualizar a página: na maioria das vezes ela fica em silêncio. O som nunca toca depois, fora de hora. */
+     abertura e ao atualizar a página: na maioria das vezes ela começa em silêncio. Se a pessoa clicar, tocar ou
+     apertar uma tecla enquanto a tela está no ar, a trilha entra dali em diante (o que já passou fica de fora).
+     O som nunca toca depois que a tela sai, fora de hora. */
   function criarSom(zero) {
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx || document.hidden) return null;
@@ -150,20 +152,29 @@
     try { ctx = new Ctx(); } catch (e) { return null; }
 
     var tocando = false, encerrado = false, base = 0, ondas, sino, sopro, pad = [];
+    var GESTOS = ['pointerdown', 'keydown', 'touchend'];
+    var gesto = function () { try { ctx.resume().catch(function () {}); } catch (e) {} };
+    var ouvirGestos = function (ligar) {
+      GESTOS.forEach(function (n) { (ligar ? addEventListener : removeEventListener)(n, gesto, true); });
+    };
     var encerrar = function () {
       if (encerrado) return;
       encerrado = true;
+      ouvirGestos(false);
       try { ctx.close().catch(function () {}); } catch (e) {}
     };
     // instante da animação (s) → relógio do áudio; o que já passou entra na hora
     var em = function (s) { return Math.max(ctx.currentTime, base + s); };
     var agora = function () { return (performance.now() - zero) / 1000; };
+    // momento da animação que já passou (quando a trilha entra atrasada, depois de um clique): fica de fora
+    var passou = function (s) { return base + s < ctx.currentTime - 0.04; };
 
     function comecar() {
       if (tocando || encerrado) return;
       var t = agora();
-      if (t > 0.9 || removido || saindo) return encerrar(); // chegou tarde demais para acompanhar a logo
+      if (removido || saindo) return encerrar(); // a tela já está saindo: não toca mais
       tocando = true;
+      ouvirGestos(false);
       base = ctx.currentTime - t;
 
       var comp = ctx.createDynamicsCompressor();
@@ -192,6 +203,7 @@
       // nota: piano elétrico suave (FM), o mesmo de js/som.js. Duas vozes levemente desafinadas, uma de cada lado;
       // o brilho do ataque (modulação) se apaga antes do corpo da nota, e um filtro arredonda o agudo
       sino = function (s, f, vol, destino) {
+        if (passou(s)) return;
         var t0 = em(s), dur = 2.2, filtro = ctx.createBiquadFilter();
         filtro.type = 'lowpass'; filtro.Q.value = 0.5;
         filtro.frequency.setValueAtTime(Math.min(9000, f * 7), t0);
@@ -213,6 +225,7 @@
       };
       // sopro: ruído num filtro que varre de f0 até f1
       sopro = function (s, dur, f0, f1, vol) {
+        if (passou(s)) return;
         var t0 = em(s), fonte = ctx.createBufferSource(), filtro = ctx.createBiquadFilter(), g = ctx.createGain();
         fonte.buffer = ruido; fonte.loop = true;
         filtro.type = 'bandpass'; filtro.Q.value = 1.4;
@@ -224,6 +237,7 @@
       };
       // toque grave e curto
       var toque = function (s, vol) {
+        if (passou(s)) return;
         var t0 = em(s), o = ctx.createOscillator(), g = ctx.createGain();
         o.frequency.setValueAtTime(150, t0);
         o.frequency.exponentialRampToValueAtTime(55, t0 + 0.18);
@@ -235,16 +249,18 @@
       // 0 s: acorde (ré com nona) abre devagar, com o filtro abrindo junto com as luzes
       var filtroPad = ctx.createBiquadFilter(), gPad = ctx.createGain();
       filtroPad.type = 'lowpass'; filtroPad.Q.value = 0.7;
-      filtroPad.frequency.setValueAtTime(250, em(0));
-      filtroPad.frequency.exponentialRampToValueAtTime(1600, em(1.3));
-      gPad.gain.setValueAtTime(0.0001, em(0));
-      gPad.gain.exponentialRampToValueAtTime(0.05, em(1.2));
+      // (entrando atrasado, o acorde ainda abre em pelo menos 0,6 s, sem estalo)
+      var ini = em(0);
+      filtroPad.frequency.setValueAtTime(250, ini);
+      filtroPad.frequency.exponentialRampToValueAtTime(1600, Math.max(em(1.3), ini + 0.7));
+      gPad.gain.setValueAtTime(0.0001, ini);
+      gPad.gain.exponentialRampToValueAtTime(0.05, Math.max(em(1.2), ini + 0.6));
       filtroPad.connect(gPad); gPad.connect(voz);
       [146.83, 220, 293.66, 329.63].forEach(function (f) {
         [-6, 6].forEach(function (cents) {
           var o = ctx.createOscillator();
           o.type = 'triangle'; o.frequency.value = f; o.detune.value = cents;
-          o.connect(filtroPad); o.start(em(0));
+          o.connect(filtroPad); o.start(ini);
           pad.push(o);
         });
       });
@@ -263,8 +279,9 @@
     else {
       ctx.onstatechange = function () { if (ctx.state === 'running') comecar(); };
       try { ctx.resume().catch(function () {}); } catch (e) {}
-      // sem permissão o resume() fica esperando um clique: desiste, para não tocar fora de hora
-      setTimeout(function () { if (!tocando) encerrar(); }, 450);
+      // sem permissão o resume() fica esperando um gesto: o primeiro clique, toque ou tecla com a tela no ar libera
+      // (sair() e remover() encerram tudo, então depois que a tela sai nada toca)
+      ouvirGestos(true);
     }
 
     return {

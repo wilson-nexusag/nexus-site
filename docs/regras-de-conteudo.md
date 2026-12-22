@@ -46,6 +46,8 @@ Proibidas como fonte principal (título ou corpo):
 
 Exceção na Nexus: a **Plus Jakarta Sans** é fonte oficial da marca (subtítulos e parágrafos, veja [identidade-visual.md](identidade-visual.md)) e por isso está liberada no `npm run check:regras`.
 
+Também liberada: a **Geist Mono**, só nos títulos de seção (`.apoio`, entre chaves), por pedido do dono em 2026-12-20 (em teste). A Geist sem "Mono" continua proibida.
+
 - Proibido depender só de `system-ui`, `sans-serif` ou da pilha padrão do navegador.
 
 Escolha da fonte:

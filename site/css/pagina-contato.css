@@ -1,15 +1,17 @@
-/* pagina-contato: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-contato. */
+/* pagina-contato: estilos desta parte do site. Valem só para os elementos com o atributo data-c-pagina-contato.
+   A seção do formulário repete a seção "Contato" da Início (pagina-inicio.css); só o botão muda (verde, WhatsApp). */
 
-.contato[data-c-pagina-contato] { padding-top: 0; }
-.grade[data-c-pagina-contato] { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-.form-caixa[data-c-pagina-contato] { background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha); border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); }
-.info[data-c-pagina-contato] { position: sticky; top: 120px; display: grid; gap: 2.5rem; }
-.info[data-c-pagina-contato] .info-simbolo { width: min(200px, 55%); height: auto; }
-dl[data-c-pagina-contato] { margin: 0; display: grid; border-top: 1px solid var(--linha); }
-dl[data-c-pagina-contato] > div[data-c-pagina-contato] { padding-block: 1.1rem; border-bottom: 1px solid var(--linha); display: grid; gap: 0.2rem; }
-dt[data-c-pagina-contato] { color: var(--destaque); font-weight: 500; font-size: 0.95rem; }
-dd[data-c-pagina-contato] { margin: 0; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: 1.5rem; letter-spacing: -0.02em; overflow-wrap: anywhere; transition: color 0.4s var(--ease); }
-/* Resumo espelhado do formulário: texto de exemplo apagado até a pessoa preencher */
-dd.vazio[data-c-pagina-contato] { color: rgb(var(--tinta-rgb) / 0.3); }
-dd.lista[data-c-pagina-contato] { font-size: 1.15rem; line-height: 1.35; }
-@media (max-width: 900px) { .grade[data-c-pagina-contato] { grid-template-columns: 1fr; } .info[data-c-pagina-contato] { position: static; } }
+/* Sem topo de página: a seção abre a página e desce o bastante para não ficar sob o cabeçalho fixo */
+.contato[data-c-pagina-contato] { padding-top: clamp(9rem, 6rem + 8vw, 12rem); }
+.contato-grade[data-c-pagina-contato] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.contato-texto[data-c-pagina-contato] { position: sticky; top: 130px; display: grid; gap: 1.5rem; }
+.contato-texto[data-c-pagina-contato] p.suave[data-c-pagina-contato] { max-width: 42ch; font-size: 1.1rem; }
+.contato-form[data-c-pagina-contato] {
+  background: linear-gradient(180deg, rgb(var(--tinta-rgb) / 0.05), rgb(var(--tinta-rgb) / 0.02)); border: 1px solid var(--linha);
+  border-radius: var(--raio-grande); padding: clamp(1.5rem, 4vw, 3rem); backdrop-filter: blur(10px);
+}
+
+@media (max-width: 900px) {
+  .contato-grade[data-c-pagina-contato] { grid-template-columns: 1fr; }
+  .contato-texto[data-c-pagina-contato] { position: static; }
+}

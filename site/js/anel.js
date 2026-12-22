@@ -141,7 +141,16 @@ export function iniciarAnel(reduzido) {
   window.addEventListener("pointercancel", soltar);
   raiz.addEventListener("click", (e) => {
     const i = modeloDe(e.target);
-    if (!arrastou && i >= 0) window.open(itens[i].link, "_blank", "noopener");
+    if (arrastou || i < 0) return;
+    // abre a página do modelo em /projetos: um link de verdade, para passar pela transição de página
+    const a = document.createElement("a");
+    a.href = itens[i].link;
+    a.textContent = itens[i].titulo;
+    a.hidden = true;
+    if (e.ctrlKey || e.metaKey) a.target = "_blank";
+    raiz.append(a);
+    a.click();
+    a.remove();
   });
   if (reduzido) return;
   /* A rolagem empurra o giro */

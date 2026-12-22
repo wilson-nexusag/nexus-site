@@ -8,12 +8,12 @@
 }
 .logo[data-c-cabecalho] img[data-c-cabecalho] { width: 138px; height: auto; }
 
-/* Início: o logotipo grande já está na capa, então o da barra só sobe para o lugar depois que a capa passa.
+/* Início: o logotipo grande já está na capa, então o da barra (com o menu e o botão de diagnóstico) só sobe para o lugar depois que a capa passa.
    Sem JS (sem .js no <html>) ele fica sempre visível. */
-.js .cabecalho[data-logo-capa][data-c-cabecalho]:not(.logo-na-barra) .logo[data-c-cabecalho] {
+.js .cabecalho[data-logo-capa][data-c-cabecalho]:not(.logo-na-barra) :is(.logo, .vidro, .cta-menu)[data-c-cabecalho] {
   opacity: 0; transform: translateY(70%) scale(0.86); pointer-events: none;
 }
-.js .cabecalho[data-logo-capa][data-c-cabecalho]:has(.menu.aberto) .logo[data-c-cabecalho] { opacity: 1; transform: none; pointer-events: auto; }
+.js .cabecalho[data-logo-capa][data-c-cabecalho]:has(.menu.aberto) :is(.logo, .vidro, .cta-menu, .abrir)[data-c-cabecalho] { opacity: 1; transform: none; pointer-events: auto; }
 
 /* Hover no logotipo: ondinha nas letras por onde o mouse passa (site/js/logo-onda.js).
    Enquanto a onda corre, o canvas cobre a <img>; quando acalma, a <img> volta. */
@@ -21,7 +21,7 @@
 .logo[data-c-cabecalho].ondulando .onda[data-c-cabecalho] { opacity: 1; }
 .logo[data-c-cabecalho].ondulando img[data-c-cabecalho] { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .logo[data-c-cabecalho] { transition: none; }
+  :is(.logo, .vidro, .cta-menu, .abrir)[data-c-cabecalho] { transition: none !important; }
 }
 
 .menu[data-c-cabecalho] { display: flex; align-items: center; gap: 1rem; flex: 1; justify-content: flex-end; }
@@ -41,7 +41,7 @@
     inset 0 -1px 0 rgb(255 255 255 / 0.06),
     0 10px 30px -12px var(--vidro-sombra);
   backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
-  transition: background-color 0.5s;
+  transition: background-color 0.5s, opacity 0.6s var(--ease), transform 0.8s var(--ease);
 }
 /* Vidro sobre fundo claro: no tema claro, ou no escuro quando a barra passa por uma seção clara (.invertido) */
 [data-tema="claro"] .cabecalho[data-c-cabecalho]:not(.invertido) .vidro[data-c-cabecalho],
@@ -66,30 +66,64 @@
   a[data-c-cabecalho]:hover .rolar[data-c-cabecalho] > span[data-c-cabecalho], a[data-c-cabecalho]:hover .rolar[data-c-cabecalho]::after { transform: translateY(-100%); }
 }
 
+.item-tema[data-c-cabecalho] { display: flex; }
+/* Botão de tema: dentro da pílula, com o mesmo jeito dos links (sem borda própria, fundo leve no hover) */
 .tema[data-c-cabecalho] {
-  flex: none; width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; position: relative; z-index: 2;
-  background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.12); border-radius: var(--raio);
-  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-  transition: border-color 0.4s, background-color 0.4s;
+  flex: none; width: 2.6rem; display: grid; place-items: center; cursor: pointer; padding: 0;
+  background: none; border: 0; border-radius: 11px; color: rgb(var(--tinta-rgb) / 0.78);
+  transition: background-color 0.4s, color 0.4s;
 }
-.tema[data-c-cabecalho]:hover { border-color: rgb(var(--tinta-rgb) / 0.3); }
-.tema[data-c-cabecalho] svg[data-c-cabecalho] { width: 22px; height: 22px; transition: transform 0.9s var(--ease); }
+.tema[data-c-cabecalho]:hover { color: var(--texto); background: rgb(var(--tinta-rgb) / 0.06); }
+.tema[data-c-cabecalho] svg[data-c-cabecalho] { width: 20px; height: 20px; transition: transform 0.9s var(--ease); }
 [data-tema="claro"] .tema[data-c-cabecalho] svg[data-c-cabecalho] { transform: rotate(180deg); }
 .tema[data-c-cabecalho]:hover svg[data-c-cabecalho] { transform: rotate(35deg); }
 [data-tema="claro"] .tema[data-c-cabecalho]:hover svg[data-c-cabecalho] { transform: rotate(215deg); }
 
-.cta-menu[data-c-cabecalho] { padding: 0.85rem 1.2rem; font-size: 0.93rem; }
+.cta-menu[data-c-cabecalho] { padding: 0.85rem 1.2rem; font-size: 0.93rem; transition: opacity 0.6s var(--ease), transform 0.8s var(--ease); }
 
-.abrir[data-c-cabecalho] { display: none; }
+.abrir[data-c-cabecalho] {
+  display: none; gap: 7px; place-content: center; width: 48px; height: 48px; cursor: pointer; position: relative; z-index: 2;
+  background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.12); border-radius: var(--raio); backdrop-filter: blur(14px);
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), visibility 0s;
+}
+.abrir[data-c-cabecalho] i[data-c-cabecalho] { display: block; width: 20px; height: 1.5px; background: var(--texto); border-radius: 2px; transition: transform 0.5s var(--ease); }
+.abrir[aria-expanded='true'][data-c-cabecalho] i[data-c-cabecalho]:first-of-type { transform: translateY(4.25px) rotate(45deg); }
+.abrir[aria-expanded='true'][data-c-cabecalho] i[data-c-cabecalho]:last-of-type { transform: translateY(-4.25px) rotate(-45deg); }
+
+/* Início no desktop: na capa a barra fica limpa, só com o botão de menu à esquerda. Ao clicar nele (site/js/motion.js),
+   o cabeçalho ganha .nav-lateral e depois .nav-aberta: logotipo, pílula e botão de diagnóstico entram numa cortina
+   da esquerda para a direita, um depois do outro. Passada a capa, o botão some e a barra volta ao jeito de sempre. */
+@media (min-width: 1021px) {
+  .js .cabecalho[data-logo-capa][data-c-cabecalho] .barra[data-c-cabecalho] { position: relative; }
+  .js .cabecalho[data-logo-capa][data-c-cabecalho] .abrir[data-c-cabecalho] { display: grid; position: absolute; left: 0; top: 50%; translate: 0 -50%; }
+  .js .cabecalho[data-logo-capa][data-c-cabecalho].logo-na-barra .abrir[data-c-cabecalho] {
+    opacity: 0; transform: scale(0.86); pointer-events: none; visibility: hidden;
+    transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), visibility 0s 0.8s;
+  }
+  .js .cabecalho[data-logo-capa][data-c-cabecalho] .logo[data-c-cabecalho] { transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), margin-left 0.8s var(--ease); }
+  .js .cabecalho[data-logo-capa][data-c-cabecalho]:not(.logo-na-barra) .logo[data-c-cabecalho] { margin-left: calc(48px + 0.75rem); }
+
+  .js .cabecalho[data-logo-capa][data-c-cabecalho].nav-lateral:not(.logo-na-barra) :is(.logo, .vidro, .cta-menu)[data-c-cabecalho] {
+    transform: translateX(-1.5rem); clip-path: inset(-40px 100% -40px -40px);
+    transition: opacity 0.5s var(--ease) var(--atraso-nav), transform 0.8s var(--ease) var(--atraso-nav),
+      clip-path 0.8s var(--ease) var(--atraso-nav), margin-left 0.8s var(--ease);
+  }
+  .js .cabecalho[data-logo-capa][data-c-cabecalho].nav-lateral.nav-aberta:not(.logo-na-barra) :is(.logo, .vidro, .cta-menu)[data-c-cabecalho] {
+    opacity: 1; transform: none; clip-path: inset(-40px); pointer-events: auto;
+  }
+  /* Abrindo: logotipo, pílula, botão. Fechando: o contrário. */
+  .cabecalho[data-c-cabecalho] .logo[data-c-cabecalho] { --atraso-nav: 0.12s; }
+  .cabecalho[data-c-cabecalho] .vidro[data-c-cabecalho] { --atraso-nav: 0.06s; }
+  .cabecalho[data-c-cabecalho] .cta-menu[data-c-cabecalho] { --atraso-nav: 0s; }
+  .cabecalho[data-c-cabecalho].nav-aberta .logo[data-c-cabecalho] { --atraso-nav: 0s; }
+  .cabecalho[data-c-cabecalho].nav-aberta .vidro[data-c-cabecalho] { --atraso-nav: 0.08s; }
+  .cabecalho[data-c-cabecalho].nav-aberta .cta-menu[data-c-cabecalho] { --atraso-nav: 0.16s; }
+  /* Troca de estado sem animar (os itens estão invisíveis nessa hora) */
+  .cabecalho[data-c-cabecalho].sem-transicao :is(.logo, .vidro, .cta-menu)[data-c-cabecalho] { transition: none !important; }
+}
 
 @media (max-width: 1020px) {
-  .abrir[data-c-cabecalho] {
-    display: grid; gap: 7px; place-content: center; width: 48px; height: 48px; cursor: pointer; position: relative; z-index: 2;
-    background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.12); border-radius: var(--raio); backdrop-filter: blur(14px);
-  }
-  .abrir[data-c-cabecalho] i[data-c-cabecalho] { display: block; width: 20px; height: 1.5px; background: var(--texto); border-radius: 2px; transition: transform 0.5s var(--ease); }
-  .abrir[aria-expanded='true'][data-c-cabecalho] i[data-c-cabecalho]:first-of-type { transform: translateY(4.25px) rotate(45deg); }
-  .abrir[aria-expanded='true'][data-c-cabecalho] i[data-c-cabecalho]:last-of-type { transform: translateY(-4.25px) rotate(-45deg); }
+  .abrir[data-c-cabecalho] { display: grid; }
 
   .menu[data-c-cabecalho] {
     position: fixed; inset: 0; flex-direction: column; justify-content: center; align-items: flex-start;
@@ -101,4 +135,6 @@
   .vidro[data-c-cabecalho] a[data-c-cabecalho] { padding: 0.2rem 0; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(2.4rem, 10vw, 3.75rem); letter-spacing: -0.03em; color: var(--texto); background: none !important; }
   .vidro[data-c-cabecalho] a[aria-current][data-c-cabecalho] { color: var(--destaque); }
   .rolar[data-c-cabecalho] { height: 1.2em; line-height: 1.2em; }
+  .item-tema[data-c-cabecalho] { margin-top: 1.25rem; }
+  .tema[data-c-cabecalho] { width: 48px; height: 48px; color: var(--texto); background: var(--vidro-menu); border: 1px solid rgb(var(--tinta-rgb) / 0.12); border-radius: var(--raio); }
 }

@@ -1,17 +1,16 @@
 /* helice-criativos: estilos desta parte do site. Valem só para os elementos com o atributo data-c-helice-criativos.
-   Hélice de criativos, capa da página Serviços: os posts do Instagram sobem numa espiral 3D presa na tela, girada
-   pela rolagem. Texto da capa à esquerda, espiral no meio, títulos dos posts à direita (no celular: texto em cima,
-   títulos embaixo). O comportamento e a geometria moram em js/helice.js. Sem JS, os posts viram uma grade comum.
+   Hélice de criativos, capa da página Serviços: os posts sobem numa espiral 3D do tamanho de uma tela, girada por
+   arraste (não pela rolagem). Texto da capa à esquerda, espiral no meio, menu fixo dos serviços à direita (no
+   celular: texto em cima, menu embaixo). O comportamento e a geometria moram em js/helice.js. Sem JS, os posts viram uma grade comum.
    A espiral é desenhada em WebGL (js/helice.js); aqui só o palco, o texto, os títulos e a tela cheia. */
 
 .hx-capa-secao[data-c-helice-criativos] { position: relative; }
 
-/* o trilho: uma tela inteira mais um terço de tela por post */
+/* uma tela só: a página rola normalmente, a espiral gira por arraste */
 .hx-trilho[data-c-helice-criativos] { position: relative; }
-.hx-trilho.pronta[data-c-helice-criativos] { height: calc(100svh + var(--passos, 9) * 30svh); }
 .hx-fixa[data-c-helice-criativos] { position: relative; }
 .hx-trilho.pronta .hx-fixa[data-c-helice-criativos] {
-  position: sticky; top: 0; height: 100svh; overflow: hidden; contain: layout paint;
+  height: 100svh; min-height: 560px; overflow: hidden; contain: layout paint;
 }
 
 /* Texto da capa */
@@ -63,22 +62,32 @@
 .hx-veu-topo[data-c-helice-criativos] { top: 0; background: linear-gradient(to bottom, var(--fundo) 8%, rgb(var(--fundo-rgb) / 0.7) 45%, rgb(var(--fundo-rgb) / 0)); }
 .hx-veu-base[data-c-helice-criativos] { bottom: 0; background: linear-gradient(to top, var(--fundo) 8%, rgb(var(--fundo-rgb) / 0.7) 45%, rgb(var(--fundo-rgb) / 0)); }
 
-/* Coluna de títulos à direita: o post da frente em destaque, os vizinhos sobem e descem */
+/* Menu fixo à direita: os três serviços; o da peça da frente abre com a descrição e o que inclui */
 .hx-titulos[data-c-helice-criativos] {
-  position: absolute; right: clamp(24px, 4vw, 64px); top: 50%; width: 300px; height: 0; z-index: 2;
-  pointer-events: none;
+  position: absolute; right: clamp(24px, 4vw, 64px); top: 50%; transform: translateY(-50%); width: 300px; z-index: 2;
+  display: grid; gap: 0.35rem; cursor: auto;
 }
-.hx-titulo[data-c-helice-criativos] { position: absolute; left: 0; right: 0; top: 0; padding: 1.1rem 1.25rem; text-align: center; transform-origin: 50% 50%; will-change: transform, opacity; }
+.hx-titulo[data-c-helice-criativos] { position: relative; padding: 0.9rem 1.25rem; text-align: center; }
 .hx-titulo-fundo[data-c-helice-criativos] {
   position: absolute; inset: 0; z-index: -1; opacity: 0; border-radius: var(--raio);
   background: rgb(var(--fundo-rgb) / 0.88); border: 1px solid var(--linha);
+  transition: opacity 0.45s var(--ease);
 }
-.hx-meta[data-c-helice-criativos] { font-size: 0.88rem; font-weight: 600; color: var(--cor-apoio); margin-bottom: 0.35rem; }
+.hx-titulo.ativo .hx-titulo-fundo[data-c-helice-criativos] { opacity: 1; }
 .hx-nome[data-c-helice-criativos] {
-  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2.1rem); line-height: 1.05; letter-spacing: -0.025em;
-  transition: color 0.45s var(--ease);
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: var(--texto-suave);
+  font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: clamp(1.35rem, 1rem + 0.7vw, 1.75rem); line-height: 1.05; letter-spacing: -0.025em;
+  transition: color 0.45s var(--ease), font-size 0.45s var(--ease);
 }
-.hx-titulo.ativo .hx-nome[data-c-helice-criativos] { color: var(--destaque); }
+.hx-nome[data-c-helice-criativos]:hover { color: var(--texto); }
+.hx-nome[data-c-helice-criativos]:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; border-radius: 4px; }
+.hx-titulo.ativo .hx-nome[data-c-helice-criativos] { color: var(--destaque); font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2.1rem); cursor: default; }
+/* corpo: abre só no serviço ativo */
+.hx-corpo[data-c-helice-criativos] { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+.hx-titulo.ativo .hx-corpo[data-c-helice-criativos] { grid-template-rows: 1fr; }
+.hx-corpo-dentro[data-c-helice-criativos] { min-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.4s var(--ease); }
+.hx-titulo.ativo .hx-corpo-dentro[data-c-helice-criativos] { opacity: 1; transition-delay: 0.15s; }
+.hx-meta[data-c-helice-criativos] { font-size: 0.88rem; font-weight: 600; color: var(--cor-apoio); margin-top: 0.4rem; }
 .hx-sub[data-c-helice-criativos] { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.45; color: var(--texto-suave); }
 /* o que o serviço inclui: linhas simples, separadas por um fio */
 .hx-lista[data-c-helice-criativos] { list-style: none; margin: 0.9rem 0 0; padding: 0; text-align: left; font-size: 0.88rem; }
@@ -128,9 +137,15 @@
   .hx-trilho.pronta .hx-capa[data-c-helice-criativos] .texto,
   .hx-trilho.pronta .hx-capa[data-c-helice-criativos] .botao { display: none; }
   .hx-veu-topo[data-c-helice-criativos] { height: 50%; background: linear-gradient(to bottom, var(--fundo) 52%, rgb(var(--fundo-rgb) / 0.75) 72%, rgb(var(--fundo-rgb) / 0)); }
-  .hx-titulos[data-c-helice-criativos] { left: 0; right: 0; top: auto; bottom: clamp(18px, 4svh, 40px); width: auto; }
-  .hx-titulo[data-c-helice-criativos] { left: 50%; right: auto; top: auto; bottom: 0; width: min(100% - 32px, 420px); }
-  .hx-lista[data-c-helice-criativos] { display: none; }
+  /* no celular, o menu vira uma fileira de três nomes embaixo, sem descrição */
+  .hx-titulos[data-c-helice-criativos] {
+    left: var(--gutter); right: var(--gutter); top: auto; bottom: clamp(18px, 4svh, 40px); transform: none; width: auto;
+    grid-template-columns: repeat(3, 1fr); gap: 0.4rem;
+  }
+  .hx-titulo[data-c-helice-criativos] { padding: 0.65rem 0.4rem; }
+  .hx-nome[data-c-helice-criativos],
+  .hx-titulo.ativo .hx-nome[data-c-helice-criativos] { font-size: 0.95rem; }
+  .hx-corpo[data-c-helice-criativos] { display: none; }
   .hx-amp-anterior[data-c-helice-criativos] { left: 8px; }
   .hx-amp-proxima[data-c-helice-criativos] { right: 8px; }
   .hx-amp-fechar[data-c-helice-criativos] { top: 8px; right: 8px; }
