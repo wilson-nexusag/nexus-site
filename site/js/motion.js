@@ -22,6 +22,7 @@ import { iniciarChatbotVendas } from "./chatbot-vendas.js";
 import { iniciarTransicao } from "./transicao.js";
 import { iniciarReligar } from "./religar.js";
 import { iniciarCookies } from "./cookies.js";
+import { iniciarClientes } from "./clientes.js";
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const podeHover = window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
 /* Ano atual no rodapé (o HTML traz um ano fixo, caso o JS não rode) */
@@ -62,6 +63,8 @@ const partes = [
   () => iniciarRodas(lenis),
   /* Carrossel de criativos da Início */
   () => iniciarCarrosselCriativos(lenis, reduzido, podeHover),
+  /* Início: faixa de logos dos clientes, que desacelera e mostra a cor da logo com o mouse */
+  () => iniciarClientes(reduzido, podeHover),
   /* Início: processo como linha do tempo */
   () => iniciarLinhaDoTempo(),
   /* Projetos: túnel 3D de criativos e kits de identidade visual */

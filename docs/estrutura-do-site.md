@@ -18,6 +18,7 @@ Uma prévia de todas as páginas, mais objetiva:
 - **Serviços (resumo):** títulos e subtítulos dos 6 serviços, com link para `/servicos`.
 - **Criação e desenvolvimento:** vitrine de modelos em duas faixas que passam devagar, a de cima para a esquerda e a de baixo para a direita, com o nome do modelo e o nicho (`site/css/vitrine-modelos.css`).
 - **Projetos (resumo):** vitrine criativa dos sites criados, com link para `/projetos`.
+- **Nossos clientes** (`#clientes`, entre Projetos e Como trabalhamos): faixa de logos soltas, sem caixa nem fundo, que anda sem parar para a esquerda. Com JS, dá para arrastar a faixa para os dois lados com o mouse ou o dedo (o cursor vira a mãozinha, que fecha ao segurar); ao soltar, ela segue com o embalo e volta ao próprio ritmo. Em repouso as logos ficam em preto e branco, um pouco apagadas; com o mouse em cima, a logo ganha as próprias cores e cresce de leve, e a faixa desacelera até quase parar. No celular, a logo que passa pelo meio da faixa acende sozinha. Cada logo diz a tinta em que foi desenhada (`data-tinta`: escura, clara, media ou neutra), e é ela que decide se a logo é invertida no tema atual. Quando a marca tem versões oficiais para os dois fundos, a de fundo escuro entra no tema escuro (Monta, Cotavia e Ortiva, arquivos `*-clara.webp`; Vyra, `vyra-branca.svg`, com `vyra-escura.svg` no tema claro); quando não tem, a versão em cor troca o claro pelo escuro mantendo o tom das cores. Logos em `site/clientes/`: dez capturadas dos modelos publicados do repositório nexus.templates (Vyra, N3 Drinks, Mecha Barbearia, Monta Burger, Camélia Estética, Sorrisus Prime, Cotavia, Ortiva, Vilela Rocha, Cobre Barbearia), mais Empajohn, THD Engenharia e WN. Estilo em `site/css/clientes.css`, comportamento em `site/js/clientes.js`. Para pôr uma logo nova, copie um `<li>` nas duas metades da lista (na segunda, o `<li>` leva `aria-hidden`); o nome da marca vai no `alt` da imagem `.pb`.
 - **Instagram:** logo antes do formulário, mostra a conta @nexusag_co. Texto com o botão "Seguir" à esquerda e dois celulares desencontrados à direita: uma foto do perfil (`site/criativos/instagram-perfil.webp`, a imagem já traz o aparelho) e um aparelho desenhado em CSS, nas mesmas medidas, com um Shorts do YouTube (`I1OXkVvRvm8`) rodando mudo e em loop. O vídeo ocupa a altura toda da tela, sem zoom (com zoom ele perdia informação). Uma capa (`site/criativos/instagram-video-capa.webp`) cobre a tela nos primeiros segundos, quando o player mostra nome do canal e controles. Um botão em cima do aparelho do vídeo liga o som. Estilo em `site/css/instagram.css`, som em `site/js/instagram.js`. Substituiu a seção "Impacto" (2026-12-08).
 - **Contato:** o formulário.
 
@@ -106,7 +107,7 @@ Envia para o Formspree sem sair da página (detalhes em [deploy.md](deploy.md)).
 Todas as animações respeitam `prefers-reduced-motion`.
 
 ## Fora por enquanto
-- **Depoimentos e logos de clientes:** só com dados reais (a regra proíbe inventar).
+- **Depoimentos:** só com dados reais (a regra proíbe inventar). Logos de clientes: na seção Nossos clientes da Início, com a lista dada pelo dono.
 - **Time além dos sócios:** só com pessoas e fotos reais.
 
 ## Chat da Nexus (todas as páginas)
